@@ -14,16 +14,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Sans:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0d0c0b;--ink2:#171513;--sand:#ecdcc4;--gold:#e2a65c;--gold2:#c98a43;--cream:#f6f1ea;--paper:#efe7db;--muted:#8b837a;--line:rgba(13,12,11,.12);
-  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--label:'Josefin Sans',system-ui,sans-serif;
+  --serif:'Plus Jakarta Sans',system-ui,sans-serif;--accent:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--label:'Inter',system-ui,sans-serif;--logo:'Josefin Sans',system-ui,sans-serif;--r:20px;
   --ease:cubic-bezier(.65,.05,.25,1);
 }
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -93,7 +93,7 @@ p{margin:0 0 1.2em}
 .hero .intro{position:absolute;left:0;right:0;top:clamp(110px,15vh,150px);text-align:center;padding:0 24px;pointer-events:none}
 .hero .intro h1{font-size:clamp(34px,5.4vw,78px);text-transform:uppercase;letter-spacing:.01em}
 .hero .intro h1 em{font-style:italic;text-transform:none;color:var(--gold2)}
-.hero .intro p{max-width:520px;margin:20px auto 0;font-size:16px;color:#5d5750}
+.hero .intro p{max-width:680px;margin:18px auto 0;font-size:16px;color:#5d5750}
 .hero .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--label);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
 .hero .cue:after{content:'';width:1px;height:38px;background:linear-gradient(var(--muted),transparent);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -297,10 +297,83 @@ p{margin:0 0 1.2em}
   .dest .tabs{bottom:26px}
   .dest .arrows{display:none}
   .dest .open{bottom:118px}
-  .dest .stack{cursor:pointer;width:min(250px,64vw)}
+  .dest .stack{width:min(250px,64vw)}
   .foot .grid{grid-template-columns:1fr}
   .hero .final .meta{gap:26px}
 }
+
+/* ================= v2: Prob&Ably-inspired type + soft cards ================= */
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1}
+h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;letter-spacing:-.01em;text-transform:none}
+.hero .intro h1,.hero .final h2,.intro2 h2,.umroh h2,.sec-head h2,.trust h2,.cta h2,.dest .name h2,.detail .hero-img h2,.duo .box h3{text-transform:none}
+.hero .intro h1{font-size:clamp(36px,5.2vw,76px)}
+.hero .final h2{font-size:clamp(46px,7vw,108px);letter-spacing:-.045em;line-height:.95}
+.intro2 h2,.umroh h2,.trust h2{font-size:clamp(38px,5vw,74px);letter-spacing:-.04em;line-height:.98}
+.sec-head h2{font-size:clamp(36px,4.6vw,68px);letter-spacing:-.04em}
+.cta h2{font-size:clamp(44px,7vw,112px);letter-spacing:-.045em;line-height:.95}
+.dest .name h2{font-size:clamp(64px,13vw,200px);letter-spacing:-.055em;font-weight:700}
+.detail .hero-img h2{letter-spacing:-.05em;font-weight:700}
+.steps h3,.why h3,.seasons h3,.svc4 h3{font-size:22px;letter-spacing:-.02em}
+.menu nav a{font-family:var(--serif);font-weight:600;letter-spacing:-.04em;text-transform:none}
+.brand{font-family:var(--logo)}
+.hero .final .meta b,.stats b{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.dest .tab span{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;text-transform:none;font-size:20px}
+/* pill labels instead of line-eyebrows */
+.eyebrow{display:inline-flex;width:max-content;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);background:rgba(13,12,11,.06);padding:8px 16px;border-radius:999px;gap:0;margin-bottom:24px}
+.eyebrow:before{display:none}
+.dark .eyebrow,.dest .eyebrow,.detail .eyebrow,.hero .final .eyebrow,.menu .eyebrow{color:#f3e8d8!important;background:rgba(243,232,216,.12)}
+.btn{font-family:var(--sans);font-size:13px;letter-spacing:.01em;text-transform:none;font-weight:500;padding:15px 26px}
+.nav .wa{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;font-weight:500}
+.nav .ppiu-chip,.label,.dest .tab sup,.hero .cue,.strip figcaption,.umroh .photo .tag,.badge b,.docs b,.seasons small,.foot h4,.menu aside h4,.detail .incl span,.hero .final .meta div,.stats span,.dest .name .season{font-family:var(--sans);letter-spacing:.02em;text-transform:none}
+.dest .name .season{font-size:14px}
+/* soft, rounded media — no hard boxes */
+.umroh .photo,.strip figure,.dest .card,.detail .hero-img{border-radius:var(--r)}
+.detail .hero-img{border-radius:0}
+.dest .card{border-radius:16px}
+.badge{border:0;background:rgba(243,232,216,.07);border-radius:18px}
+.svc4{border:0;gap:26px 40px}
+.svc4>div,.svc4>div:nth-child(odd),.svc4>div:nth-child(even){border:0;padding:0}
+.svc4 ul{font-size:15px}
+.stats{border:0;gap:20px}
+.stats>div{background:var(--paper);border-radius:var(--r);padding:28px 26px}
+.docs div{border-radius:14px;background:var(--paper);color:var(--ink)}
+.docs b{color:var(--gold2)}
+.why>div{border:0;padding:20px 0}
+.seasons{border:0;gap:12px}
+.seasons>div,.seasons>div:nth-child(odd),.seasons>div:nth-child(even){border:0;padding:22px 22px;background:rgba(243,232,216,.06);border-radius:16px}
+.steps>div{border:0;background:rgba(243,232,216,.05);border-radius:var(--r);padding:28px 26px}
+.sec-head.center{flex-direction:column;align-items:center;text-align:center;gap:0}
+.sec-head.center h2{max-width:900px}
+
+/* Lightship-style carousel */
+.svc-c{overflow:hidden}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 max(32px,calc((100vw - 1240px)/2 + 32px));scroll-padding:0 max(32px,calc((100vw - 1240px)/2 + 32px));scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.sc{position:relative;flex:0 0 min(860px,78vw);aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;color:#fff;background:#222;isolation:isolate}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.sc:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);transition:background .5s}
+.sc:hover img{transform:scale(1.03)}
+.sc-l{position:absolute;left:30px;top:26px;font-weight:500;font-size:15px}
+.sc-h{position:absolute;left:30px;bottom:28px;right:110px;font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.08;color:#fff;transition:opacity .4s,transform .5s var(--ease)}
+.sc-h em{color:#f3d9b0}
+.sc-plus{position:absolute;right:26px;bottom:26px;width:54px;height:54px;border-radius:50%;background:rgba(40,40,40,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:300;transition:background .3s}
+.sc-plus span{transition:transform .5s var(--ease);line-height:0}
+.sc-plus:hover{background:rgba(40,40,40,.8)}
+.sc-more{position:absolute;left:30px;right:110px;bottom:28px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .6s var(--ease)}
+.sc-more ul{list-style:none;margin:0 0 22px;padding:0;font-size:clamp(16px,1.6vw,20px);letter-spacing:-.01em}
+.sc-more li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.sc.open:after{background:rgba(10,9,8,.72)}
+.sc.open .sc-h{opacity:0;transform:translateY(-14px)}
+.sc.open .sc-more{opacity:1;transform:none;pointer-events:auto}
+.sc.open .sc-plus span{transform:rotate(45deg)}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:26px}
+.rb{width:56px;height:56px;border-radius:50%;background:rgba(13,12,11,.06);display:grid;place-items:center;font-size:18px;transition:background .25s}
+.rb:hover{background:rgba(13,12,11,.12)}
+.rb:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:10px;margin-left:46px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(13,12,11,.15);transition:.3s}
+.dots i.on{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:640px){.sc{flex-basis:86vw;aspect-ratio:4/5}.sc-l{left:20px;top:20px}.sc-h{left:20px;bottom:22px;right:84px}.sc-more{left:20px;right:20px;bottom:90px}.sc-plus{right:18px;bottom:18px;width:48px;height:48px}.dots{margin-left:20px}.stats{gap:10px}}
 @media(prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -421,15 +494,30 @@ p{margin:0 0 1.2em}
   <div class="tabs"><div class="wrap"><div class="tablist" id="tablist" role="tablist"></div><div class="arrows"><button id="prev" aria-label="Sebelumnya">&#8592;</button><button id="next" aria-label="Berikutnya">&#8594;</button></div></div></div>
 </section>
 
-<!-- TWO SERVICES -->
-<section class="sec" id="layanan">
+<!-- SERVICES CAROUSEL (Lightship-style) -->
+<section class="sec svc-c" id="layanan">
   <div class="wrap">
-    <div class="sec-head"><h2 class="rv">Dua layanan, <em>satu tim</em>.</h2><p class="rv">Apa pun tujuannya, kamu cukup ngobrol sama satu orang dari awal sampai pulang.</p></div>
-    <div class="grid duo">
-      <div class="box ink rv"><div class="eyebrow" style="color:var(--gold)">01</div><h3>Private Umroh</h3><p>Untuk keluarga dan rombongan kecil, diselenggarakan resmi oleh PPIU.</p><div class="chips"><span>Visa umroh</span><span>Siskopatuh</span><span>Tiket pesawat</span><span>Hotel</span><span>Transportasi Saudi</span><span>Mutowif</span><span>Handling</span><span>LA all-in</span></div><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20umroh." target="_blank" rel="noopener">Tanya umroh</a></div>
-      <div class="box rv"><div class="eyebrow">02</div><h3>Trip Negara 4 Musim</h3><p>Private trip ke Turki, Jepang, Korea, India, dan Rusia, dengan itinerary custom.</p><div class="chips"><span>Private trip</span><span>Visa</span><span>Hotel</span><span>Tiket</span></div><a class="btn btn-line" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20trip%20negara%204%20musim." target="_blank" rel="noopener">Tanya trip</a></div>
-    </div>
+    <div class="sec-head center"><div class="eyebrow rv">Layanan</div><h2 class="rv">Satu tim, dari dokumen <em>sampai pulang</em>.</h2></div>
   </div>
+  <div class="track" id="track">
+    <article class="sc"><img src="img/umroh/IMG_7129.jpg" alt="Private Umroh" loading="lazy"><span class="sc-l">Private Umroh</span><h3 class="sc-h">Ibadah tenang, semua <em>tertata</em>.</h3>
+      <div class="sc-more"><ul><li>Penyelenggara resmi PPIU</li><li>Untuk keluarga & rombongan kecil</li><li>Didampingi mutowif</li><li>Paket LA all-in</li></ul><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20umroh." target="_blank" rel="noopener">Tanya umroh</a></div>
+      <button class="sc-plus" aria-label="Detail Private Umroh" aria-expanded="false"><span>+</span></button></article>
+    <article class="sc"><img src="img/umroh/IMG_7101.jpg" alt="Visa & Siskopatuh" loading="lazy"><span class="sc-l">Visa & Siskopatuh</span><h3 class="sc-h">Dokumen beres sebelum <em>berangkat</em>.</h3>
+      <div class="sc-more"><ul><li>Provider visa umroh</li><li>Pendaftaran Siskopatuh</li><li>Visa turis negara 4 musim</li><li>Cek kelengkapan dokumen</li></ul><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Tanya visa</a></div>
+      <button class="sc-plus" aria-label="Detail Visa & Siskopatuh" aria-expanded="false"><span>+</span></button></article>
+    <article class="sc"><img src="img/umroh/IMG_6137.jpg" alt="Hotel & Tiket" loading="lazy"><span class="sc-l">Hotel & Tiket</span><h3 class="sc-h">Dekat Haram, dekat <em>Nabawi</em>.</h3>
+      <div class="sc-more"><ul><li>Tiket pesawat</li><li>Hotel di Makkah & Madinah</li><li>Hotel & tiket trip luar negeri</li></ul><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Cek ketersediaan</a></div>
+      <button class="sc-plus" aria-label="Detail Hotel & Tiket" aria-expanded="false"><span>+</span></button></article>
+    <article class="sc"><img src="img/umroh/IMG_7633.jpg" alt="Transport & Handling" loading="lazy"><span class="sc-l">Transport & Handling</span><h3 class="sc-h">Dijemput, diantar, <em>ditemani</em>.</h3>
+      <div class="sc-more"><ul><li>Transportasi selama di Saudi</li><li>Handling bandara & hotel</li><li>Mutowif berpengalaman</li></ul><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20umroh." target="_blank" rel="noopener">Tanya detail</a></div>
+      <button class="sc-plus" aria-label="Detail Transport & Handling" aria-expanded="false"><span>+</span></button></article>
+    <article class="sc"><img src="img/jkb-jepang.jpg" alt="Trip Negara 4 Musim" loading="lazy"><span class="sc-l">Trip Negara 4 Musim</span><h3 class="sc-h">Itinerary privat sesuai <em>musim</em>.</h3>
+      <div class="sc-more"><ul><li>Turki · Jepang · Korea · India · Rusia</li><li>Private trip, no open trip</li><li>Visa, hotel & tiket</li></ul><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20trip%20negara%204%20musim." target="_blank" rel="noopener">Tanya trip</a></div>
+      <button class="sc-plus" aria-label="Detail Trip Negara 4 Musim" aria-expanded="false"><span>+</span></button></article>
+    
+  </div>
+  <div class="wrap ctrl"><button class="rb" id="cPrev" aria-label="Sebelumnya">&#8592;</button><button class="rb" id="cNext" aria-label="Berikutnya">&#8594;</button><div class="dots" id="dots"></div></div>
 </section>
 
 <!-- STEPS -->
@@ -536,7 +624,7 @@ function layout(){
   img.setAttribute('width',vw);img.setAttribute('height',vh);
   var mob=vw<700;
   fit=Math.min(vw*(mob?.98:.86)/MW,vh*(mob?.42:.48)/MH);
-  ox=(vw-MW*fit)/2;oy=vh*(mob?.64:.67)-MH*fit/2;
+  ox=(vw-MW*fit)/2;oy=vh*(mob?.65:.69)-MH*fit/2;
   labels.forEach(function(t){t.setAttribute('font-size',(mob?9:11)/fit)});
   heroTick();
 }
@@ -652,6 +740,19 @@ stack.addEventListener('click',openDetail);
 document.getElementById('closeDetail').addEventListener('click',closeDetail);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(det.classList.contains('open'))closeDetail();else if(body.classList.contains('menu-open'))setMenu(false)}if(e.key==='ArrowRight'&&isInView())go(cur+1,true);if(e.key==='ArrowLeft'&&isInView())go(cur-1,true)});
 function isInView(){var r=destSec.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!det.classList.contains('open')}
+
+/* ---------- SERVICES CAROUSEL ---------- */
+var track=document.getElementById('track'),scs=[].slice.call(track.querySelectorAll('.sc')),dots=document.getElementById('dots');
+scs.forEach(function(c,i){var d=document.createElement('i');dots.appendChild(d);
+  c.querySelector('.sc-plus').addEventListener('click',function(e){e.stopPropagation();var o=!c.classList.contains('open');scs.forEach(function(x){x.classList.remove('open');x.querySelector('.sc-plus').setAttribute('aria-expanded','false')});c.classList.toggle('open',o);this.setAttribute('aria-expanded',o)});
+});
+var dl=dots.querySelectorAll('i');
+function idx(){var best=0,bd=1e9,L=track.getBoundingClientRect().left+parseFloat(getComputedStyle(track).paddingLeft);scs.forEach(function(c,i){var d=Math.abs(c.getBoundingClientRect().left-L);if(d<bd){bd=d;best=i}});return best}
+function upd(){var i=idx();dl.forEach(function(d,j){d.classList.toggle('on',j===i)});document.getElementById('cPrev').disabled=track.scrollLeft<5;document.getElementById('cNext').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-5}
+function goC(i){i=Math.max(0,Math.min(scs.length-1,i));track.scrollTo({left:scs[i].offsetLeft-scs[0].offsetLeft,behavior:'smooth'})}
+document.getElementById('cPrev').addEventListener('click',function(){goC(idx()-1)});
+document.getElementById('cNext').addEventListener('click',function(){goC(idx()+1)});
+track.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});upd();
 })();
 </script>
 </body>
