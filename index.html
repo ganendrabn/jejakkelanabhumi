@@ -374,6 +374,35 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 .dots i{width:8px;height:8px;border-radius:50%;background:rgba(13,12,11,.15);transition:.3s}
 .dots i.on{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
 @media(max-width:640px){.sc{flex-basis:86vw;aspect-ratio:4/5}.sc-l{left:20px;top:20px}.sc-h{left:20px;bottom:22px;right:84px}.sc-more{left:20px;right:20px;bottom:90px}.sc-plus{right:18px;bottom:18px;width:48px;height:48px}.dots{margin-left:20px}.stats{gap:10px}}
+
+/* ================= v3 sections ================= */
+.about .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.about .photo{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.about .photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(38px,5vw,74px);letter-spacing:-.04em;line-height:.98}
+.about .txt{color:#4d4842;margin:26px 0 34px;max-width:560px}
+.about .docs{margin-top:0}
+.testi .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tq{margin:0;background:rgba(243,232,216,.06);border-radius:var(--r);padding:34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.tq blockquote{margin:0;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.3;color:#f3e8d8}
+.tq figcaption{margin-top:30px;font-size:14px;color:rgba(236,220,196,.6)}
+.tq figcaption b{display:block;color:#f3e8d8;font-weight:500;font-size:15px}
+.ggrid{columns:3 280px;column-gap:14px}
+.gi{display:block;width:100%;margin:0 0 14px;border-radius:var(--r);overflow:hidden;position:relative;break-inside:avoid;cursor:zoom-in}
+.gi img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.gi:hover img{transform:scale(1.04)}
+.gi span{position:absolute;left:14px;bottom:14px;font-size:13px;color:#fff;background:rgba(13,12,11,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.gi:hover span,.gi:focus-visible span{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(13,12,11,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 20px 30px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:min(1100px,100%);max-height:calc(100vh - 140px);border-radius:16px;object-fit:contain}
+.lb p{color:rgba(236,220,196,.75);font-size:14px;margin:0}
+.lb .close{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;background:rgba(246,241,234,.9);color:var(--ink);font-size:20px;display:grid;place-items:center}
+.fcta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:70px;margin-bottom:60px;border-bottom:1px solid rgba(236,220,196,.1)}
+.fcta h2{font-size:clamp(38px,5.6vw,84px);letter-spacing:-.045em;line-height:.95;color:#f3e8d8;max-width:820px}
+.fcta h2 em{color:var(--gold)}
+.svc-c{padding-bottom:110px}
+@media(max-width:980px){.about .grid,.testi .tgrid{grid-template-columns:1fr;gap:40px}.tq{min-height:0}}
 @media(prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -385,7 +414,7 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 <header class="nav" id="nav">
   <div class="left">
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i></button>
-    <nav class="links" aria-label="Navigasi utama"><a href="#umroh">Umroh</a><a href="#destinasi">Negara 4 Musim</a><a href="#tentang">Tentang</a></nav>
+    <nav class="links" aria-label="Navigasi utama"><a href="#about">About</a><a href="#services">Services</a><a href="#testimonial">Testimonial</a><a href="#gallery">Gallery</a></nav>
   </div>
   <a class="brand" href="#top" aria-label="Jejak Kelana Bhumi, ke atas"><b>Jejak Kelana</b><small>Bhumi</small></a>
   <div class="right">
@@ -397,11 +426,10 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 <div class="menu" id="menu" aria-hidden="true">
   <div class="wrap">
     <nav>
-      <a href="#top"><span>01</span>Beranda</a>
-      <a href="#umroh"><span>02</span>Private Umroh</a>
-      <a href="#destinasi"><span>03</span>Negara 4 Musim</a>
-      <a href="#layanan"><span>04</span>Layanan</a>
-      <a href="#tentang"><span>05</span>Tentang Kami</a>
+      <a href="#about"><span>01</span>About</a>
+      <a href="#services"><span>02</span>Services</a>
+      <a href="#testimonial"><span>03</span>Testimonial</a>
+      <a href="#gallery"><span>04</span>Gallery</a>
     </nav>
     <aside>
       <h4>WhatsApp</h4><p><a href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">+62 813 9042 2590</a></p>
@@ -438,66 +466,29 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
         <div class="eyebrow">Jejak Kelana Bhumi</div>
         <h2>Travel yang dirancang <em>khusus</em> buat kamu.</h2>
         <p>Dari dokumen, visa, tiket, sampai hotel, semuanya di-handle personal. Kamu tinggal berangkat.</p>
-        <div class="ctas"><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Konsultasi via WhatsApp</a><a class="btn btn-line" href="#umroh" style="color:#f3e8d8">Lihat layanan</a></div>
-        <div class="meta"><div><b>PPIU Resmi</b>SK 30052300262660003</div><div><b>Private</b>No open trip</div><div><b>Personal</b>Handled langsung</div></div>
+        <div class="ctas"><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Konsultasi via WhatsApp</a><a class="btn btn-line" href="#services" style="color:#f3e8d8">Lihat layanan</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="sec intro2">
-  <div class="wrap">
-    <div class="grid">
-      <h2 class="rv">Satu pintu untuk <em>umroh</em> &amp; perjalanan empat musim.</h2>
-      <div class="txt rv"><p>Jejak Kelana Bhumi adalah boutique travel yang ngurus setiap perjalanan secara personal. Kamu ngobrol langsung sama orang yang merancang dan mengurus trip kamu, bukan call center.</p><p>Private, fleksibel, dan resmi. Pace-nya ngikutin kamu, bukan jadwal open trip.</p></div>
-    </div>
-    <div class="stats rv"><div><b>2 layanan</b><span>Umroh &amp; trip 4 musim</span></div><div><b>5 negara</b><span>Turki · Jepang · Korea · India · Rusia</span></div><div><b>1 pintu</b><span>Visa, tiket, hotel, handling</span></div></div>
-  </div>
-</section>
-
-<!-- UMROH -->
-<section class="sec dark umroh" id="umroh">
-  <div class="wrap">
-    <div class="grid">
-      <figure class="photo rv" style="margin:0"><img src="img/umroh/IMG_2391.jpg" alt="Rombongan jamaah Jejak Kelana Bhumi di depan Masjid Nabawi, Madinah" loading="lazy"><span class="tag">Rombongan kami · Madinah</span></figure>
-      <div>
-        <div class="eyebrow rv">Private Umroh</div>
-        <h2 class="rv">Ibadah dengan <em>tenang</em>, semua sudah tertata.</h2>
-        <p class="lead rv">Umroh privat untuk keluarga dan rombongan kecil. Dari visa dan pendaftaran resmi sampai mutowif yang mendampingi di Tanah Suci, kami yang urus semuanya.</p>
-        <div class="badge rv"><div class="seal">PPIU</div><div><b>Penyelenggara Umroh Resmi</b><span>SK PPIU 30052300262660003</span></div></div>
-        <div class="svc4 rv">
-          <div><h3>Dokumen &amp; izin</h3><ul><li>Provider visa umroh</li><li>Pendaftaran Siskopatuh</li></ul></div>
-          <div><h3>Perjalanan</h3><ul><li>Tiket pesawat</li><li>Transportasi di Saudi</li></ul></div>
-          <div><h3>Akomodasi</h3><ul><li>Hotel di Makkah &amp; Madinah</li><li>Paket LA all-in</li></ul></div>
-          <div><h3>Pendampingan</h3><ul><li>Mutowif berpengalaman</li><li>Handling bandara &amp; hotel</li></ul></div>
-        </div>
-        <div class="ctas rv"><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20private%20umroh." target="_blank" rel="noopener">Konsultasi umroh</a></div>
-      </div>
-    </div>
-    <div class="strip">
-      <figure class="rv"><img src="img/umroh/IMG_6990.jpg" alt="Rombongan jamaah di Masjid Ghamamah, Madinah" loading="lazy"><figcaption>Masjid Ghamamah</figcaption></figure>
-      <figure class="rv"><img src="img/umroh/IMG_7129.jpg" alt="Kubah hijau Masjid Nabawi" loading="lazy"><figcaption>Masjid Nabawi</figcaption></figure>
-      <figure class="rv"><img src="img/umroh/IMG_6137.jpg" alt="Hotel di sekitar Masjidil Haram, Makkah" loading="lazy"><figcaption>Hotel · Makkah</figcaption></figure>
-      <figure class="rv"><img src="img/umroh/IMG_7633.jpg" alt="Payung di pelataran Masjid Nabawi" loading="lazy"><figcaption>Pelataran Nabawi</figcaption></figure>
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap grid">
+    <figure class="photo rv"><img src="img/umroh/IMG_2391.jpg" alt="Rombongan jamaah Jejak Kelana Bhumi di depan Masjid Nabawi, Madinah" loading="lazy"></figure>
+    <div>
+      <div class="eyebrow rv">About</div>
+      <h2 class="rv">Bukan agen besar. <em>Justru itu</em> bedanya.</h2>
+      <p class="txt rv">Jejak Kelana Bhumi adalah boutique travel untuk private umroh dan perjalanan ke negara empat musim. Setiap klien di-handle langsung, gak dioper ke banyak pihak. Kamu ngobrol sama orang yang merancang dan mengurus perjalanan kamu dari awal sampai pulang.</p>
+      <div class="docs rv"><div><b>Perusahaan</b><span>PT Jejak Kelana Bhumi</span></div><div><b>SK PPIU</b><span>30052300262660003</span></div><div><b>NIB</b><span>2504260039019</span></div></div>
     </div>
   </div>
-</section>
-
-<!-- DESTINATIONS -->
-<section class="dest" id="destinasi" aria-roledescription="carousel" aria-label="Destinasi negara 4 musim">
-  <div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div>
-  <div class="head"><div class="wrap"><div><div class="eyebrow" style="color:var(--gold);margin:0">Negara 4 Musim</div></div><p>Tiap musim punya ceritanya sendiri. Kami susun itinerary privat sesuai musim, pace, dan kebutuhan rombongan kamu.</p></div></div>
-  <div class="stack" id="stack"></div>
-  <div class="name"><h2 id="dname">Turki</h2><div class="season" id="dseason"></div></div>
-  <button class="btn open" id="openDetail">Lihat detail <i>+</i></button>
-  <div class="tabs"><div class="wrap"><div class="tablist" id="tablist" role="tablist"></div><div class="arrows"><button id="prev" aria-label="Sebelumnya">&#8592;</button><button id="next" aria-label="Berikutnya">&#8594;</button></div></div></div>
 </section>
 
 <!-- SERVICES CAROUSEL (Lightship-style) -->
-<section class="sec svc-c" id="layanan">
+<section class="sec svc-c" id="services">
   <div class="wrap">
-    <div class="sec-head center"><div class="eyebrow rv">Layanan</div><h2 class="rv">Satu tim, dari dokumen <em>sampai pulang</em>.</h2></div>
+    <div class="sec-head center"><div class="eyebrow rv">Services</div><h2 class="rv">Umroh &amp; negara empat musim, <em>satu pintu</em>.</h2></div>
   </div>
   <div class="track" id="track">
     <article class="sc"><img src="img/umroh/IMG_7129.jpg" alt="Private Umroh" loading="lazy"><span class="sc-l">Private Umroh</span><h3 class="sc-h">Ibadah tenang, semua <em>tertata</em>.</h3>
@@ -520,53 +511,44 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
   <div class="wrap ctrl"><button class="rb" id="cPrev" aria-label="Sebelumnya">&#8592;</button><button class="rb" id="cNext" aria-label="Berikutnya">&#8594;</button><div class="dots" id="dots"></div></div>
 </section>
 
-<!-- STEPS -->
-<section class="sec dark">
+<!-- DESTINATIONS -->
+<section class="dest" id="destinasi" aria-roledescription="carousel" aria-label="Destinasi negara 4 musim">
+  <div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="head"><div class="wrap"><div><div class="eyebrow" style="color:var(--gold);margin:0">Negara 4 Musim</div></div><p>Tiap musim punya ceritanya sendiri. Kami susun itinerary privat sesuai musim, pace, dan kebutuhan rombongan kamu.</p></div></div>
+  <div class="stack" id="stack"></div>
+  <div class="name"><h2 id="dname">Turki</h2><div class="season" id="dseason"></div></div>
+  <button class="btn open" id="openDetail">Lihat detail <i>+</i></button>
+  <div class="tabs"><div class="wrap"><div class="tablist" id="tablist" role="tablist"></div><div class="arrows"><button id="prev" aria-label="Sebelumnya">&#8592;</button><button id="next" aria-label="Berikutnya">&#8594;</button></div></div></div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="sec dark testi" id="testimonial">
   <div class="wrap">
-    <div class="sec-head"><h2 class="rv">Simple, dari awal <em>sampai pulang</em>.</h2></div>
-    <div class="steps">
-      <div class="rv"><h3>Konsultasi</h3><p>Ceritain tujuan, tanggal, jumlah orang, dan travel style kamu.</p></div>
-      <div class="rv"><h3>Planning</h3><p>Kami susun itinerary dan estimasi budget yang pas.</p></div>
-      <div class="rv"><h3>Handling</h3><p>Dokumen, visa, tiket, hotel, sampai transport, kami yang urus.</p></div>
-      <div class="rv"><h3>Berangkat</h3><p>Kamu tinggal enjoy. Kami tetap standby kalau butuh apa-apa.</p></div>
+    <div class="sec-head center"><div class="eyebrow rv">Testimonial</div><h2 class="rv">Kata mereka yang <em>sudah berangkat</em>.</h2></div>
+    <div class="tgrid">
+      <figure class="tq rv"><blockquote>[Testimoni jamaah 1, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Private Umroh · 2026]</span></figcaption></figure>
+      <figure class="tq rv"><blockquote>[Testimoni klien 2, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Trip Jepang · 2026]</span></figcaption></figure>
+      <figure class="tq rv"><blockquote>[Testimoni klien 3, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Trip Turki · 2026]</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- TRUST -->
-<section class="sec trust" id="tentang">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow rv">Tentang Kami</div>
-      <h2 class="rv">Bukan agen besar. <em>Justru itu</em> bedanya.</h2>
-      <p class="txt rv">Setiap klien di-handle langsung, gak dioper ke banyak pihak. Dan karena urusannya ibadah dan perjalanan jauh, legalitas kami bisa kamu cek kapan aja.</p>
-      <div class="docs rv"><div><b>Perusahaan</b><span>PT Jejak Kelana Bhumi</span></div><div><b>SK PPIU</b><span>30052300262660003</span></div><div><b>NIB</b><span>2504260039019</span></div></div>
-    </div>
-    <div class="why">
-      <div class="rv"><h3>Personal</h3><p>Kamu ngobrol langsung sama orang yang mengurus trip kamu.</p></div>
-      <div class="rv"><h3>Private &amp; fleksibel</h3><p>No open trip schedule. Pace-nya ngikutin kamu.</p></div>
-      <div class="rv"><h3>End-to-end</h3><p>Visa, tiket, hotel, sampai handling di lokasi, semua satu pintu.</p></div>
-      <div class="rv"><h3>Resmi</h3><p>Penyelenggara umroh berizin PPIU dan perusahaan terdaftar dengan NIB.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="sec dark cta">
+<!-- GALLERY -->
+<section class="sec gallery" id="gallery">
   <div class="wrap">
-    <div class="eyebrow rv" style="justify-content:center">Let's Talk</div>
-    <h2 class="rv">Udah ada rencana? <em>Yuk, ngobrol dulu.</em></h2>
-    <p class="rv">Ceritain tujuan, tanggal, dan jumlah orangnya. Sisanya kita susun bareng.</p>
-    <a class="btn btn-gold rv" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Chat via WhatsApp</a>
+    <div class="sec-head center"><div class="eyebrow rv">Gallery</div><h2 class="rv">Dari perjalanan <em>kami</em>.</h2></div>
+    <div class="ggrid"><button class="gi rv" data-src="img/umroh/IMG_2391.jpg" data-cap="Rombongan di Masjid Nabawi"><img src="img/umroh/IMG_2391.jpg" alt="Rombongan di Masjid Nabawi" loading="lazy"><span>Rombongan di Masjid Nabawi</span></button><button class="gi rv" data-src="img/umroh/IMG_7129.jpg" data-cap="Kubah hijau Masjid Nabawi"><img src="img/umroh/IMG_7129.jpg" alt="Kubah hijau Masjid Nabawi" loading="lazy"><span>Kubah hijau Masjid Nabawi</span></button><button class="gi rv" data-src="img/umroh/IMG_6990.jpg" data-cap="Rombongan di Masjid Ghamamah"><img src="img/umroh/IMG_6990.jpg" alt="Rombongan di Masjid Ghamamah" loading="lazy"><span>Rombongan di Masjid Ghamamah</span></button><button class="gi rv" data-src="img/umroh/IMG_6136.jpg" data-cap="Hotel di Makkah"><img src="img/umroh/IMG_6136.jpg" alt="Hotel di Makkah" loading="lazy"><span>Hotel di Makkah</span></button><button class="gi rv" data-src="img/umroh/IMG_7630.jpg" data-cap="Lorong hotel"><img src="img/umroh/IMG_7630.jpg" alt="Lorong hotel" loading="lazy"><span>Lorong hotel</span></button><button class="gi rv" data-src="img/umroh/IMG_7633.jpg" data-cap="Payung Nabawi"><img src="img/umroh/IMG_7633.jpg" alt="Payung Nabawi" loading="lazy"><span>Payung Nabawi</span></button><button class="gi rv" data-src="img/umroh/IMG_7113.jpg" data-cap="Menara Masjid Nabawi"><img src="img/umroh/IMG_7113.jpg" alt="Menara Masjid Nabawi" loading="lazy"><span>Menara Masjid Nabawi</span></button><button class="gi rv" data-src="img/umroh/IMG_6137.jpg" data-cap="Hotel dekat Masjidil Haram"><img src="img/umroh/IMG_6137.jpg" alt="Hotel dekat Masjidil Haram" loading="lazy"><span>Hotel dekat Masjidil Haram</span></button><button class="gi rv" data-src="img/umroh/IMG_7136.jpg" data-cap="Masjid Nabawi di sore hari"><img src="img/umroh/IMG_7136.jpg" alt="Masjid Nabawi di sore hari" loading="lazy"><span>Masjid Nabawi di sore hari</span></button><button class="gi rv" data-src="img/umroh/IMG_6138.jpg" data-cap="Kawasan Jabal Omar, Makkah"><img src="img/umroh/IMG_6138.jpg" alt="Kawasan Jabal Omar, Makkah" loading="lazy"><span>Kawasan Jabal Omar, Makkah</span></button><button class="gi rv" data-src="img/umroh/IMG_7101.jpg" data-cap="Menara Nabawi"><img src="img/umroh/IMG_7101.jpg" alt="Menara Nabawi" loading="lazy"><span>Menara Nabawi</span></button></div>
   </div>
 </section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><button class="close" id="lbClose" aria-label="Tutup">&#10005;</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
+    <div class="fcta"><h2>Udah ada rencana? <em>Yuk, ngobrol dulu.</em></h2><a class="btn btn-gold" href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">Chat via WhatsApp</a></div>
     <div class="grid">
       <div><div class="brand"><b>Jejak Kelana</b><small style="text-align:left">Bhumi</small></div><p style="margin-top:20px;max-width:300px">Private umroh dan private trip ke negara 4 musim.</p></div>
-      <div><h4>Layanan</h4><p style="margin:0"><a href="#umroh">Private Umroh</a><br><a href="#destinasi">Negara 4 Musim</a><br><a href="#layanan">Visa · Hotel · Tiket</a></p></div>
+      <div><h4>Menu</h4><p style="margin:0"><a href="#about">About</a><br><a href="#services">Services</a><br><a href="#testimonial">Testimonial</a><br><a href="#gallery">Gallery</a></p></div>
       <div><h4>Kontak</h4><p style="margin:0">WhatsApp<br><a href="https://wa.me/6281390422590?text=Halo%20Jejak%20Kelana%20Bhumi%2C%20saya%20mau%20konsultasi%20soal%20perjalanan." target="_blank" rel="noopener">+62 813 9042 2590</a></p><p style="margin-top:12px">Email<br><a href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></p></div>
       <div><h4>Resmi</h4><p style="margin:0">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p></div>
     </div>
@@ -623,8 +605,9 @@ function layout(){
   svg.setAttribute('viewBox','0 0 '+vw+' '+vh);
   img.setAttribute('width',vw);img.setAttribute('height',vh);
   var mob=vw<700;
-  fit=Math.min(vw*(mob?.98:.86)/MW,vh*(mob?.42:.48)/MH);
-  ox=(vw-MW*fit)/2;oy=vh*(mob?.65:.69)-MH*fit/2;
+  var ib=intro.offsetTop+intro.offsetHeight+(mob?26:34),avail=vh-ib-(mob?70:80);
+  fit=Math.min(vw*(mob?.98:.86)/MW,avail/MH);
+  ox=(vw-MW*fit)/2;oy=ib+Math.max(0,(avail-MH*fit)/2);
   labels.forEach(function(t){t.setAttribute('font-size',(mob?9:11)/fit)});
   heroTick();
 }
@@ -753,6 +736,13 @@ function goC(i){i=Math.max(0,Math.min(scs.length-1,i));track.scrollTo({left:scs[
 document.getElementById('cPrev').addEventListener('click',function(){goC(idx()-1)});
 document.getElementById('cNext').addEventListener('click',function(){goC(idx()+1)});
 track.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});upd();
+
+/* ---------- GALLERY LIGHTBOX ---------- */
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.gi').forEach(function(g){g.addEventListener('click',function(){lbImg.src=g.dataset.src;lbImg.alt=g.dataset.cap;lbCap.textContent=g.dataset.cap;lb.classList.add('on');body.style.overflow='hidden'})});
+function lbClose(){lb.classList.remove('on');body.style.overflow=''}
+document.getElementById('lbClose').addEventListener('click',lbClose);lb.addEventListener('click',function(e){if(e.target===lb)lbClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))lbClose()});
 })();
 </script>
 </body>
