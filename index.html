@@ -717,6 +717,16 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
 .ab-lists li{font-size:14px;line-height:1.35;padding:10px 0;border-bottom:1px solid rgba(13,12,11,.1);color:var(--ink)}
 @media(max-width:980px){.ab-grid{grid-template-columns:1fr;align-items:start}}
 @media(max-width:640px){.ab-state{font-size:26px}.ab-lists{grid-template-columns:1fr;gap:24px}.ab-lbl span:last-child{display:none}}
+
+/* ===== v10: umroh journey rows ===== */
+.jr{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid rgba(13,12,11,.12)}
+.jr li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:22px 0;border-bottom:1px solid rgba(13,12,11,.12)}
+.jr .jn{font-size:13px;color:var(--gold2);font-weight:500;padding-top:5px}
+.jr h3{font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.25;margin:0 0 6px}
+.jr p{grid-column:2;margin:0;font-size:15.5px;line-height:1.6;color:#6b645c;max-width:48ch}
+.jr-note{margin:20px 0 0;font-size:15px;color:#6b645c}
+.jr-note b{font-weight:500;color:var(--ink)}
+.umroh .ctas,.umr .ctas{margin-top:32px}
 </style>
 </head>
 <body>
@@ -801,12 +811,12 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
           <div class="lv-row"><div><b>Makkah</b><span class="lv-t" data-tz="Asia/Riyadh">--:--</span><span class="lv-c" data-city="makkah">--°C</span></div><div><b>Madinah</b><span class="lv-t" data-tz="Asia/Riyadh">--:--</span><span class="lv-c" data-city="madinah">--°C</span></div></div>
           <small class="lv-diff" data-tz="Asia/Riyadh"></small>
         </div>
-        <div class="incl4 rv">
-          <div><h3 data-i="u_g1">Dokumen &amp; izin</h3><ul><li data-i="u_g1a">Provider visa umroh</li><li data-i="u_g1b">Pendaftaran Siskopatuh</li></ul></div>
-          <div><h3 data-i="u_g2">Perjalanan</h3><ul><li data-i="u_g2a">Tiket pesawat</li><li data-i="u_g2b">Transportasi di Saudi</li></ul></div>
-          <div><h3 data-i="u_g3">Akomodasi</h3><ul><li data-i="u_g3a">Hotel di Makkah &amp; Madinah</li><li data-i="u_g3b">Paket LA all-in</li></ul></div>
-          <div><h3 data-i="u_g4">Pendampingan</h3><ul><li data-i="u_g4a">Mutowif berpengalaman</li><li data-i="u_g4b">Handling bandara &amp; hotel</li></ul></div>
-        </div>
+        <ol class="jr rv">
+          <li><span class="jn">01</span><h3 data-i="u_j1">Sebelum berangkat</h3><p data-i="u_j1p">Visa umroh, pendaftaran Siskopatuh, dan tiket pesawat. Dokumen beres sebelum koper dibuka.</p></li>
+          <li><span class="jn">02</span><h3 data-i="u_j2">Tiba di Saudi</h3><p data-i="u_j2p">Handling bandara, transportasi, dan hotel di Makkah &amp; Madinah yang dekat ke masjid.</p></li>
+          <li><span class="jn">03</span><h3 data-i="u_j3">Selama ibadah</h3><p data-i="u_j3p">Mutowif berpengalaman mendampingi rombongan kamu, bukan rombongan orang lain.</p></li>
+        </ol>
+        <p class="jr-note rv" data-i="u_jn">Mau ambil satu-satu atau semuanya sekaligus lewat <b>paket LA all-in</b>, bisa.</p>
         <div class="ctas rv"><a class="btn btn-gold" data-wa="umroh" href="#" target="_blank" rel="noopener" data-i="u_cta">Konsultasi umroh</a><a class="btn btn-line" href="#gallery" data-i="u_cta2">Lihat dokumentasi</a></div>
       </div>
     </div>
@@ -944,7 +954,7 @@ var T={
  f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See services',
  a_h2:'Not a big agency. <em>That\'s</em> the point.',a_tag:'Private umrah &amp; private trips',a_state:'Jejak Kelana Bhumi is a <b>boutique travel</b> company for <b>private umrah</b> and <b>private trips</b> abroad. Not a big agency, so every trip is handled <b>directly</b>, from the first chat until you are home.',a_l1:'Services',a_l2:'Licensing',a_s1:'Private Umrah',a_s2:'Visa &amp; Siskopatuh',a_s3:'Hotel &amp; Ticket',a_s4:'Private Trip',a_p:'Jejak Kelana Bhumi is a boutique travel company for private umrah and seasonal journeys. Every client is handled directly, never passed around. You talk to the person who plans and manages your trip, from the first chat until you\'re home.',a_co:'Company',
  u_h2:'Private umrah, <em>calm</em> from departure to return.',u_p:'For families and small groups who want to worship on their own schedule. We prepare the documents, travel and guidance, so you can focus on your worship.',u_cap:'Our group · Madinah',u_reg:'Registered in SISKOPATUH',u_live:'Right now in the Holy Land',
- u_g1:'Documents &amp; permits',u_g1a:'Umrah visa provider',u_g1b:'Siskopatuh registration',u_g2:'Travel',u_g2a:'Flights',u_g2b:'Ground transport in Saudi',u_g3:'Accommodation',u_g3a:'Hotels in Makkah &amp; Madinah',u_g3b:'All-in land arrangement',u_g4:'Guidance',u_g4a:'Experienced mutawwif',u_g4b:'Airport &amp; hotel handling',u_cta:'Ask about umrah',u_cta2:'See our trips',
+ u_g1:'Documents &amp; permits',u_g1a:'Umrah visa provider',u_g1b:'Siskopatuh registration',u_g2:'Travel',u_g2a:'Flights',u_g2b:'Ground transport in Saudi',u_g3:'Accommodation',u_g3a:'Hotels in Makkah &amp; Madinah',u_g3b:'All-in land arrangement',u_g4:'Guidance',u_g4a:'Experienced mutawwif',u_g4b:'Airport &amp; hotel handling',u_j1:'Before you fly',u_j1p:'Umrah visa, Siskopatuh registration and flights. Paperwork done before you pack.',u_j2:'Arriving in Saudi',u_j2p:'Airport handling, ground transport and hotels in Makkah &amp; Madinah close to the mosques.',u_j3:'During your worship',u_j3p:'An experienced mutawwif guides your group, and only your group.',u_jn:'Take one service or all of them at once with an <b>all-in land arrangement</b>.',u_cta:'Ask about umrah',u_cta2:'See our trips',
  s_h2:'One team, <em>one door</em>.',
  c1l:'Visa &amp; Siskopatuh',c1h:'Paperwork sorted before you <em>fly</em>.',c1a:'Umrah visa provider',c1b:'Siskopatuh registration',c1c:'Tourist visas for Seasonal Journeys',c1d:'Document checks',c1cta:'Ask about visas',
  c2l:'Hotels &amp; Flights',c2h:'Close to Haram, close to <em>Nabawi</em>.',c2a:'Flights',c2b:'Hotels in Makkah &amp; Madinah',c2c:'Hotels &amp; flights for overseas trips',c2cta:'Check availability',
