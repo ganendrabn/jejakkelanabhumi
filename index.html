@@ -703,6 +703,20 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
 @media(max-width:640px){:root{--cp:24px;--cp-lg:28px}
  .sec-head h2,.t-head h2,.about h2,.umr-top h2,.intro2 h2,.umroh h2,.trust h2,.fcta h2,.td-head h3{font-size:34px}
  .bento li.wide{padding:20px}.t-nav{top:auto;bottom:var(--cp-lg)}.t-cta h3{margin-top:36px}}
+
+/* ===== v9: about, statement tone ===== */
+.about2{background:var(--cream);background-image:radial-gradient(rgba(13,12,11,.09) 1px,transparent 1.2px);background-size:28px 28px;background-position:14px 14px}
+.ab-lbl{display:flex;justify-content:space-between;font-size:13px;color:#8a8279;padding-bottom:18px;border-bottom:1px solid rgba(13,12,11,.12);margin-bottom:clamp(48px,7vw,96px)}
+.ab-lbl span:first-child{color:var(--ink);font-weight:500}
+.ab-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(48px,7vw,120px);align-items:end}
+.ab-state{margin:0;max-width:none!important;font-size:clamp(28px,3.1vw,44px);line-height:1.22;letter-spacing:-.03em;font-weight:400;color:#a39a90}
+.ab-state b{font-weight:400;color:var(--ink)}
+.ab-lists{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ab-lists h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#8a8279;margin:0 0 12px}
+.ab-lists ul{list-style:none;margin:0;padding:0}
+.ab-lists li{font-size:14px;line-height:1.35;padding:10px 0;border-bottom:1px solid rgba(13,12,11,.1);color:var(--ink)}
+@media(max-width:980px){.ab-grid{grid-template-columns:1fr;align-items:start}}
+@media(max-width:640px){.ab-state{font-size:26px}.ab-lists{grid-template-columns:1fr;gap:24px}.ab-lbl span:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -755,14 +769,15 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
 </section>
 
 <!-- ABOUT -->
-<section class="sec about" id="about">
-  <div class="wrap grid">
-    <figure class="photo rv"><img src="img/umroh/IMG_6990.jpg" alt="Rombongan Jejak Kelana Bhumi di Masjid Ghamamah, Madinah" loading="lazy"></figure>
-    <div>
-      <div class="eyebrow rv" data-i="n_about">Tentang</div>
-      <h2 class="rv" data-i="a_h2">Bukan agen besar. <em>Justru itu</em> bedanya.</h2>
-      <p class="txt rv" data-i="a_p">Jejak Kelana Bhumi adalah boutique travel untuk private umroh dan perjalanan lintas musim. Setiap klien di-handle langsung, gak dioper ke banyak pihak. Kamu ngobrol sama orang yang merancang dan mengurus perjalanan kamu dari awal sampai pulang.</p>
-      <div class="docs rv"><div><b data-i="a_co">Perusahaan</b><span>PT Jejak Kelana Bhumi</span></div><div><b>SK PPIU</b><span>30052300262660003</span></div><div><b>NIB</b><span>2504260039019</span></div></div>
+<section class="sec about2" id="about">
+  <div class="wrap">
+    <div class="ab-lbl rv"><span data-i="n_about">Tentang</span><span data-i="a_tag">Private umroh &amp; trip lintas musim</span></div>
+    <div class="ab-grid">
+      <p class="ab-state rv" data-i="a_state">Jejak Kelana Bhumi adalah <b>boutique travel</b> untuk <b>private umroh</b> dan <b>perjalanan lintas musim</b>. Bukan agen besar, jadi setiap perjalanan diurus <b>langsung</b>, dari chat pertama sampai kamu pulang.</p>
+      <div class="ab-lists rv">
+        <div><h4 data-i="a_l1">Layanan</h4><ul><li data-i="a_s1">Private umroh</li><li data-i="a_s2">Visa &amp; Siskopatuh</li><li data-i="a_s3">Hotel &amp; tiket</li><li data-i="a_s4">Trip lintas musim</li></ul></div>
+        <div><h4 data-i="a_l2">Legalitas</h4><ul><li>PT Jejak Kelana Bhumi</li><li>SK PPIU 30052300262660003</li><li>NIB 2504260039019</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -927,7 +942,7 @@ var T={
  wa_nav:'WhatsApp',wa_float:'Chat with us',
  h_eye:'Boutique Travel · Licensed Umrah Operator',h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>four seasons</em>',h_sub:'Private umrah and private trips to Turkey, Japan, Korea, India, and Russia.',h_cue:'Scroll',
  f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See services',
- a_h2:'Not a big agency. <em>That\'s</em> the point.',a_p:'Jejak Kelana Bhumi is a boutique travel company for private umrah and seasonal journeys. Every client is handled directly, never passed around. You talk to the person who plans and manages your trip, from the first chat until you\'re home.',a_co:'Company',
+ a_h2:'Not a big agency. <em>That\'s</em> the point.',a_tag:'Private umrah &amp; seasonal trips',a_state:'Jejak Kelana Bhumi is a <b>boutique travel</b> company for <b>private umrah</b> and <b>seasonal journeys</b>. Not a big agency, so every trip is handled <b>directly</b>, from the first chat until you are home.',a_l1:'Services',a_l2:'Licensing',a_s1:'Private umrah',a_s2:'Visa &amp; Siskopatuh',a_s3:'Hotels &amp; flights',a_s4:'Seasonal trips',a_p:'Jejak Kelana Bhumi is a boutique travel company for private umrah and seasonal journeys. Every client is handled directly, never passed around. You talk to the person who plans and manages your trip, from the first chat until you\'re home.',a_co:'Company',
  u_h2:'Private umrah, <em>calm</em> from departure to return.',u_p:'For families and small groups who want to worship on their own schedule. We prepare the documents, travel and guidance, so you can focus on your worship.',u_cap:'Our group · Madinah',u_reg:'Registered in SISKOPATUH',u_live:'Right now in the Holy Land',
  u_g1:'Documents &amp; permits',u_g1a:'Umrah visa provider',u_g1b:'Siskopatuh registration',u_g2:'Travel',u_g2a:'Flights',u_g2b:'Ground transport in Saudi',u_g3:'Accommodation',u_g3a:'Hotels in Makkah &amp; Madinah',u_g3b:'All-in land arrangement',u_g4:'Guidance',u_g4a:'Experienced mutawwif',u_g4b:'Airport &amp; hotel handling',u_cta:'Ask about umrah',u_cta2:'See our trips',
  s_h2:'One team, <em>one door</em>.',
