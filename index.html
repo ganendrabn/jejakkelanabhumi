@@ -756,6 +756,19 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 .umr-reg img{height:28px;width:auto}
 @media(max-width:980px){.ugrid{grid-template-columns:1fr 1fr}.uc:nth-child(3n){border-right:1px solid rgba(13,12,11,.1)}.uc:nth-child(2n){border-right:0}.uc:nth-last-child(-n+3){border-bottom:1px solid rgba(13,12,11,.1)}.uc:nth-last-child(-n+1){border-bottom:0}.uc-live{grid-column:1/-1}}
 @media(max-width:640px){.ugrid{grid-template-columns:1fr;border-radius:22px}.uc{min-height:0;border-right:0!important;padding-top:22px}.uc h3{margin-top:28px}.uc-a{width:38px;height:38px;top:14px;right:14px}.uc-live{grid-column:auto}}
+
+/* ===== v12: trip services strip, umroh note ===== */
+.umr-note{margin:22px 0 0;font-size:15.5px;color:#6b645c}
+.umr-note b{font-weight:500;color:var(--ink)}
+.trip-svc{padding-top:96px;padding-bottom:40px}
+.ts-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:36px}
+.ts-head h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.035em;font-weight:500;margin:0}
+.ts-head p{margin:0;font-size:17px;line-height:1.6;color:#5d5750;max-width:46ch}
+.ugrid4{margin-top:0;grid-template-columns:repeat(4,1fr)}
+.ugrid4 .uc{border-bottom:0!important;border-right:1px solid rgba(13,12,11,.1)!important;min-height:230px}
+.ugrid4 .uc:last-child{border-right:0!important}
+@media(max-width:980px){.ts-head{grid-template-columns:1fr;gap:16px}.ugrid4{grid-template-columns:1fr 1fr}.ugrid4 .uc:nth-child(2n){border-right:0!important}.ugrid4 .uc:nth-child(-n+2){border-bottom:1px solid rgba(13,12,11,.1)!important}}
+@media(max-width:640px){.ugrid4{grid-template-columns:1fr}.ugrid4 .uc{border-right:0!important;border-bottom:1px solid rgba(13,12,11,.1)!important;min-height:0}.ugrid4 .uc:last-child{border-bottom:0!important}}
 </style>
 </head>
 <body>
@@ -763,7 +776,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="left">
-    <nav class="links" aria-label="Navigasi utama"><a href="#about" data-i="n_about">Tentang</a><a href="#umroh" data-i="n_umroh">Umroh</a><a href="#services" data-i="n_services">Layanan</a><a href="#testimonial" data-i="n_testi">Testimoni</a><a href="#gallery" data-i="n_gallery">Galeri</a></nav>
+    <nav class="links" aria-label="Navigasi utama"><a href="#about" data-i="n_about">Tentang</a><a href="#umroh" data-i="n_umroh">Umroh</a><a href="#destinasi" data-i="km">Private Trip</a><a href="#testimonial" data-i="n_testi">Testimoni</a><a href="#gallery" data-i="n_gallery">Galeri</a></nav>
   </div>
   <a class="brand" href="#top" aria-label="Jejak Kelana Bhumi"><b>Jejak Kelana</b><small>Bhumi</small></a>
   <div class="right">
@@ -776,8 +789,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
   <a href="#top" data-s="top"><span data-i="d_home">Beranda</span></a>
   <a href="#about" data-s="about"><span data-i="n_about">Tentang</span></a>
   <a href="#umroh" data-s="umroh"><span data-i="n_umroh">Umroh</span></a>
-  <a href="#services" data-s="services"><span data-i="n_services">Layanan</span></a>
-  <a href="#destinasi" data-s="destinasi"><span data-i="km">Kelana Musim</span></a>
+  <a href="#destinasi" data-s="destinasi"><span data-i="km">Private Trip</span></a>
   <a href="#testimonial" data-s="testimonial"><span data-i="n_testi">Testimoni</span></a>
   <a href="#gallery" data-s="gallery"><span data-i="n_gallery">Galeri</span></a>
 </nav>
@@ -847,43 +859,35 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
         <small class="lv-diff" data-tz="Asia/Riyadh"></small>
       </div>
     </div>
+    <p class="umr-note rv" data-i="u_note"><b>Gak harus ambil semuanya.</b> Butuh visa aja, hotel aja, atau tiket aja, bisa. Klik layanan yang kamu perlu.</p>
     <div class="umr-reg rv"><img src="img/siskopatuh.png" alt="SISKOPATUH" width="96" height="42"><span data-i="u_reg2">Terdaftar di SISKOPATUH · SK PPIU 30052300262660003</span></div>
   </div>
 </section>
 
-<!-- SERVICES CAROUSEL -->
-<section class="sec svc-c" id="services">
-  <div class="wrap">
-    <div class="sec-head center"><div class="eyebrow rv" data-i="n_services">Layanan</div><h2 class="rv" data-i="s_h2">Satu tim, <em>satu pintu</em>.</h2></div>
-  </div>
-  <div class="track" id="track">
-    <article class="sc"><img src="img/umroh/IMG_7101.jpg" alt="" loading="lazy"><span class="sc-l" data-i="c1l">Visa &amp; Siskopatuh</span><h3 class="sc-h" data-i="c1h">Dokumen beres sebelum <em>berangkat</em>.</h3>
-      <div class="sc-more"><ul><li data-i="c1a">Provider visa umroh</li><li data-i="c1b">Pendaftaran Siskopatuh</li><li data-i="c1c">Visa turis Kelana Musim</li><li data-i="c1d">Cek kelengkapan dokumen</li></ul><a class="btn btn-gold" data-wa="general" href="#" target="_blank" rel="noopener" data-i="c1cta">Tanya visa</a></div>
-      <button class="sc-plus" aria-label="Detail" aria-expanded="false"><span>+</span></button></article>
-    <article class="sc"><img src="img/umroh/IMG_6137.jpg" alt="" loading="lazy"><span class="sc-l" data-i="c2l">Hotel &amp; Tiket</span><h3 class="sc-h" data-i="c2h">Dekat Haram, dekat <em>Nabawi</em>.</h3>
-      <div class="sc-more"><ul><li data-i="c2a">Tiket pesawat</li><li data-i="c2b">Hotel di Makkah &amp; Madinah</li><li data-i="c2c">Hotel &amp; tiket trip luar negeri</li></ul><a class="btn btn-gold" data-wa="general" href="#" target="_blank" rel="noopener" data-i="c2cta">Cek ketersediaan</a></div>
-      <button class="sc-plus" aria-label="Detail" aria-expanded="false"><span>+</span></button></article>
-    <article class="sc"><img src="img/umroh/IMG_7633.jpg" alt="" loading="lazy"><span class="sc-l" data-i="c3l">Transport &amp; Handling</span><h3 class="sc-h" data-i="c3h">Dijemput, diantar, <em>ditemani</em>.</h3>
-      <div class="sc-more"><ul><li data-i="c3a">Transportasi selama di Saudi</li><li data-i="c3b">Handling bandara &amp; hotel</li><li data-i="c3c">Mutowif berpengalaman</li></ul><a class="btn btn-gold" data-wa="umroh" href="#" target="_blank" rel="noopener" data-i="c3cta">Tanya detail</a></div>
-      <button class="sc-plus" aria-label="Detail" aria-expanded="false"><span>+</span></button></article>
-    <article class="sc"><img src="img/dest/jepang-1.jpg" alt="" loading="lazy"><span class="sc-l" data-i="km">Kelana Musim</span><h3 class="sc-h" data-i="c4h">Itinerary privat sesuai <em>musim</em>.</h3>
-      <div class="sc-more"><ul><li data-i="c4a">Turki · Jepang · Korea · India · Rusia</li><li data-i="c4b">Private trip, tanpa open trip</li><li data-i="c4c">Visa, hotel &amp; tiket</li></ul><a class="btn btn-gold" data-wa="trip" href="#" target="_blank" rel="noopener" data-i="c4cta">Tanya trip</a></div>
-      <button class="sc-plus" aria-label="Detail" aria-expanded="false"><span>+</span></button></article>
-  </div>
-  <div class="wrap ctrl"><button class="rb" id="cPrev" aria-label="Prev">&#8592;</button><button class="rb" id="cNext" aria-label="Next">&#8594;</button><div class="dots" id="dots"></div></div>
-</section>
-
-<!-- KELANA MUSIM slider -->
-<section class="dest" id="destinasi" aria-roledescription="carousel" aria-label="Kelana Musim">
+<!-- PRIVATE TRIP slider -->
+<section class="dest" id="destinasi" aria-roledescription="carousel" aria-label="Private Trip">
   <div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div>
   <div class="head"><div class="wrap">
-    <div><div class="eyebrow" style="margin:0" data-i="km">Kelana Musim</div></div>
+    <div><div class="eyebrow" style="margin:0" data-i="km">Private Trip</div></div>
     <div class="live live-dest" id="liveDest"><div class="lv-head"><i class="ldot"></i><b class="lv-city"></b><span class="lv-t"></span><span class="lv-c"></span></div><small class="lv-diff"></small></div>
   </div></div>
   <div class="stack" id="stack"></div>
   <div class="name"><h2 id="dname"></h2></div>
   <button class="btn open" id="openDetail"><span data-i="d_more">Lihat detail</span> <i>+</i></button>
   <div class="tabs"><div class="wrap"><div class="tablist" id="tablist" role="tablist"></div><div class="arrows"><button id="prev" aria-label="Prev">&#8592;</button><button id="next" aria-label="Next">&#8594;</button></div></div></div>
+</section>
+
+<!-- PRIVATE TRIP services -->
+<section class="sec trip-svc" id="trip-svc">
+  <div class="wrap">
+    <div class="ts-head rv"><h3 data-i="p_h">Gak harus satu paket.</h3><p data-i="p_p">Mau trip lengkap, atau cuma butuh bantu visa? Dua-duanya bisa. Ambil layanan yang kamu perlu aja.</p></div>
+    <div class="ugrid ugrid4 rv">
+      <a class="uc" data-svc="trip" href="#" target="_blank" rel="noopener"><span class="uc-l" data-i="p_c1l">PRIVATE TRIP</span><i class="uc-a" aria-hidden="true"></i><h3 data-i="p_c1">Private Trip</h3><p data-i="p_c1p">Rute ngikutin rombongan kamu</p></a>
+      <a class="uc" data-svc="trip" href="#" target="_blank" rel="noopener"><span class="uc-l" data-i="p_c2l">VISA</span><i class="uc-a" aria-hidden="true"></i><h3 data-i="p_c2">Bantu Visa Turis</h3><p data-i="p_c2p">Cek dokumen sampai pengajuan</p></a>
+      <a class="uc" data-svc="trip" href="#" target="_blank" rel="noopener"><span class="uc-l" data-i="p_c3l">HOTEL</span><i class="uc-a" aria-hidden="true"></i><h3 data-i="p_c3">Hotel</h3><p data-i="p_c3p">Pilihan sesuai budget dan lokasi</p></a>
+      <a class="uc" data-svc="trip" href="#" target="_blank" rel="noopener"><span class="uc-l" data-i="p_c4l">TIKET</span><i class="uc-a" aria-hidden="true"></i><h3 data-i="p_c4">Tiket Pesawat</h3><p data-i="p_c4p">Rute dan jadwal terbaik</p></a>
+    </div>
+  </div>
 </section>
 
 <!-- TESTIMONIAL -->
@@ -928,8 +932,8 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
   <div class="wrap">
     <div class="fcta"><h2 data-i="ft_h2">Udah ada rencana? <em>Yuk, ngobrol dulu.</em></h2><a class="btn btn-gold" data-wa="general" href="#" target="_blank" rel="noopener" data-i="ft_cta">Chat via WhatsApp</a></div>
     <div class="grid">
-      <div><div class="brand"><b>Jejak Kelana</b><small style="text-align:left">Bhumi</small></div><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip lintas musim.</p></div>
-      <div><h4>Menu</h4><p style="margin:0"><a href="#about" data-i="n_about">Tentang</a><br><a href="#umroh" data-i="n_umroh">Umroh</a><br><a href="#services" data-i="n_services">Layanan</a><br><a href="#testimonial" data-i="n_testi">Testimoni</a><br><a href="#gallery" data-i="n_gallery">Galeri</a></p></div>
+      <div><div class="brand"><b>Jejak Kelana</b><small style="text-align:left">Bhumi</small></div><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip ke luar negeri.</p></div>
+      <div><h4>Menu</h4><p style="margin:0"><a href="#about" data-i="n_about">Tentang</a><br><a href="#umroh" data-i="n_umroh">Umroh</a><br><a href="#destinasi" data-i="km">Private Trip</a><br><a href="#testimonial" data-i="n_testi">Testimoni</a><br><a href="#gallery" data-i="n_gallery">Galeri</a></p></div>
       <div><h4 data-i="ft_ct">Kontak</h4><p style="margin:0">WhatsApp<br><a data-wa="general" href="#" target="_blank" rel="noopener">+62 813 9042 2590</a></p><p style="margin-top:12px">Email<br><a href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></p></div>
       <div><h4 data-i="ft_off">Resmi</h4><p style="margin:0">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p><img class="fsis" src="img/siskopatuh.png" alt="Terdaftar di SISKOPATUH" width="110" height="49"></div>
     </div>
@@ -940,7 +944,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Detail">
   <button class="back" id="backDetail"><span aria-hidden="true">&#8592;</span> <span data-i="d_back">Kembali</span></button>
   <button class="close" id="closeDetail" aria-label="Tutup">&#10005;</button>
-  <div class="hero-img"><img id="dImg" alt=""><div class="t"><div class="wrap"><div class="eyebrow" style="margin-bottom:10px" data-i="km">Kelana Musim</div><h2 id="dTitle"></h2></div></div></div>
+  <div class="hero-img"><img id="dImg" alt=""><div class="t"><div class="wrap"><div class="eyebrow" style="margin-bottom:10px" data-i="km">Private Trip</div><h2 id="dTitle"></h2></div></div></div>
   <div class="body"><div class="wrap">
     <div class="grid">
       <div class="d-side">
@@ -976,13 +980,13 @@ var nav=document.getElementById('nav'),body=document.body;
 /* ================= I18N ================= */
 var LANG='id';
 var T={
- n_about:'About',n_umroh:'Umrah',n_services:'Services',n_testi:'Testimonials',n_gallery:'Gallery',d_home:'Home',km:'Seasonal Journeys',
+ n_about:'About',n_umroh:'Umrah',n_services:'Services',n_testi:'Testimonials',n_gallery:'Gallery',d_home:'Home',km:'Private Trip',
  wa_nav:'WhatsApp',wa_float:'Chat with us',
  h_eye:'Boutique Travel · Licensed Umrah Operator',h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>four seasons</em>',h_sub:'Private umrah and private trips to Turkey, Japan, Korea, India, and Russia.',h_cue:'Scroll',
  f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See services',
  a_h2:'Not a big agency. <em>That\'s</em> the point.',a_tag:'Private umrah &amp; private trips',a_state:'Jejak Kelana Bhumi is a <b>boutique travel</b> company for <b>private umrah</b> and <b>private trips</b> abroad. Not a big agency, so every trip is handled <b>directly</b>, from the first chat until you are home.',a_l1:'Services',a_l2:'Licensing',a_s1:'Private Umrah',a_s2:'Visa &amp; Siskopatuh',a_s3:'Hotel &amp; Ticket',a_s4:'Private Trip',a_p:'Jejak Kelana Bhumi is a boutique travel company for private umrah and seasonal journeys. Every client is handled directly, never passed around. You talk to the person who plans and manages your trip, from the first chat until you\'re home.',a_co:'Company',
  u_h2:'Private umrah, <em>calm</em> from departure to return.',u_p:'For families and small groups who want to worship on their own schedule. We prepare the documents, travel and guidance, so you can focus on your worship.',u_cap:'Our group · Madinah',u_reg:'Registered in SISKOPATUH',u_live:'Right now in the Holy Land',
- u_g1:'Documents &amp; permits',u_g1a:'Umrah visa provider',u_g1b:'Siskopatuh registration',u_g2:'Travel',u_g2a:'Flights',u_g2b:'Ground transport in Saudi',u_g3:'Accommodation',u_g3a:'Hotels in Makkah &amp; Madinah',u_g3b:'All-in land arrangement',u_g4:'Guidance',u_g4a:'Experienced mutawwif',u_g4b:'Airport &amp; hotel handling',u_j1:'Before you fly',u_j1p:'Umrah visa, Siskopatuh registration and flights. Paperwork done before you pack.',u_j2:'Arriving in Saudi',u_j2p:'Airport handling, ground transport and hotels in Makkah &amp; Madinah close to the mosques.',u_j3:'During your worship',u_j3p:'An experienced mutawwif guides your group, and only your group.',u_jn:'Take one service or all of them at once with an <b>all-in land arrangement</b>.',u_c1l:'VISA',u_c1:'Visa umrah provider',u_c1p:'Handled until your visa is issued',u_c2l:'SISKOPATUH',u_c2:'Siskopatuh registration',u_c2p:'Officially registered with the ministry',u_c3l:'FLIGHTS',u_c3:'Flights',u_c3p:'Scheduled around your group',u_c4l:'HOTEL',u_c4:'Hotels in Makkah &amp; Madinah',u_c4p:'Hotels close to the mosques',u_c5l:'TRANSPORT',u_c5:'Ground transport in Saudi',u_c5p:'Intercity and ziarah, private vehicles',u_c6l:'HANDLING',u_c6:'Airport &amp; hotel handling',u_c6p:'Met, bags handled, straight to check-in',u_c7l:'MUTAWWIF',u_c7:'Dedicated mutawwif',u_c7p:'Only for your group',u_c8l:'PACKAGE',u_c8:'All-in land arrangement',u_c8p:'Every ground service in one package',u_reg2:'Registered with SISKOPATUH · SK PPIU 30052300262660003',u_cta:'Ask about umrah',u_cta2:'See our trips',
+ u_g1:'Documents &amp; permits',u_g1a:'Umrah visa provider',u_g1b:'Siskopatuh registration',u_g2:'Travel',u_g2a:'Flights',u_g2b:'Ground transport in Saudi',u_g3:'Accommodation',u_g3a:'Hotels in Makkah &amp; Madinah',u_g3b:'All-in land arrangement',u_g4:'Guidance',u_g4a:'Experienced mutawwif',u_g4b:'Airport &amp; hotel handling',u_j1:'Before you fly',u_j1p:'Umrah visa, Siskopatuh registration and flights. Paperwork done before you pack.',u_j2:'Arriving in Saudi',u_j2p:'Airport handling, ground transport and hotels in Makkah &amp; Madinah close to the mosques.',u_j3:'During your worship',u_j3p:'An experienced mutawwif guides your group, and only your group.',u_jn:'Take one service or all of them at once with an <b>all-in land arrangement</b>.',u_c1l:'VISA',u_c1:'Visa umrah provider',u_c1p:'Handled until your visa is issued',u_c2l:'SISKOPATUH',u_c2:'Siskopatuh registration',u_c2p:'Officially registered with the ministry',u_c3l:'FLIGHTS',u_c3:'Flights',u_c3p:'Scheduled around your group',u_c4l:'HOTEL',u_c4:'Hotels in Makkah &amp; Madinah',u_c4p:'Hotels close to the mosques',u_c5l:'TRANSPORT',u_c5:'Ground transport in Saudi',u_c5p:'Intercity and ziarah, private vehicles',u_c6l:'HANDLING',u_c6:'Airport &amp; hotel handling',u_c6p:'Met, bags handled, straight to check-in',u_c7l:'MUTAWWIF',u_c7:'Dedicated mutawwif',u_c7p:'Only for your group',u_c8l:'PACKAGE',u_c8:'All-in land arrangement',u_c8p:'Every ground service in one package',u_reg2:'Registered with SISKOPATUH · SK PPIU 30052300262660003',p_c1l:'PRIVATE TRIP',p_c1:'Private Trip',p_c1p:'Built around your group',p_c2l:'VISA',p_c2:'Tourist Visa Assistance',p_c2p:'From document check to application',p_c3l:'HOTEL',p_c3:'Hotels',p_c3p:'Picked for your budget and route',p_c4l:'FLIGHTS',p_c4:'Flights',p_c4p:'Best routes and timing',p_h:'No need for a full package.',p_p:'Want a full trip, or just help with your visa? Either works. Take only the services you need.',u_note:'<b>No need to take everything.</b> Only need the visa, the hotel or the flights? That works. Pick the service you need.',u_cta:'Ask about umrah',u_cta2:'See our trips',
  s_h2:'One team, <em>one door</em>.',
  c1l:'Visa &amp; Siskopatuh',c1h:'Paperwork sorted before you <em>fly</em>.',c1a:'Umrah visa provider',c1b:'Siskopatuh registration',c1c:'Tourist visas for Seasonal Journeys',c1d:'Document checks',c1cta:'Ask about visas',
  c2l:'Hotels &amp; Flights',c2h:'Close to Haram, close to <em>Nabawi</em>.',c2a:'Flights',c2b:'Hotels in Makkah &amp; Madinah',c2c:'Hotels &amp; flights for overseas trips',c2cta:'Check availability',
@@ -990,7 +994,7 @@ var T={
  c4h:'Private itineraries, <em>by season</em>.',c4a:'Turkey · Japan · Korea · India · Russia',c4b:'Private trips, no open trips',c4c:'Visas, hotels &amp; flights',c4cta:'Ask about trips',
  d_more:'View details',d_back:'Back',d_cities:'Popular cities',d_best:'Best time to go',d_we:'We handle',d_todo:'Things to do',d_tix:'Flights',
  t_h2:'Stories from those who <em>have travelled</em>.',t_lbl:'What they say',t_p:'From the first consultation to the trip home, the same people look after you. No handovers, no open trips. Here is what our pilgrims and clients say.',t_proof:'Licensed PPIU · SK 30052300262660003',t_ch:'Ready to go?',t_cp:'Tell us your plan, umrah or a trip abroad. We help you put it together from start to finish.',t_cb:'Chat on WhatsApp',d_host_r:'Trip planner',d_host_c:'Plan the route with us',g_h2:'From our <em>journeys</em>.',
- ft_h2:'Got a trip in mind? <em>Let\'s talk.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private seasonal journeys.',ft_ct:'Contact',ft_off:'Licensed',ft_photo:'Photos: Jejak Kelana Bhumi &amp; Pexels'
+ ft_h2:'Got a trip in mind? <em>Let\'s talk.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private trips abroad.',ft_ct:'Contact',ft_off:'Licensed',ft_photo:'Photos: Jejak Kelana Bhumi &amp; Pexels'
 };
 var ID={};
 var WAMSG={id:{general:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal perjalanan.',umroh:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal private umroh.',trip:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal private trip Kelana Musim.'},
@@ -1001,7 +1005,7 @@ function setLang(l){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(function(el){var k=el.dataset.i,v=l==='en'?T[k]:ID[k];if(v!==undefined)el.innerHTML=v});
   document.querySelectorAll('[data-wa]').forEach(function(a){a.href=WA(WAMSG[l][a.dataset.wa])});
-  document.querySelectorAll('[data-svc]').forEach(function(a){var t=a.querySelector('h3').textContent;a.href=WA(l==='en'?'Hi Jejak Kelana Bhumi, I\'d like to ask about '+t+' for umrah.':'Halo Jejak Kelana Bhumi, saya mau tanya soal '+t+' untuk umroh.')});
+  document.querySelectorAll('[data-svc]').forEach(function(a){var t=a.querySelector('h3').textContent;var tr=a.dataset.svc==='trip';a.href=WA(l==='en'?'Hi Jejak Kelana Bhumi, I\'d like to ask about '+t+(tr?' for a trip abroad.':' for umrah.'):'Halo Jejak Kelana Bhumi, saya mau tanya soal '+t+(tr?' untuk trip ke luar negeri.':' untuk umroh.'))});
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
   document.querySelectorAll('.gi').forEach(function(g){var c=l==='en'?g.dataset.capEn:g.dataset.cap;g.querySelector('span').textContent=c;g.querySelector('img').alt=c});
   try{localStorage.setItem('jkb-lang',l)}catch(e){}
@@ -1205,18 +1209,6 @@ document.getElementById('backDetail').addEventListener('click',function(){closeD
 window.addEventListener('popstate',function(){if(det.classList.contains('open'))closeDetail(true)});
 function isInView(){var r=destSec.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!det.classList.contains('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&det.classList.contains('open'))closeDetail();if(e.key==='ArrowRight'&&isInView())go(cur+1,true);if(e.key==='ArrowLeft'&&isInView())go(cur-1,true)});
-
-/* ================= SERVICES CAROUSEL ================= */
-var track=document.getElementById('track'),scs=[].slice.call(track.querySelectorAll('.sc')),dotsEl=document.getElementById('dots');
-scs.forEach(function(c){var dd=document.createElement('i');dotsEl.appendChild(dd);
-  c.querySelector('.sc-plus').addEventListener('click',function(e){e.stopPropagation();var o=!c.classList.contains('open');scs.forEach(function(x){x.classList.remove('open');x.querySelector('.sc-plus').setAttribute('aria-expanded','false')});c.classList.toggle('open',o);this.setAttribute('aria-expanded',o)})});
-var dl=dotsEl.querySelectorAll('i');
-function idx(){var best=0,bd=1e9,L=track.getBoundingClientRect().left+parseFloat(getComputedStyle(track).paddingLeft);scs.forEach(function(c,i){var d=Math.abs(c.getBoundingClientRect().left-L);if(d<bd){bd=d;best=i}});return best}
-function upd(){var i=idx();dl.forEach(function(d,j){d.classList.toggle('on',j===i)});document.getElementById('cPrev').disabled=track.scrollLeft<5;document.getElementById('cNext').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-5}
-function goC(i){i=Math.max(0,Math.min(scs.length-1,i));track.scrollTo({left:scs[i].offsetLeft-scs[0].offsetLeft,behavior:'smooth'})}
-document.getElementById('cPrev').addEventListener('click',function(){goC(idx()-1)});
-document.getElementById('cNext').addEventListener('click',function(){goC(idx()+1)});
-track.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});upd();
 
 /* ================= GALLERY LIGHTBOX ================= */
 var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
