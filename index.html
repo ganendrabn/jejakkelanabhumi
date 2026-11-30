@@ -555,6 +555,27 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
   .incl4{grid-template-columns:1fr}
   .wa-float{padding:12px 16px;font-size:13px}
 }
+
+/* ================= v6 detail ================= */
+.detail .back{position:fixed;top:22px;left:22px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:14px;font-weight:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(13,12,11,.12)}
+.detail .back:hover{background:var(--ink);color:#f6f1ea}
+.detail .close{box-shadow:0 4px 16px rgba(13,12,11,.12)}
+.detail .body .grid{grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.d-block{margin-top:26px}
+.d-block h4{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--gold2)}
+.d-block p{margin:0;color:#3d3833;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;background:var(--paper);padding:8px 14px;border-radius:999px}
+.detail .incl{margin-top:0}
+.detail .ctas{margin-top:32px}
+.todo-h{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin-bottom:20px}
+.todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.todo li{background:var(--paper);border-radius:18px;padding:22px 22px 20px}
+.todo small{font-size:12px;color:var(--gold2);font-weight:500}
+.todo h3{font-size:20px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.15}
+.todo p{margin:0;font-size:14.5px;color:#5d5750;line-height:1.5}
+@media(max-width:980px){.detail .body .grid{grid-template-columns:1fr;gap:44px}}
+@media(max-width:640px){.todo{grid-template-columns:1fr}.detail .back{top:14px;left:14px;height:44px;padding:0 16px}.detail .close{top:14px;right:14px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -724,13 +745,19 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 </footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Detail">
+  <button class="back" id="backDetail"><span aria-hidden="true">&#8592;</span> <span data-i="d_back">Kembali</span></button>
   <button class="close" id="closeDetail" aria-label="Tutup">&#10005;</button>
   <div class="hero-img"><img id="dImg" alt=""><div class="t"><div class="wrap"><div class="eyebrow" style="margin-bottom:10px" data-i="km">Kelana Musim</div><h2 id="dTitle"></h2></div></div></div>
   <div class="body"><div class="wrap grid">
-    <div><p class="intro-d" id="dIntro"></p>
+    <div class="d-side">
+      <p class="intro-d" id="dIntro"></p>
       <div class="live live-det" id="liveDet"><div class="lv-head"><i class="ldot"></i><b class="lv-city"></b><span class="lv-t"></span><span class="lv-c"></span></div><small class="lv-diff"></small></div>
-      <div class="incl"><span>Private trip</span><span>Visa</span><span>Hotel</span><span data-i="d_tix">Tiket</span></div><div class="ctas"><a class="btn btn-gold" id="dWa" target="_blank" rel="noopener"></a></div></div>
-    <div class="seasons" id="dSeasons"></div>
+      <div class="d-block"><h4 data-i="d_cities">Kota yang biasa dikunjungi</h4><div class="chips" id="dCities"></div></div>
+      <div class="d-block"><h4 data-i="d_best">Waktu favorit</h4><p id="dBest"></p></div>
+      <div class="d-block"><h4 data-i="d_we">Kami urus</h4><div class="incl"><span>Private trip</span><span>Visa</span><span>Hotel</span><span data-i="d_tix">Tiket</span></div></div>
+      <div class="ctas"><a class="btn btn-gold" id="dWa" target="_blank" rel="noopener"></a></div>
+    </div>
+    <div><h3 class="todo-h" data-i="d_todo">Yang bisa kamu lakuin</h3><ol class="todo" id="dTodo"></ol></div>
   </div></div>
 </div>
 
@@ -758,7 +785,7 @@ var T={
  c2l:'Hotels &amp; Flights',c2h:'Close to Haram, close to <em>Nabawi</em>.',c2a:'Flights',c2b:'Hotels in Makkah &amp; Madinah',c2c:'Hotels &amp; flights for overseas trips',c2cta:'Check availability',
  c3l:'Transport &amp; Handling',c3h:'Picked up, dropped off, <em>accompanied</em>.',c3a:'Ground transport in Saudi',c3b:'Airport &amp; hotel handling',c3c:'Experienced mutawwif',c3cta:'Ask for details',
  c4h:'Private itineraries, <em>by season</em>.',c4a:'Turkey · Japan · Korea · India · Russia',c4b:'Private trips, no open trips',c4c:'Visas, hotels &amp; flights',c4cta:'Ask about trips',
- d_more:'View details',d_tix:'Flights',
+ d_more:'View details',d_back:'Back',d_cities:'Popular cities',d_best:'Best time to go',d_we:'We handle',d_todo:'Things to do',d_tix:'Flights',
  t_h2:'Words from those who <em>have travelled</em>.',g_h2:'From our <em>journeys</em>.',
  ft_h2:'Got a trip in mind? <em>Let\'s talk.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private seasonal journeys.',ft_ct:'Contact',ft_off:'Licensed',ft_photo:'Photos: Jejak Kelana Bhumi &amp; Pexels'
 };
@@ -785,9 +812,7 @@ var TEMP={};
 function offMin(tz){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(function(x){return x.type==='timeZoneName'}).value;var m=p.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);if(!m)return 0;return (m[1]==='-'?-1:1)*(+m[2]*60+(+(m[3]||0)))}catch(e){return 0}}
 function hhmm(tz){try{return new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){return '--:--'}}
 function gmt(tz){var o=offMin(tz),h=Math.floor(Math.abs(o)/60),m=Math.abs(o)%60;return 'GMT'+(o<0?'-':'+')+h+(m?':'+('0'+m).slice(-2):'')}
-function diffTxt(tz){var d=offMin(tz)-offMin('Asia/Jakarta'),a=Math.abs(d)/60,n=(a%1?a.toFixed(1):String(a));if(LANG==='id')n=n.replace('.',',');var jk=hhmm('Asia/Jakarta');
-  if(LANG==='en')return gmt(tz)+' · '+(d===0?'same time as Jakarta':n+(a===1?' hr ':' hrs ')+(d<0?'behind':'ahead of')+' Jakarta')+' ('+jk+' WIB)';
-  return gmt(tz)+' · '+(d===0?'sama dengan Jakarta':n+' jam '+(d<0?'lebih lambat dari':'lebih cepat dari')+' Jakarta')+' ('+jk+' WIB)'}
+function diffTxt(tz){return gmt(tz)}
 function tempOf(k){return TEMP[k]!==undefined?Math.round(TEMP[k])+'°C':''}
 function fillLive(el,k){if(!el||!k)return;var c=CITY[k];var q=function(s){return el.querySelector(s)};if(q('.lv-city'))q('.lv-city').textContent=c.c;if(q('.lv-t'))q('.lv-t').textContent=hhmm(c.tz);if(q('.lv-c'))q('.lv-c').textContent=tempOf(k);if(q('.lv-diff'))q('.lv-diff').textContent=diffTxt(c.tz)}
 var LIVEKEY=null;
@@ -869,25 +894,35 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 /* ================= KELANA MUSIM ================= */
 var D=[
  {k:'turki',name:{id:'Turki',en:'Turkey'},imgs:['img/dest/turki-2.jpg','img/dest/turki-1.jpg','img/jkb-turki.jpg'],
-  intro:{id:'Balon udara di Cappadocia, sejarah dua benua di Istanbul, dan lanskap yang berubah total di tiap musim.',en:'Hot-air balloons over Cappadocia, two continents of history in Istanbul, and landscapes that change completely with each season.'},
-  s:{id:[['Spring','Tulip di Istanbul','Taman-taman Istanbul penuh tulip, cuaca sejuk buat jalan kaki.'],['Summer','Pantai Aegea','Cocok buat island hopping dan sunset di pesisir.'],['Autumn','Cappadocia yang tenang','Langit cerah dan udara sejuk, ideal buat naik balon.'],['Winter','Salju di Cappadocia','Fairy chimney tertutup salju, lebih sepi dan magis.']],
-     en:[['Spring','Tulips in Istanbul','Parks full of tulips and cool weather for walking.'],['Summer','The Aegean coast','Island hopping and coastal sunsets.'],['Autumn','Quiet Cappadocia','Clear skies and cool air, ideal for balloon rides.'],['Winter','Snowy Cappadocia','Fairy chimneys under snow, quieter and magical.']]}},
+  intro:{id:'Balon udara di Cappadocia, sejarah dua benua di Istanbul, dan lanskap yang bikin speechless.',en:'Hot-air balloons over Cappadocia, two continents of history in Istanbul, and landscapes that leave you speechless.'},
+  cities:['Istanbul','Cappadocia','Pamukkale','Ephesus','Bursa'],
+  best:{id:'April–Mei dan September–Oktober, cuaca sejuk dan langit cerah.',en:'April–May and September–October, for cool weather and clear skies.'},
+  todo:{id:[['Balon udara saat sunrise','Terbang di atas fairy chimney Cappadocia.'],['Hagia Sophia &amp; Blue Mosque','Dua ikon Istanbul yang bersebelahan.'],['Cruise Selat Bosphorus','Menyusuri batas Eropa dan Asia.'],['Grand Bazaar','Ribuan toko karpet, keramik, dan rempah.'],['Kolam travertin Pamukkale','Teras kapur putih dengan air hangat.'],['Kota kuno Ephesus','Reruntuhan Romawi yang masih utuh.']],
+        en:[['Sunrise balloon ride','Float over the fairy chimneys of Cappadocia.'],['Hagia Sophia &amp; Blue Mosque','Two Istanbul icons, side by side.'],['Bosphorus cruise','Sail the line between Europe and Asia.'],['Grand Bazaar','Thousands of shops for carpets, ceramics and spices.'],['Pamukkale travertines','White limestone terraces with warm pools.'],['Ancient Ephesus','Remarkably intact Roman ruins.']]}},
  {k:'jepang',name:{id:'Jepang',en:'Japan'},imgs:['img/dest/jepang-1.jpg','img/dest/jepang-2.jpg','img/jkb-jepang.jpg'],
-  intro:{id:'Dari sakura di Kyoto sampai salju di Hokkaido, plus kulinernya yang gak ada habisnya.',en:'From Kyoto\'s cherry blossoms to Hokkaido\'s snow, plus food you\'ll never run out of.'},
-  s:{id:[['Spring','Sakura','Musim paling dicari. Kyoto dan Tokyo penuh bunga sakura.'],['Summer','Festival musim panas','Hanabi, matsuri, dan Fuji di musim pendakian.'],['Autumn','Momiji','Daun merah-oranye di kuil dan taman Kyoto.'],['Winter','Salju Hokkaido','Salju, onsen, dan festival salju di utara.']],
-     en:[['Spring','Cherry blossoms','The most sought-after season, Kyoto and Tokyo in bloom.'],['Summer','Summer festivals','Fireworks, matsuri, and Fuji climbing season.'],['Autumn','Momiji','Red and orange leaves across Kyoto\'s temples.'],['Winter','Hokkaido snow','Snow, onsen, and winter festivals up north.']]}},
+  intro:{id:'Kota yang rapi, kuil yang tenang, dan kuliner yang gak ada habisnya.',en:'Orderly cities, quiet temples, and food you\'ll never run out of.'},
+  cities:['Tokyo','Kyoto','Osaka','Nara','Kawaguchiko','Hokkaido'],
+  best:{id:'Akhir Maret–April buat sakura, November buat daun merah (momiji).',en:'Late March–April for cherry blossoms, November for autumn leaves.'},
+  todo:{id:[['Lihat Fuji dari Kawaguchiko','Gunung Fuji dengan danau di depannya.'],['Fushimi Inari, Kyoto','Ribuan gerbang torii merah.'],['Rusa di Nara','Taman luas dengan rusa yang jinak.'],['Kuliner Dotonbori, Osaka','Takoyaki, okonomiyaki, dan neon malam.'],['Shibuya &amp; Shinjuku','Tokyo yang sibuk dan serba modern.'],['Onsen &amp; salju Hokkaido','Berendam air panas di tengah salju.']],
+        en:[['Fuji from Kawaguchiko','Mount Fuji reflected in the lake.'],['Fushimi Inari, Kyoto','Thousands of red torii gates.'],['Deer in Nara','A wide park with friendly deer.'],['Dotonbori, Osaka','Takoyaki, okonomiyaki and neon nights.'],['Shibuya &amp; Shinjuku','Tokyo at its busiest and most modern.'],['Hokkaido onsen &amp; snow','Hot springs surrounded by snow.']]}},
  {k:'korea',name:{id:'Korea',en:'Korea'},imgs:['img/dest/korea-2.jpg','img/dest/korea-1.jpg','img/jkb-korea.jpg'],
   intro:{id:'Seoul yang modern, istana yang klasik, dan warna musim gugur yang bikin betah.',en:'Modern Seoul, classic palaces, and autumn colours that make you want to stay.'},
-  s:{id:[['Spring','Cherry blossom','Jalanan Seoul dan Gyeongju dipenuhi bunga.'],['Summer','Pantai Busan','Pantai, seafood, dan kota pesisir yang hidup.'],['Autumn','Daun gugur','Nami Island dan Seoraksan dengan warna emas-merah.'],['Winter','Salju & ski','Ski resort dan suasana salju di sekitar Seoul.']],
-     en:[['Spring','Cherry blossoms','Seoul and Gyeongju lined with flowers.'],['Summer','Busan beaches','Beaches, seafood, and a lively coastal city.'],['Autumn','Fall foliage','Nami Island and Seoraksan in gold and red.'],['Winter','Snow &amp; skiing','Ski resorts and snowy scenes around Seoul.']]}},
+  cities:['Seoul','Busan','Jeju','Gyeongju'],
+  best:{id:'April buat bunga sakura, Oktober–November buat daun gugur.',en:'April for cherry blossoms, October–November for fall foliage.'},
+  todo:{id:[['Pakai hanbok di Gyeongbokgung','Foto di istana dengan baju tradisional.'],['Desa Bukchon Hanok','Gang rumah tradisional di tengah Seoul.'],['Nami Island','Jalan pohon yang ikonik, apalagi pas musim gugur.'],['Street food Myeongdong','Jajanan kaki lima sambil belanja skincare.'],['Gamcheon Village, Busan','Kampung warna-warni di lereng bukit.'],['Jeju Island','Pantai, kebun jeruk, dan tebing vulkanik.']],
+        en:[['Hanbok at Gyeongbokgung','Palace photos in traditional dress.'],['Bukchon Hanok Village','Lanes of traditional houses in central Seoul.'],['Nami Island','Iconic tree-lined paths, best in autumn.'],['Myeongdong street food','Snacks and skincare shopping.'],['Gamcheon Village, Busan','A colourful hillside village.'],['Jeju Island','Beaches, tangerine farms and volcanic cliffs.']]}},
  {k:'india',name:{id:'India',en:'India'},imgs:['img/dest/india-1.jpg','img/dest/india-2.jpg'],
   intro:{id:'Taj Mahal, istana Rajasthan, dan lembah Kashmir. Negeri yang kaya warna dan rasa.',en:'The Taj Mahal, Rajasthan\'s palaces, and Kashmir\'s valleys. A country rich in colour and flavour.'},
-  s:{id:[['Winter','Golden Triangle','Delhi, Agra, Jaipur dengan cuaca paling nyaman.'],['Spring','Festival Holi','Festival warna yang meriah di bulan Maret.'],['Summer','Kashmir','Lembah hijau dan danau saat dataran rendah panas.'],['Autumn','Setelah monsun','Udara bersih dan lanskap yang hijau segar.']],
-     en:[['Winter','Golden Triangle','Delhi, Agra and Jaipur at their most comfortable.'],['Spring','Holi','The festival of colours, every March.'],['Summer','Kashmir','Green valleys and lakes while the plains are hot.'],['Autumn','After the monsoon','Clear air and fresh green landscapes.']]}},
+  cities:['Delhi','Agra','Jaipur','Srinagar'],
+  best:{id:'Oktober–Maret, cuacanya paling nyaman buat keliling.',en:'October–March, when the weather is most comfortable.'},
+  todo:{id:[['Taj Mahal saat sunrise','Marmer putih yang berubah warna di pagi hari.'],['Jaipur, the Pink City','Hawa Mahal dan Amber Fort.'],['Old Delhi &amp; Jama Masjid','Masjid besar dan kuliner jalanan legendaris.'],['Shikara di Dal Lake','Naik perahu kayu di Srinagar, Kashmir.'],['Gulmarg','Pegunungan bersalju dan gondola di Kashmir.'],['Kuliner India utara','Biryani, kebab, dan chai di tiap sudut.']],
+        en:[['Taj Mahal at sunrise','White marble changing colour with the morning light.'],['Jaipur, the Pink City','Hawa Mahal and Amber Fort.'],['Old Delhi &amp; Jama Masjid','A grand mosque and legendary street food.'],['Shikara on Dal Lake','Wooden boat rides in Srinagar, Kashmir.'],['Gulmarg','Snowy mountains and gondola rides in Kashmir.'],['North Indian food','Biryani, kebabs and chai on every corner.']]}},
  {k:'rusia',name:{id:'Rusia',en:'Russia'},imgs:['img/dest/rusia-1.jpg'],
   intro:{id:'Kubah warna-warni Moskow, istana St. Petersburg, dan winter wonderland yang ikonik.',en:'Moscow\'s colourful domes, St. Petersburg\'s palaces, and an iconic winter wonderland.'},
-  s:{id:[['Spring','Kota yang bangun','Taman mulai hijau, cuaca mulai hangat.'],['Summer','White nights','Matahari hampir gak terbenam di St. Petersburg.'],['Autumn','Golden autumn','Hutan dan taman berubah jadi kuning keemasan.'],['Winter','Salju Moskow','Red Square bersalju dan suasana Tahun Baru.']],
-     en:[['Spring','The city wakes up','Parks turn green as the weather warms.'],['Summer','White nights','The sun barely sets in St. Petersburg.'],['Autumn','Golden autumn','Forests and parks turn gold.'],['Winter','Snowy Moscow','Red Square in snow and the New Year mood.']]}}
+  cities:['Moskow','St. Petersburg','Kazan'],
+  best:{id:'Juni–Agustus buat white nights, Desember–Februari buat suasana salju.',en:'June–August for white nights, December–February for snow.'},
+  todo:{id:[['Red Square &amp; St. Basil','Kubah warna-warni paling ikonik di Moskow.'],['Kremlin','Kompleks benteng dan katedral bersejarah.'],['Metro Moskow','Stasiun bawah tanah semegah museum.'],['Hermitage Museum','Salah satu museum terbesar di dunia, St. Petersburg.'],['Masjid Kul Sharif, Kazan','Masjid megah di kota dengan komunitas muslim besar.'],['Suasana winter','Pasar Natal dan Tahun Baru yang bersalju.']],
+        en:[['Red Square &amp; St. Basil\'s','Moscow\'s most iconic colourful domes.'],['The Kremlin','A historic fortress and cathedral complex.'],['Moscow Metro','Underground stations as grand as museums.'],['Hermitage Museum','One of the world\'s largest museums, in St. Petersburg.'],['Kul Sharif Mosque, Kazan','A grand mosque in a city with a large Muslim community.'],['Winter atmosphere','Snowy festive markets and New Year.']]}}
 ];
 var stack=document.getElementById('stack'),dname=document.getElementById('dname'),tablist=document.getElementById('tablist'),bgA=document.getElementById('bgA'),bgB=document.getElementById('bgB'),destSec=document.getElementById('destinasi');
 var cur=-1,timer=null,DUR=7000,bgFlip=false;
@@ -918,23 +953,30 @@ function insetFrom(el){var r=el.getBoundingClientRect();return 'inset('+r.top+'p
 function fillDetail(){var d=D[cur],n=d.name[LANG];
   document.getElementById('dImg').src=d.imgs[0];document.getElementById('dImg').alt=n;
   document.getElementById('dTitle').textContent=n;document.getElementById('dIntro').innerHTML=d.intro[LANG];
+  document.getElementById('dCities').innerHTML=d.cities.map(function(c){return '<span>'+c+'</span>'}).join('');
+  document.getElementById('dBest').textContent=d.best[LANG];
   var w=document.getElementById('dWa');w.href=WA(LANG==='en'?'Hi Jejak Kelana Bhumi, I\'d like to plan a private trip to '+n+'.':'Halo Jejak Kelana Bhumi, saya mau konsultasi private trip ke '+n+'.');w.textContent=(LANG==='en'?'Plan a trip to ':'Konsultasi trip ke ')+n;
-  document.getElementById('dSeasons').innerHTML=d.s[LANG].map(function(x){return '<div><small>'+x[0]+'</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('');updLive()}
+  document.getElementById('dTodo').innerHTML=d.todo[LANG].map(function(x,i){return '<li><small>0'+(i+1)+'</small><h3>'+x[0]+'</h3><p>'+x[1]+'</p></li>'}).join('');updLive()}
 function openDetail(){
   fillDetail();var front=stack.lastElementChild;det.scrollTop=0;
   det.classList.remove('anim');det.style.clipPath=insetFrom(front);det.style.visibility='visible';
   void det.offsetWidth;det.classList.add('anim');det.style.clipPath='inset(0px 0px 0px 0px round 0px)';det.classList.add('open');
   body.style.overflow='hidden';clearTimeout(timer);destSec.classList.add('paused');
-  document.getElementById('closeDetail').focus({preventScroll:true});
+  try{history.pushState({jkbDetail:1},'')}catch(e){}
+  document.getElementById('backDetail').focus({preventScroll:true});
 }
-function closeDetail(){
+function closeDetail(fromPop){
+  if(!det.classList.contains('open'))return;
+  if(!fromPop&&history.state&&history.state.jkbDetail){history.back();return}
   det.classList.remove('open');det.style.clipPath=insetFrom(stack.lastElementChild);
   setTimeout(function(){det.style.visibility='hidden';body.style.overflow='';destSec.classList.remove('paused');restart()},850);
   document.getElementById('openDetail').focus({preventScroll:true});
 }
 document.getElementById('openDetail').addEventListener('click',openDetail);
 stack.addEventListener('click',openDetail);
-document.getElementById('closeDetail').addEventListener('click',closeDetail);
+document.getElementById('closeDetail').addEventListener('click',function(){closeDetail()});
+document.getElementById('backDetail').addEventListener('click',function(){closeDetail()});
+window.addEventListener('popstate',function(){if(det.classList.contains('open'))closeDetail(true)});
 function isInView(){var r=destSec.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!det.classList.contains('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&det.classList.contains('open'))closeDetail();if(e.key==='ArrowRight'&&isInView())go(cur+1,true);if(e.key==='ArrowLeft'&&isInView())go(cur-1,true)});
 
