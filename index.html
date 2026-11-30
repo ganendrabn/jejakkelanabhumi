@@ -579,6 +579,82 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 @media(prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* ===== v7: things-to-do bento + testimonial ===== */
+.detail .body .grid{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.detail .d-info .d-block:first-child{margin-top:0}
+.td{margin-top:96px}
+.td-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:36px}
+.td-lbl,.t-lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:14px}
+.td-head h3{font-size:clamp(40px,5.4vw,76px);letter-spacing:-.045em;line-height:1;font-weight:500;max-width:12ch;margin:0}
+.td-head h3 em,.t-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--gold2)}
+.host{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.host small{display:block;font-size:11px;color:#8a8279}
+.host b{display:block;font-size:15px;font-weight:600}
+.host a{font-size:13px;color:var(--gold2);text-decoration:none}
+.host a:hover{text-decoration:underline}
+.av{position:relative;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:22px;flex-shrink:0}
+.av .ldot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border:2px solid var(--cream);margin:0}
+.bento{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bento li{background:#fff;border:1px solid rgba(13,12,11,.07);border-radius:24px;padding:30px 30px 28px;display:flex;flex-direction:column;min-height:260px;transition:transform .5s var(--ease),box-shadow .5s}
+.bento li:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(13,12,11,.25)}
+.bento .tx{display:flex;flex-direction:column;flex:1}
+.bento small{font-size:12px;color:#9a9188;font-weight:500;margin-bottom:auto;padding-bottom:40px}
+.bento h3{font-size:24px;letter-spacing:-.03em;line-height:1.12;margin:0 0 10px;font-weight:600}
+.bento p{margin:0;font-size:15px;color:#5d5750;line-height:1.55}
+.bento .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.bento .chips span{font-size:12px;padding:6px 12px;border-radius:999px;background:var(--paper);color:#4a443e}
+.bento .chips .loc{background:rgba(226,166,92,.18);color:#8a5a22}
+.bento .chips .loc:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold2);margin-right:7px;vertical-align:1px}
+.bento li.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;gap:40px;padding:30px;min-height:380px}
+.bento li.wide h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.04em}
+.bento li.wide p{font-size:17px;max-width:38ch}
+.bento .ph{border-radius:18px;overflow:hidden;position:relative}
+.bento .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bento li.wide:hover .ph img{transform:scale(1.04)}
+.bento li.more{background:var(--ink);color:#f3e8d8;border-color:var(--ink)}
+.bento li.more small{color:var(--gold)}
+.bento li.more p{color:rgba(243,232,216,.7)}
+.pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:22px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill .ldot{margin:0}
+@media(max-width:980px){.detail .body .grid{grid-template-columns:1fr;gap:36px}.bento{grid-template-columns:1fr 1fr}.td-head{flex-direction:column;align-items:flex-start;gap:24px}}
+@media(max-width:640px){.td{margin-top:64px}.bento{grid-template-columns:1fr}.bento li{min-height:0;padding:24px}.bento small{padding-bottom:24px}
+ .bento li.wide{grid-template-columns:1fr;gap:22px;padding:22px;min-height:0}.bento li.wide .ph{order:-1;aspect-ratio:4/3}}
+
+/* testimonial v7 */
+.testi{background:var(--cream)}
+.t-head{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:end;margin-bottom:56px}
+.t-head h2{font-size:clamp(44px,5.6vw,84px);letter-spacing:-.045em;line-height:.98;font-weight:500;margin:0;color:var(--ink)}
+.t-head p{font-size:18px;color:#5d5750;line-height:1.6;margin:0 0 22px;max-width:44ch}
+.proof{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.proof img{height:34px;width:auto}
+.t-grid{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.t-cta{background:var(--ink);color:#f3e8d8;border-radius:28px;padding:44px 40px;display:flex;flex-direction:column}
+.t-cta .av{width:84px;height:84px;font-size:36px;background:#1f1c19;margin-bottom:auto}
+.t-cta .av .ldot{width:16px;height:16px;border-color:var(--ink);right:3px;bottom:3px}
+.t-cta h3{font-size:clamp(30px,2.8vw,40px);letter-spacing:-.04em;margin:60px 0 12px;font-weight:500}
+.t-cta p{color:rgba(243,232,216,.62);font-size:16px;line-height:1.6;margin:0}
+.t-cta .pill{margin-top:30px}
+.t-card{position:relative;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#ecb876);color:#1a130b;border-radius:28px;padding:56px 56px 48px;min-height:440px;overflow:hidden}
+.t-nav{position:absolute;top:56px;right:48px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.t-nav button{width:52px;height:52px;border-radius:12px;border:1px solid rgba(26,19,11,.25);background:transparent;color:#1a130b;font-size:20px;cursor:pointer;transition:background .3s}
+.t-nav button:hover{background:rgba(255,255,255,.3)}
+.t-slides{position:relative;min-height:330px}
+.ts{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
+.ts.on{opacity:1;transform:none;pointer-events:auto}
+.ts h3{font-size:clamp(32px,3.6vw,54px);letter-spacing:-.04em;line-height:1.06;font-weight:500;max-width:15ch;margin:0 0 40px;padding-right:80px}
+.t-row{display:grid;grid-template-columns:96px 1fr;gap:32px;align-items:start}
+.tav{width:96px;height:96px;border-radius:50%;background:#1a130b;color:var(--gold);display:grid;place-items:center;font-size:36px;font-weight:600}
+.ts blockquote{margin:0 0 16px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;font-weight:500;max-width:46ch}
+.ts figcaption b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1}
+.ts figcaption span{font-size:14px;color:rgba(26,19,11,.6)}
+.t-dots{display:flex;gap:6px;margin-top:20px}
+.t-dots i{width:22px;height:4px;border-radius:4px;background:rgba(26,19,11,.2);transition:background .3s,width .3s}
+.t-dots i.on{background:#1a130b;width:38px}
+@media(max-width:980px){.t-head,.t-grid{grid-template-columns:1fr;gap:28px}.t-cta h3{margin-top:36px}}
+@media(max-width:640px){.t-card{padding:32px 26px 28px}.t-nav{top:auto;bottom:24px;right:22px;flex-direction:row}.t-nav button{width:44px;height:44px}
+ .ts h3{padding-right:0;margin-bottom:26px}.t-row{grid-template-columns:1fr;gap:18px}.tav{width:64px;height:64px;font-size:26px}.t-slides{min-height:360px}.t-cta{padding:32px 26px}}
 </style>
 </head>
 <body>
@@ -712,11 +788,27 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
 <!-- TESTIMONIAL -->
 <section class="sec testi" id="testimonial">
   <div class="wrap">
-    <div class="sec-head center"><div class="eyebrow rv" data-i="n_testi">Testimoni</div><h2 class="rv" data-i="t_h2">Kata mereka yang <em>sudah berangkat</em>.</h2></div>
-    <div class="tgrid">
-      <figure class="tq rv"><blockquote>[Testimoni jamaah 1, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Private Umroh · 2026]</span></figcaption></figure>
-      <figure class="tq rv"><blockquote>[Testimoni klien 2, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Jepang · 2026]</span></figcaption></figure>
-      <figure class="tq rv"><blockquote>[Testimoni klien 3, isi dengan kutipan asli]</blockquote><figcaption><b>[Nama]</b><span>[Turki · 2026]</span></figcaption></figure>
+    <div class="t-head">
+      <div><div class="t-lbl rv" data-i="t_lbl">Kata mereka</div><h2 class="rv" data-i="t_h2">Cerita dari yang <em>sudah berangkat</em>.</h2></div>
+      <div class="rv"><p data-i="t_p">Dari konsultasi pertama sampai pulang ke rumah, yang ngurus orangnya sama. Gak dioper-oper, gak ada open trip. Ini kata jamaah dan klien kami.</p>
+        <div class="proof"><img src="img/siskopatuh.png" alt="SISKOPATUH"><span data-i="t_proof">PPIU berizin · SK 30052300262660003</span></div></div>
+    </div>
+    <div class="t-grid">
+      <div class="t-cta rv">
+        <span class="av">J<i class="ldot"></i></span>
+        <h3 data-i="t_ch">Siap berangkat?</h3>
+        <p data-i="t_cp">Ceritain rencana kamu, umroh atau trip ke luar negeri. Kami bantu susun dari awal sampai beres.</p>
+        <a class="pill" data-wa="general" href="#" target="_blank" rel="noopener"><span data-i="t_cb">Chat via WhatsApp</span><i class="ldot"></i></a>
+      </div>
+      <div class="t-card rv" id="tCard">
+        <div class="t-nav"><button id="tUp" aria-label="Sebelumnya">&#8593;</button><button id="tDn" aria-label="Berikutnya">&#8595;</button></div>
+        <div class="t-slides">
+          <figure class="ts on"><h3>[Judul singkat testimoni 1]</h3><div class="t-row"><span class="tav">A</span><div><blockquote>“[Kutipan asli jamaah, 1–3 kalimat]”</blockquote><figcaption><b>[Nama]</b><span>[Private Umroh · 2026]</span></figcaption></div></div></figure>
+          <figure class="ts"><h3>[Judul singkat testimoni 2]</h3><div class="t-row"><span class="tav">B</span><div><blockquote>“[Kutipan asli klien, 1–3 kalimat]”</blockquote><figcaption><b>[Nama]</b><span>[Jepang · 2026]</span></figcaption></div></div></figure>
+          <figure class="ts"><h3>[Judul singkat testimoni 3]</h3><div class="t-row"><span class="tav">C</span><div><blockquote>“[Kutipan asli klien, 1–3 kalimat]”</blockquote><figcaption><b>[Nama]</b><span>[Turki · 2026]</span></figcaption></div></div></figure>
+        </div>
+        <div class="t-dots" id="tDots"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -748,16 +840,26 @@ h1 em,h2 em,h3 em{font-family:var(--accent);font-weight:400;font-style:italic;le
   <button class="back" id="backDetail"><span aria-hidden="true">&#8592;</span> <span data-i="d_back">Kembali</span></button>
   <button class="close" id="closeDetail" aria-label="Tutup">&#10005;</button>
   <div class="hero-img"><img id="dImg" alt=""><div class="t"><div class="wrap"><div class="eyebrow" style="margin-bottom:10px" data-i="km">Kelana Musim</div><h2 id="dTitle"></h2></div></div></div>
-  <div class="body"><div class="wrap grid">
-    <div class="d-side">
-      <p class="intro-d" id="dIntro"></p>
-      <div class="live live-det" id="liveDet"><div class="lv-head"><i class="ldot"></i><b class="lv-city"></b><span class="lv-t"></span><span class="lv-c"></span></div><small class="lv-diff"></small></div>
-      <div class="d-block"><h4 data-i="d_cities">Kota yang biasa dikunjungi</h4><div class="chips" id="dCities"></div></div>
-      <div class="d-block"><h4 data-i="d_best">Waktu favorit</h4><p id="dBest"></p></div>
-      <div class="d-block"><h4 data-i="d_we">Kami urus</h4><div class="incl"><span>Private trip</span><span>Visa</span><span>Hotel</span><span data-i="d_tix">Tiket</span></div></div>
-      <div class="ctas"><a class="btn btn-gold" id="dWa" target="_blank" rel="noopener"></a></div>
+  <div class="body"><div class="wrap">
+    <div class="grid">
+      <div class="d-side">
+        <p class="intro-d" id="dIntro"></p>
+        <div class="live live-det" id="liveDet"><div class="lv-head"><i class="ldot"></i><b class="lv-city"></b><span class="lv-t"></span><span class="lv-c"></span></div><small class="lv-diff"></small></div>
+      </div>
+      <div class="d-info">
+        <div class="d-block"><h4 data-i="d_cities">Kota yang biasa dikunjungi</h4><div class="chips" id="dCities"></div></div>
+        <div class="d-block"><h4 data-i="d_best">Waktu favorit</h4><p id="dBest"></p></div>
+        <div class="d-block"><h4 data-i="d_we">Kami urus</h4><div class="incl"><span>Private trip</span><span>Visa</span><span>Hotel</span><span data-i="d_tix">Tiket</span></div></div>
+        <div class="ctas"><a class="btn btn-gold" id="dWa" target="_blank" rel="noopener"></a></div>
+      </div>
     </div>
-    <div><h3 class="todo-h" data-i="d_todo">Yang bisa kamu lakuin</h3><ol class="todo" id="dTodo"></ol></div>
+    <div class="td">
+      <div class="td-head">
+        <div><div class="td-lbl" data-i="d_todo">Yang bisa kamu lakuin</div><h3 id="dTodoH"></h3></div>
+        <div class="host"><span class="av">J<i class="ldot"></i></span><div><small data-i="d_host_r">Perencana trip</small><b>Tim Jejak Kelana Bhumi</b><a id="dHostWa" target="_blank" rel="noopener" data-i="d_host_c">Atur rute bareng kami</a></div></div>
+      </div>
+      <ol class="bento" id="dTodo"></ol>
+    </div>
   </div></div>
 </div>
 
@@ -786,7 +888,7 @@ var T={
  c3l:'Transport &amp; Handling',c3h:'Picked up, dropped off, <em>accompanied</em>.',c3a:'Ground transport in Saudi',c3b:'Airport &amp; hotel handling',c3c:'Experienced mutawwif',c3cta:'Ask for details',
  c4h:'Private itineraries, <em>by season</em>.',c4a:'Turkey · Japan · Korea · India · Russia',c4b:'Private trips, no open trips',c4c:'Visas, hotels &amp; flights',c4cta:'Ask about trips',
  d_more:'View details',d_back:'Back',d_cities:'Popular cities',d_best:'Best time to go',d_we:'We handle',d_todo:'Things to do',d_tix:'Flights',
- t_h2:'Words from those who <em>have travelled</em>.',g_h2:'From our <em>journeys</em>.',
+ t_h2:'Stories from those who <em>have travelled</em>.',t_lbl:'What they say',t_p:'From the first consultation to the trip home, the same people look after you. No handovers, no open trips. Here is what our pilgrims and clients say.',t_proof:'Licensed PPIU · SK 30052300262660003',t_ch:'Ready to go?',t_cp:'Tell us your plan, umrah or a trip abroad. We help you put it together from start to finish.',t_cb:'Chat on WhatsApp',d_host_r:'Trip planner',d_host_c:'Plan the route with us',g_h2:'From our <em>journeys</em>.',
  ft_h2:'Got a trip in mind? <em>Let\'s talk.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private seasonal journeys.',ft_ct:'Contact',ft_off:'Licensed',ft_photo:'Photos: Jejak Kelana Bhumi &amp; Pexels'
 };
 var ID={};
@@ -947,16 +1049,38 @@ document.getElementById('next').addEventListener('click',function(){go(cur+1,tru
 new IntersectionObserver(function(es){es.forEach(function(e){destSec.classList.toggle('paused',!e.isIntersecting);waf.style.visibility=e.isIntersecting?'hidden':'';if(e.isIntersecting)restart();else clearTimeout(timer)})},{threshold:.4}).observe(destSec);
 var sx=null;destSec.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});destSec.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),true);sx=null});
 
+/* testimonial slider */
+(function(){var sl=[].slice.call(document.querySelectorAll('#tCard .ts')),i=0,dots=document.getElementById('tDots');
+ dots.innerHTML=sl.map(function(_,k){return '<i'+(k?'':' class="on"')+'></i>'}).join('');
+ function show(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i)});[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+ document.getElementById('tUp').addEventListener('click',function(){show(i-1)});document.getElementById('tDn').addEventListener('click',function(){show(i+1)});
+})();
+
 /* detail */
 var det=document.getElementById('detail');
 function insetFrom(el){var r=el.getBoundingClientRect();return 'inset('+r.top+'px '+(innerWidth-r.right)+'px '+(innerHeight-r.bottom)+'px '+r.left+'px round 16px)'}
+var TIMG={turki:'img/jkb-turki.jpg',jepang:'img/dest/jepang-2.jpg',korea:'img/dest/korea-1.jpg',india:'img/dest/india-2.jpg',rusia:'img/dest/rusia-1.jpg'};
+var TAGK={alam:['Alam','Nature'],foto:['Spot foto','Photo spot'],ikon:['Ikonik','Iconic'],religi:['Religi','Faith'],belanja:['Belanja','Shopping'],sejarah:['Sejarah','History'],budaya:['Budaya','Culture'],kuliner:['Kuliner','Food'],kota:['Kota','City'],musim:['Musiman','Seasonal']};
+var TAGS={
+ turki:[['Cappadocia','alam','foto'],['Istanbul','ikon','religi'],['Istanbul','ikon'],['Istanbul','belanja'],['Pamukkale','alam'],['Selçuk/Selcuk','sejarah']],
+ jepang:[['Kawaguchiko','alam','foto'],['Kyoto','budaya','foto'],['Nara','alam'],['Osaka','kuliner'],['Tokyo','kota','belanja'],['Hokkaido','musim','alam']],
+ korea:[['Seoul','budaya','foto'],['Seoul','budaya'],['Gapyeong','alam','musim'],['Seoul','kuliner','belanja'],['Busan','foto'],['Jeju','alam']],
+ india:[['Agra','ikon'],['Jaipur','sejarah','foto'],['Delhi','religi','kuliner'],['Srinagar','alam'],['Kashmir','alam','musim'],['India Utara/North India','kuliner']],
+ rusia:[['Moskow/Moscow','ikon'],['Moskow/Moscow','sejarah'],['Moskow/Moscow','kota'],['St. Petersburg','budaya'],['Kazan','religi'],['Moskow/Moscow','musim']]
+};
+function tagHtml(k,i){var t=(TAGS[k]||[])[i];if(!t)return '';var L=LANG==='en'?1:0;var loc=t[0].split('/');loc=loc[L]||loc[0];
+  return '<div class="chips"><span class="loc">'+loc+'</span>'+t.slice(1).map(function(c){return '<span>'+TAGK[c][L]+'</span>'}).join('')+'</div>'}
 function fillDetail(){var d=D[cur],n=d.name[LANG];
   document.getElementById('dImg').src=d.imgs[0];document.getElementById('dImg').alt=n;
   document.getElementById('dTitle').textContent=n;document.getElementById('dIntro').innerHTML=d.intro[LANG];
   document.getElementById('dCities').innerHTML=d.cities.map(function(c){return '<span>'+c+'</span>'}).join('');
   document.getElementById('dBest').textContent=d.best[LANG];
   var w=document.getElementById('dWa');w.href=WA(LANG==='en'?'Hi Jejak Kelana Bhumi, I\'d like to plan a private trip to '+n+'.':'Halo Jejak Kelana Bhumi, saya mau konsultasi private trip ke '+n+'.');w.textContent=(LANG==='en'?'Plan a trip to ':'Konsultasi trip ke ')+n;
-  document.getElementById('dTodo').innerHTML=d.todo[LANG].map(function(x,i){return '<li><small>0'+(i+1)+'</small><h3>'+x[0]+'</h3><p>'+x[1]+'</p></li>'}).join('');updLive()}
+  document.getElementById('dTodoH').innerHTML=LANG==='en'?'Six reasons to <em>go to '+n+'</em>':'Enam alasan <em>ke '+n+'</em>';
+  document.getElementById('dHostWa').href=w.href;
+  document.getElementById('dTodo').innerHTML=d.todo[LANG].map(function(x,i){var wide=i===0;
+    return '<li class="'+(wide?'wide':'')+'"><div class="tx"><small>0'+(i+1)+'</small><h3>'+x[0]+'</h3><p>'+x[1]+'</p>'+tagHtml(d.k,i)+'</div>'+(wide?'<div class="ph"><img src="'+(TIMG[d.k]||d.imgs[0])+'" alt="" loading="lazy"></div>':'')+'</li>'}).join('')
+   +'<li class="more"><div class="tx"><small>+</small><h3>'+(LANG==='en'?'Something else in mind?':'Mau rute lain?')+'</h3><p>'+(LANG==='en'?'Every trip is private, so the route follows you. Tell us where you want to go.':'Semua trip private, jadi rutenya ngikutin kamu. Bilang aja mau ke mana.')+'</p><a class="pill" target="_blank" rel="noopener" href="'+w.href+'">'+(LANG==='en'?'Chat with us':'Chat kami')+' <i class="ldot"></i></a></div></li>';updLive()}
 function openDetail(){
   fillDetail();var front=stack.lastElementChild;det.scrollTop=0;
   det.classList.remove('anim');det.style.clipPath=insetFrom(front);det.style.visibility='visible';
