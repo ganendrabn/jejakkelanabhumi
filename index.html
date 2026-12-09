@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (GA4): set GA_ID to the Measurement ID (G-XXXXXXX) -->
+<script>(function(){var GA_ID='';if(!GA_ID)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID)})();</script>
+<link rel="canonical" href="https://jejakkelanabhumi.com/">
 <title>Jejak Kelana Bhumi – Private Umroh & Private Trip</title>
 <meta name="description" content="PT Jejak Kelana Bhumi, PPIU resmi. Private umroh dan private trip ke Turki, Jepang, Korea, India, dan Rusia. Visa, hotel, dan tiket diurus satu pintu.">
 <meta property="og:type" content="website">
@@ -802,7 +805,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
     <div class="shade" id="shade"></div>
     <div class="intro" id="intro">
       <div class="eyebrow" style="margin-left:auto;margin-right:auto" data-i="h_eye">Boutique Travel · PPIU Resmi</div>
-      <h1 data-i="h_h1">Dari Indonesia,<br>ke Tanah Suci &amp; <em>empat musim</em></h1>
+      <h1 data-i="h_h1">Dari Indonesia,<br>ke Tanah Suci &amp; <em>penjuru dunia</em></h1>
       <p data-i="h_sub">Private umroh dan private trip ke Turki, Jepang, Korea, India, dan Rusia.</p>
     </div>
     <div class="cue" id="cue" data-i="h_cue">Scroll</div>
@@ -980,7 +983,7 @@ var LANG='id';
 var T={
  n_about:'About',n_umroh:'Umrah',n_services:'Services',n_testi:'Testimonials',n_gallery:'Gallery',d_home:'Home',km:'Private Trip',
  wa_nav:'WhatsApp',wa_float:'Chat with us',
- h_eye:'Boutique Travel · Licensed Umrah Operator',h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>four seasons</em>',h_sub:'Private umrah and private trips to Turkey, Japan, Korea, India, and Russia.',h_cue:'Scroll',
+ h_eye:'Boutique Travel · Licensed Umrah Operator',h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>beyond</em>',h_sub:'Private umrah and private trips to Turkey, Japan, Korea, India, and Russia.',h_cue:'Scroll',
  f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See services',
  a_h2:'Not a big agency. <em>That\'s</em> the point.',a_tag:'Private umrah &amp; private trips',a_state:'Jejak Kelana Bhumi is a <b>boutique travel</b> company for <b>private umrah</b> and <b>private trips</b> abroad. Not a big agency, so every trip is handled <b>directly</b>, from the first chat until you are home.',a_l1:'Services',a_l2:'Licensing',a_s1:'Private Umrah',a_s2:'Visa &amp; Siskopatuh',a_s3:'Hotel &amp; Ticket',a_s4:'Private Trip',a_p:'Jejak Kelana Bhumi is a boutique travel company for private umrah and seasonal journeys. Every client is handled directly, never passed around. You talk to the person who plans and manages your trip, from the first chat until you\'re home.',a_co:'Company',
  u_h2:'Private umrah, <em>calm</em> from departure to return.',u_p:'For families and small groups who want to worship on their own schedule. We prepare the documents, travel and guidance, so you can focus on your worship.',u_cap:'Our group · Madinah',u_reg:'Registered in SISKOPATUH',u_live:'Right now in the Holy Land',
@@ -1235,6 +1238,11 @@ window.addEventListener('scroll',function(){requestAnimationFrame(spy)},{passive
 var saved=null;try{saved=localStorage.getItem('jkb-lang')}catch(e){}
 go(0);setLang(saved==='en'?'en':'id');layout();onScroll();spy();
 })();
+
+/* ================= ANALYTICS: WhatsApp clicks as leads ================= */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||typeof window.gtag!=='function')return;
+  var sec=a.closest('[id]');var h=a.querySelector('h3');
+  gtag('event','generate_lead',{method:'whatsapp',link_location:sec?sec.id:'page',service:(h?h.textContent:a.textContent).trim().slice(0,80),language:LANG})});
 </script>
 </body>
 </html>
