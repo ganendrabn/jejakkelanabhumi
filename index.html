@@ -13,7 +13,8 @@
 <meta property="og:description" content="PPIU resmi. Private umroh dan private trip ke luar negeri, di-handle personal dari awal sampai pulang.">
 <meta property="og:image" content="https://jejakkelanabhumi.com/img/jkb-hero.jpg">
 <meta name="theme-color" content="#0d0c0b">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">
@@ -783,6 +784,14 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 .dest .chev:hover{opacity:1}
 #prev.chev:hover{transform:translateX(-3px)}#next.chev:hover{transform:translateX(3px)}
 @media(max-width:640px){.dest .tabs .wrap{gap:8px}.dest .tablist{gap:6px}.dest .chev{width:30px}}
+
+/* ===== v16: real logo ===== */
+.brand img{display:block;height:36px;width:auto;transition:height .5s var(--ease)}
+.nav.scrolled .brand img{height:28px}
+.brand-f img{height:48px}
+.brand .lg-l,.brand .lg-m{display:none}
+.nav.on-dark:not(.scrolled) .brand .lg-d{display:none}.nav.on-dark:not(.scrolled) .brand .lg-l{display:block}
+@media(max-width:640px){.brand-f img{height:38px}.nav,.nav.scrolled{grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px}.nav .brand{display:block!important;order:-1}.nav .brand .lg-d,.nav .brand .lg-l{display:none!important}.nav .brand .lg-m{display:block;height:20px;width:auto}}
 </style>
 </head>
 <body>
@@ -792,7 +801,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
   <div class="left">
     <nav class="links" aria-label="Navigasi utama"><a href="#about" data-i="n_about">Tentang</a><a href="#umroh" data-i="n_umroh">Umroh</a><a href="#destinasi" data-i="km">Private Trip</a><a href="#gallery" data-i="n_gallery">Galeri</a></nav>
   </div>
-  <a class="brand" href="#top" aria-label="Jejak Kelana Bhumi"><b>Jejak Kelana</b><small>Bhumi</small></a>
+  <a class="brand" href="#top" aria-label="Jejak Kelana Bhumi, ke atas"><img class="lg-d" src="img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102"><img class="lg-l" src="img/logo/jkb-h-light.png" alt="" aria-hidden="true" width="720" height="102"><img class="lg-m" src="img/logo/jkb-mark-s.png" alt="" aria-hidden="true" width="160" height="60"></a>
   <div class="right">
     <div class="lang" role="group" aria-label="Bahasa / Language"><button data-l="id" class="on">ID</button><button data-l="en">EN</button></div>
     <a class="wa" data-wa="general" href="#" target="_blank" rel="noopener"><i class="ldot"></i><span data-i="wa_nav">WhatsApp</span></a>
@@ -945,7 +954,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
   <div class="wrap">
     <div class="fcta"><h2 data-i="ft_h2">Udah ada rencana? <em>Yuk, ngobrol dulu.</em></h2><a class="btn btn-gold" data-wa="general" href="#" target="_blank" rel="noopener" data-i="ft_cta">Chat via WhatsApp</a></div>
     <div class="grid">
-      <div><div class="brand"><b>Jejak Kelana</b><small style="text-align:left">Bhumi</small></div><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip ke luar negeri.</p></div>
+      <div><div class="brand brand-f"><img src="img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102" loading="lazy"></div><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip ke luar negeri.</p></div>
       <div><h4>Menu</h4><p style="margin:0"><a href="#about" data-i="n_about">Tentang</a><br><a href="#umroh" data-i="n_umroh">Umroh</a><br><a href="#destinasi" data-i="km">Private Trip</a><br><a href="#gallery" data-i="n_gallery">Galeri</a></p></div>
       <div><h4 data-i="ft_ct">Kontak</h4><p style="margin:0">WhatsApp<br><a data-wa="general" href="#" target="_blank" rel="noopener">+62 813 9042 2590</a></p><p style="margin-top:12px">Email<br><a href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></p></div>
       <div><h4 data-i="ft_off">Resmi</h4><p style="margin:0">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p><img class="fsis" src="img/siskopatuh.png" alt="Terdaftar di SISKOPATUH" width="110" height="49"></div>
