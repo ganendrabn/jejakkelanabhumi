@@ -1,0 +1,134 @@
+/* =====================================================================
+   DATA HARGA — Jejak Kelana Bhumi
+   Sumber: "Harga Hotel JKB Des 2026 – Apr 2027" (22 Des 2026) dan
+   Rate List transportasi JKB x Syl's Journey.
+   Semua angka hotel: SAR per kamar per malam, sudah termasuk pajak.
+   Kalau harga berubah, cukup edit file ini lalu push.
+
+   Format periode hotel:
+   [mulai, selesai, makan, double, triple, quad, paketMalam]
+     - mulai/selesai: tanggal check-in malam pertama / tanggal check-out
+     - makan: 'FB' full board, 'RO' room only, 'IS' iftar & sahur
+     - paketMalam: isi angka (mis. 10) kalau baris itu harga paket total
+   ===================================================================== */
+
+var JKB_KURS = { sar: 4950, usd: 18500, tanggal: '22 Des 2026' };
+
+/* Visa umroh (e-Visa + Siskopatuh), USD per orang */
+var JKB_VISA = [130, 133];
+
+var JKB_HOTEL = [
+  // ---------------- MAKKAH ----------------
+  { id: 'emaar-grand', nama: 'Emaar Grand', kota: 'mak', jarak: null,
+    catatan: { id: 'Tersedia Junior Suite di musim Ramadan.', en: 'Junior Suite available in Ramadan.' },
+    p: [['2026-12-10','2027-01-21','FB',1020,1090,1165],['2027-01-21','2027-02-07','FB',715,785,855],
+        ['2027-02-08','2027-02-13','IS',650,775,900],['2027-02-14','2027-02-26','IS',725,850,975],
+        ['2027-02-27','2027-03-09','IS',16250,17825,19400,10],
+        ['2027-03-09','2027-03-15','FB',385,440,495],['2027-03-15','2027-04-22','FB',370,425,480]] },
+  { id: 'emaar-al-manar', nama: 'Emaar Al Manar', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','FB',940,1010,1080],['2027-01-21','2027-02-07','FB',630,700,770],
+        ['2027-02-08','2027-02-13','IS',625,750,875],['2027-02-14','2027-02-26','IS',675,800,925],
+        ['2027-02-27','2027-03-09','IS',15350,16700,18050,10],
+        ['2027-03-09','2027-03-15','FB',370,420,470],['2027-03-15','2027-04-22','FB',350,400,450]] },
+  { id: 'emaar-andalusia', nama: 'Emaar Andalusia', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','FB',940,1010,1080],['2027-01-21','2027-02-07','FB',630,700,770],
+        ['2027-02-08','2027-02-13','IS',640,740,840],['2027-02-14','2027-02-26','IS',690,790,890],
+        ['2027-02-27','2027-03-09','IS',15800,17150,18500,10],
+        ['2027-03-09','2027-03-15','FB',370,420,470],['2027-03-15','2027-04-22','FB',350,400,450]] },
+  { id: 'worth-elite', nama: 'Worth Elite', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',680,695,710],['2027-01-21','2027-02-07','RO',500,515,530],
+        ['2027-03-09','2027-03-15','RO',340,350,360],['2027-03-15','2027-04-22','RO',320,330,340]] },
+  { id: 'emaar-khalil', nama: 'Emaar Khalil', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','FB',645,715,785],['2027-01-21','2027-02-07','FB',510,580,650],
+        ['2027-03-09','2027-03-15','RO',250,260,270],['2027-03-15','2027-04-22','RO',230,240,250]] },
+  { id: 'emaar-elite-makkah', nama: 'Emaar Elite Makkah', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','FB',440,505,570],['2027-01-21','2027-02-07','FB',315,380,445]] },
+  { id: 'emaar-dewan-al-sud', nama: 'Emaar Dewan Al Sud', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',350,350,350],['2027-01-21','2027-02-07','RO',255,255,255],
+        ['2027-03-09','2027-03-15','RO',190,190,190],['2027-03-15','2027-04-22','RO',170,170,170]] },
+  { id: 'emaar-afaq-al-sud', nama: 'Emaar Afaq Al Sud', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',350,350,350],['2027-01-21','2027-02-07','RO',255,255,255],
+        ['2027-03-09','2027-03-15','RO',190,190,190],['2027-03-15','2027-04-22','RO',170,170,170]] },
+  { id: 'osturat-emaar', nama: 'Osturat Emaar', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',240,240,240],['2027-01-21','2027-02-07','RO',170,170,170],
+        ['2027-03-09','2027-03-15','RO',160,160,160],['2027-03-15','2027-04-22','RO',140,140,140]] },
+  { id: 'emaar-international', nama: 'Emaar International', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',200,200,200],['2027-01-21','2027-02-07','RO',165,165,165],
+        ['2027-03-09','2027-03-15','RO',150,150,150],['2027-03-15','2027-04-22','RO',140,140,140]] },
+  { id: 'emaar-al-legend', nama: 'Emaar Al Legend', kota: 'mak', jarak: null,
+    p: [['2026-12-10','2027-01-21','RO',215,215,215],['2027-01-21','2027-02-07','RO',150,150,150],
+        ['2027-03-09','2027-03-15','RO',160,160,160],['2027-03-15','2027-04-22','RO',140,140,140]] },
+  { id: 'emaar-al-noor', nama: 'Emaar Al Noor', kota: 'mak', jarak: null,
+    catatan: { id: 'Kamar suite (Deluxe sampai Suite 3 BR) tersedia di musim Syawal, mulai SAR 160.', en: 'Suites (Deluxe to 3-BR Suite) available in Syawal, from SAR 160.' },
+    p: [['2026-12-10','2027-01-21','RO',230,230,230],['2027-01-21','2027-02-07','RO',165,165,165],
+        ['2027-03-09','2027-03-15','RO',160,160,160],['2027-03-15','2027-04-22','RO',140,140,140]] },
+
+  // ---------------- MADINAH ----------------
+  { id: 'emaar-elite-madinah', nama: 'Emaar Elite', kota: 'mad', jarak: 25,
+    p: [['2026-12-15','2027-01-09','FB',1225,1375,1525],['2027-01-09','2027-02-08','FB',900,1000,1100],
+        ['2027-02-08','2027-02-23','FB',800,900,1000],['2027-02-23','2027-02-27','FB',4600,5200,5800,4],
+        ['2027-02-27','2027-03-04','FB',1000,1150,1300],['2027-03-04','2027-03-09','FB',1050,1200,1350],
+        ['2027-02-27','2027-03-09','FB',10000,11500,13000,10],
+        ['2027-03-09','2027-03-18','FB',700,775,850],['2027-03-18','2027-04-08','FB',600,675,750]] },
+  { id: 'emaar-al-mektan', nama: 'Emaar Al Mektan', kota: 'mad', jarak: 100,
+    catatan: { id: 'Ada pilihan Deluxe, Family dan Royal Suite.', en: 'Deluxe, Family and Royal Suites available.' },
+    p: [['2026-12-15','2027-01-09','FB',1225,1375,1525],['2027-01-09','2027-02-08','FB',900,1000,1100],
+        ['2027-02-08','2027-02-23','FB',750,870,990],['2027-02-23','2027-02-27','FB',4400,5000,5600,4],
+        ['2027-02-27','2027-03-04','FB',950,1100,1250],['2027-03-04','2027-03-09','FB',1000,1150,1300],
+        ['2027-02-27','2027-03-09','FB',9500,11000,12500,10],
+        ['2027-03-09','2027-03-18','FB',700,775,850],['2027-03-18','2027-04-08','FB',600,650,700]] },
+  { id: 'worth-tharawat', nama: 'Worth Tharawat', kota: 'mad', jarak: 150,
+    p: [['2026-12-15','2027-01-09','FB',950,1050,1150],['2027-01-09','2027-02-08','FB',850,950,1050],
+        ['2027-02-08','2027-02-23','FB',700,820,940],['2027-02-23','2027-02-27','FB',4200,4800,5400,4],
+        ['2027-02-27','2027-03-04','FB',900,1050,1200],['2027-03-04','2027-03-09','FB',950,1100,1250],
+        ['2027-02-27','2027-03-09','FB',9000,10500,12000,10],
+        ['2027-03-09','2027-03-18','FB',650,725,800],['2027-03-18','2027-04-08','FB',550,625,700]] },
+  { id: 'worth-zood', nama: 'Worth Zood', kota: 'mad', jarak: 150,
+    p: [['2027-02-08','2027-02-23','FB',700,820,940],['2027-02-23','2027-02-27','FB',4200,4800,5400,4],
+        ['2027-02-27','2027-03-04','FB',900,1050,1200],['2027-03-04','2027-03-09','FB',950,1100,1250],
+        ['2027-02-27','2027-03-09','FB',9000,10500,12000,10],
+        ['2027-03-09','2027-03-18','FB',650,725,800],['2027-03-18','2027-04-08','FB',550,625,700]] },
+  { id: 'peninsula-worth', nama: 'Peninsula Worth', kota: 'mad', jarak: 200,
+    p: [['2026-12-15','2027-01-09','FB',1350,1500,1650],['2027-01-09','2027-02-08','FB',1050,1200,1350],
+        ['2027-02-08','2027-02-23','FB',1000,1200,1400],['2027-02-23','2027-02-27','FB',1550,1800,2050],
+        ['2027-02-27','2027-03-04','FB',1550,1750,1950],['2027-03-04','2027-03-09','FB',1550,1800,2050],
+        ['2027-03-09','2027-03-18','FB',900,1000,1100],['2027-03-18','2027-04-08','FB',700,800,900]] },
+  { id: 'emaar-royal', nama: 'Emaar Royal', kota: 'mad', jarak: 200,
+    p: [['2026-12-15','2027-01-09','FB',1250,1400,1550],['2027-01-09','2027-02-08','FB',925,1025,1125],
+        ['2027-02-08','2027-02-23','FB',850,1000,1150],['2027-02-23','2027-02-27','FB',5600,6400,7200,4],
+        ['2027-02-27','2027-03-04','FB',1300,1500,1700],['2027-03-04','2027-03-09','FB',1350,1550,1750],
+        ['2027-02-27','2027-03-09','FB',12500,14500,16500,10],
+        ['2027-03-09','2027-03-18','FB',750,850,950],['2027-03-18','2027-04-08','FB',650,750,850]] },
+  { id: 'emaar-taibah', nama: 'Emaar Taibah', kota: 'mad', jarak: 200, min25: true,
+    catatan: { id: 'Ramadan dan Syawal minimal 25 orang.', en: 'Minimum 25 guests in Ramadan and Syawal.' },
+    p: [['2026-12-15','2027-01-09','FB',750,850,950],['2027-01-09','2027-02-08','FB',620,680,740],
+        ['2027-02-08','2027-02-23','FB',690,760,830],['2027-02-23','2027-02-27','FB',3200,3400,3600,4],
+        ['2027-02-27','2027-03-09','FB',5150,5800,6450,10],
+        ['2027-03-09','2027-03-18','FB',560,615,670],['2027-03-18','2027-04-08','FB',510,565,620]] }
+];
+
+/* Transportasi: SAR per kendaraan, sekali jalan */
+var JKB_KENDARAAN = [
+  { k: 'car', nama: 'Car', kursi: 4 }, { k: 'hiace', nama: 'Hiace', kursi: 11 },
+  { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Starex', kursi: 7 },
+  { k: 'staria', nama: 'Staria', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
+];
+/* urutan harga: car, hiace, gmc, starex, staria, coaster */
+var JKB_RUTE = [
+  { k: 'jam',       id: 'Sewa per jam', en: 'Per hour', r: [70,120,150,100,100,150] },
+  { k: 'jed_jedH',  id: 'Bandara Jeddah ke hotel Jeddah', en: 'Jeddah Airport to Jeddah hotel', r: [200,250,300,250,250,400] },
+  { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [250,350,400,300,300,600] },
+  { k: 'jed_mad',   id: 'Bandara Jeddah ke hotel Madinah', en: 'Jeddah Airport to Madinah hotel', r: [450,650,950,550,550,950] },
+  { k: 'mad_jed',   id: 'Hotel Madinah ke Bandara Jeddah', en: 'Madinah hotel to Jeddah Airport', r: [400,550,850,450,450,850] },
+  { k: 'mak_jed',   id: 'Hotel Makkah ke Bandara Jeddah', en: 'Makkah hotel to Jeddah Airport', r: [200,300,350,250,250,450] },
+  { k: 'madAp_mad', id: 'Bandara Madinah ke hotel Madinah', en: 'Madinah Airport to Madinah hotel', r: [200,300,300,250,250,450] },
+  { k: 'mad_madAp', id: 'Hotel Madinah ke Bandara Madinah', en: 'Madinah hotel to Madinah Airport', r: [130,200,250,150,150,350] },
+  { k: 'mak_mad',   id: 'Hotel Makkah ke hotel Madinah', en: 'Makkah hotel to Madinah hotel', r: [400,550,850,450,450,850] },
+  { k: 'mad_mak',   id: 'Hotel Madinah ke hotel Makkah', en: 'Madinah hotel to Makkah hotel', r: [400,550,850,450,450,850] },
+  { k: 'zMak',      id: 'Ziarah Makkah', en: 'Makkah ziyarah', r: [250,350,400,300,300,500] },
+  { k: 'zMad',      id: 'Ziarah Madinah', en: 'Madinah ziyarah', r: [200,300,350,250,250,450] },
+  { k: 'mak_taif',  id: 'Makkah ke Thaif, pulang-pergi', en: 'Makkah to Taif, return', r: [500,650,950,550,550,950] },
+  { k: 'jed_taif',  id: 'Jeddah ke Thaif, pulang-pergi', en: 'Jeddah to Taif, return', r: [500,650,950,550,550,950] },
+  { k: 'mak_st',    id: 'Hotel Makkah ke stasiun kereta', en: 'Makkah hotel to train station', r: [150,200,250,150,150,350] },
+  { k: 'mad_st',    id: 'Hotel Madinah ke stasiun kereta', en: 'Madinah hotel to train station', r: [150,200,250,150,150,350] }
+];
