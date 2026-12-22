@@ -14,8 +14,12 @@
 
 var JKB_KURS = { sar: 4950, usd: 18500, tanggal: '22 Des 2026' };
 
-/* Visa umroh (e-Visa + Siskopatuh), USD per orang */
-var JKB_VISA = [130, 133];
+/* Visa umroh, harga jual USD per orang (sudah termasuk untung).
+   Tier: 10 orang ke atas USD 130, di bawah 10 orang USD 133. */
+var JKB_VISA = [{ min: 10, usd: 130 }, { min: 1, usd: 133 }];
+
+/* Siskopatuh, harga jual Rupiah per orang */
+var JKB_SISKO = 100000;
 
 var JKB_HOTEL = [
   // ---------------- MAKKAH ----------------
