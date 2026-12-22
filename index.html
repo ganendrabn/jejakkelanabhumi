@@ -799,17 +799,7 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav" id="nav">
-  <div class="left">
-    <nav class="links" aria-label="Navigasi utama"><a href="#about" data-i="n_about">Tentang</a><a href="#umroh" data-i="n_umroh">Umroh</a><a href="#destinasi" data-i="km">Private Trip</a><a href="#gallery" data-i="n_gallery">Galeri</a></nav>
-  </div>
-  <a class="brand" href="#top" aria-label="Jejak Kelana Bhumi, ke atas"><img class="lg-d" src="img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102"><img class="lg-l" src="img/logo/jkb-h-light.png" alt="" aria-hidden="true" width="720" height="102"><img class="lg-m" src="img/logo/jkb-mark-s.png" alt="" aria-hidden="true" width="160" height="60"></a>
-  <div class="right">
-    <div class="lang" role="group" aria-label="Bahasa / Language"><button data-l="id" class="on">ID</button><button data-l="en">EN</button></div>
-    <a class="wa" data-wa="general" href="#" target="_blank" rel="noopener"><i class="ldot"></i><span data-i="wa_nav">WhatsApp</span></a>
-  </div>
-</header>
+<script src="assets/nav.js"></script>
 
 <nav class="sdots" id="sdots" aria-label="Section">
   <a href="#top" data-s="top"><span data-i="d_home">Beranda</span></a>
@@ -1036,7 +1026,9 @@ function setLang(l){
   try{localStorage.setItem('jkb-lang',l)}catch(e){}
   if(window.__destLang)window.__destLang();
   updLive();
+  if(window.JKBNav)JKBNav.setLang(l);
 }
+window.JKBPageLang=setLang;
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
 
 /* ================= LIVE TIME + WEATHER ================= */
@@ -1177,6 +1169,8 @@ function go(i,user){
 function restart(){clearTimeout(timer);if(!reduce&&!destSec.classList.contains('paused'))timer=setTimeout(function(){go(cur+1)},DUR)}
 document.getElementById('prev').addEventListener('click',function(){go(cur-1,true)});
 document.getElementById('next').addEventListener('click',function(){go(cur+1,true)});
+function tripHash(){var m=location.hash.match(/^#trip-([a-z]+)/);if(!m)return;var i=-1;D.forEach(function(d,j){if(d.k===m[1])i=j});if(i<0)return;destSec.scrollIntoView({behavior:'smooth'});go(i,true)}
+window.addEventListener('hashchange',tripHash);setTimeout(tripHash,400);
 new IntersectionObserver(function(es){es.forEach(function(e){destSec.classList.toggle('paused',!e.isIntersecting);waf.style.visibility=e.isIntersecting?'hidden':'';if(e.isIntersecting)restart();else clearTimeout(timer)})},{threshold:.4}).observe(destSec);
 var sx=null;destSec.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});destSec.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),true);sx=null});
 
