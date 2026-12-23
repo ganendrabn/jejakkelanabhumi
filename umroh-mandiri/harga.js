@@ -12,9 +12,9 @@
      - paketMalam: isi angka (mis. 10) kalau baris itu harga paket total
    ===================================================================== */
 
-var JKB_KURS = { sar: 4950, usd: 18500, tanggal: '22 Des 2026' };
+var JKB_KURS = { sar: 5102, usd: 18475, tanggal: 'Des 2026' };
 
-/* Visa umroh, harga jual USD per orang (sudah termasuk untung).
+/* Visa umroh, harga jual USD per orang.
    Tier: 10 orang ke atas USD 130, di bawah 10 orang USD 133. */
 var JKB_VISA = [{ min: 10, usd: 130 }, { min: 1, usd: 133 }];
 
@@ -121,7 +121,7 @@ var JKB_KENDARAAN = [
 var JKB_RUTE = [
   { k: 'jam',       id: 'Sewa per jam', en: 'Per hour', r: [70,120,150,100,100,150] },
   { k: 'jed_jedH',  id: 'Bandara Jeddah ke hotel Jeddah', en: 'Jeddah Airport to Jeddah hotel', r: [200,250,300,250,250,400] },
-  { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [250,350,400,300,300,600] },
+  { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [250,400,400,300,300,600] },
   { k: 'jed_mad',   id: 'Bandara Jeddah ke hotel Madinah', en: 'Jeddah Airport to Madinah hotel', r: [450,650,950,550,550,950] },
   { k: 'mad_jed',   id: 'Hotel Madinah ke Bandara Jeddah', en: 'Madinah hotel to Jeddah Airport', r: [400,550,850,450,450,850] },
   { k: 'mak_jed',   id: 'Hotel Makkah ke Bandara Jeddah', en: 'Makkah hotel to Jeddah Airport', r: [200,300,350,250,250,450] },
