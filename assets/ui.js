@@ -67,7 +67,7 @@ me.insertAdjacentHTML('afterend','<footer class="ft" id="kontak">'+
  '<div class="ft-in"><div class="ft-head"><div><p class="ft-lab" data-f="contact"></p><a class="ft-big" data-fw href="#"'+out+'><span data-f="big"></span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div><p class="ft-intro" data-f="intro"></p></div>'+
  '<div class="ft-cols">'+
   '<div><p class="ft-lab" data-f="contact"></p><a class="ft-v" data-fw href="#"'+out+'>WhatsApp +62 813 9042 2590</a><a class="ft-v" href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></div>'+
-  '<div><p class="ft-lab" data-f="official"></p><p class="ft-v">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p><img class="ft-sis" src="'+ROOT+'img/siskopatuh.png" alt="Terdaftar di SISKOPATUH" loading="lazy"></div>'+
+  '<div><p class="ft-lab" data-f="official"></p><p class="ft-v">PT Jejak Kelana Bhumi<br>NIB 2504260039019</p><img class="ft-sis" src="'+ROOT+'img/siskopatuh.png" alt="Terdaftar di SISKOPATUH" loading="lazy"></div>'+
   '<div><p class="ft-lab" data-f="explore"></p><div class="ft-two"><div>'+v('umroh',h('#umroh'))+v('la',ROOT+'la/')+v('calc',ROOT+'umroh-mandiri/')+'</div><div>'+v('trip',h('#destinasi'))+v('gal',h('#gallery'))+v('about',h('#about'))+'</div></div></div>'+
   '<div class="ft-cta"><a class="ft-pill" data-fw href="#"'+out+'><i></i><span data-f="cta"></span></a></div>'+
  '</div>'+

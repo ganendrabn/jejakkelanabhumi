@@ -9,12 +9,12 @@ var T={
  id:{about:'Tentang',umroh:'Umroh',trip:'Private Trip',
   u1:'Private Umroh',u2:'Paket LA',u3:'Kalkulator Umroh Mandiri',u4:'Daftar Hotel',u5:'Transportasi',
   t:{turki:'Turki',jepang:'Jepang',korea:'Korea Selatan',india:'India',rusia:'Rusia'},other:'Negara lain? Tanya aja',
-  c1:'Hitung biaya umroh',c2:'Chat WhatsApp',live:'Sekarang di Tanah Suci',open:'Buka menu',close:'Tutup menu',
+  c1:'Hitung biaya umroh',c2:'Chat WhatsApp',ppiu:'PPIU resmi',live:'Sekarang di Tanah Suci',open:'Buka menu',close:'Tutup menu',
   wa:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal perjalanan.',wat:'Halo Jejak Kelana Bhumi, saya mau tanya private trip ke negara lain.'},
  en:{about:'About',umroh:'Umrah',trip:'Private Trip',
   u1:'Private Umrah',u2:'Land Arrangement',u3:'Self-guided Umrah Calculator',u4:'Hotel List',u5:'Transport',
   t:{turki:'Turkey',jepang:'Japan',korea:'South Korea',india:'India',rusia:'Russia'},other:'Somewhere else? Just ask',
-  c1:'Calculate umrah cost',c2:'Chat on WhatsApp',live:'Now in the Holy Land',open:'Open menu',close:'Close menu',
+  c1:'Calculate umrah cost',c2:'Chat on WhatsApp',ppiu:'Licensed PPIU',live:'Now in the Holy Land',open:'Open menu',close:'Close menu',
   wa:'Hi Jejak Kelana Bhumi, I\'d like to ask about a trip.',wat:'Hi Jejak Kelana Bhumi, I\'d like to ask about a private trip to another country.'}
 };
 var TRIPS=['turki','jepang','korea','india','rusia'];
@@ -95,7 +95,7 @@ var html='<div class="jn-bg" id="jnBg"></div>'+
      sub(TRIPS.map(function(k){return ['t.'+k,h('#trip-'+k)]}).concat([['other','#',1]]))+'</li>'+
   '</ul>'+
   '<div class="jn-foot"><a class="jn-cta o" href="'+ROOT+'umroh-mandiri/" data-n="c1"></a><a class="jn-cta g" id="jnWa2" href="#" target="_blank" rel="noopener"><i class="ldot"></i><span data-n="c2"></span></a>'+
-  '<div class="jn-meta"><span>SK PPIU 30052300262660003</span><div class="jn-lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button></div></div></div>'+
+  '<div class="jn-meta"><span data-n="ppiu"></span><div class="jn-lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button></div></div></div>'+
  '</div></div>'+
 '</header>'+
 '<a class="jn-ext" id="jnWa3" href="#" target="_blank" rel="noopener"><i></i><span>WhatsApp</span></a>'+
