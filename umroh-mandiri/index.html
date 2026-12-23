@@ -131,6 +131,7 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 
 /* TRANSPORT */
 .trans{padding:120px 0}
+.sthead .sh{margin-bottom:0}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
 .ttbl{width:100%;min-width:820px;border-collapse:collapse}
 .ttbl th{font-weight:500;text-align:right;padding:20px 0 16px 14px;font-size:16px;letter-spacing:-.02em;vertical-align:bottom}
@@ -139,6 +140,75 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 .ttbl td{border-top:1px solid var(--line);padding:15px 0 15px 14px;text-align:right;font-size:15.5px}
 .ttbl td:first-child{text-align:left;padding-left:0;color:#4d4842}
 .ttbl tr:hover td{background:rgba(201,138,67,.06)}
+/* peta rute: tiap langkah scroll = satu rute */
+.story{position:relative;height:calc(100svh + 4*62svh)}
+.stk{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:96px var(--cp) 32px;max-width:1240px;margin:0 auto}
+.stk .lbl{display:block;margin-bottom:4px}
+#vt button{padding:10px 6px 14px;line-height:1.25;font-variant-numeric:tabular-nums}
+#vt small{display:block;margin:3px 0 0;letter-spacing:0}
+.steps{list-style:none;margin:26px 0 0;padding:0}
+.steps>li{border-bottom:1px solid var(--line)}
+.steps>li:last-child{border:0}
+.stb{display:flex;width:100%;align-items:baseline;gap:14px;border:0;background:none;padding:13px 0;text-align:left;cursor:pointer;font-size:17px;letter-spacing:-.02em;color:var(--muted);transition:color .35s,font-size .45s var(--ease)}
+.stb i{font-style:normal;font-size:11px;letter-spacing:.04em;width:18px;flex:none}
+.stb:hover,.on>.stb{color:var(--ink)}
+.on>.stb{font-size:clamp(22px,2vw,27px);letter-spacing:-.035em}
+.stb:focus-visible,.chips button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.sbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility .5s}
+.on>.sbody{grid-template-rows:1fr;visibility:visible}
+.sbody>div{overflow:hidden;padding-left:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 3px 0}
+.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:13.5px;line-height:1.3;cursor:pointer;color:#4d4842;transition:background .3s,color .3s}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#f3e8d8}
+.sprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:18px 0 6px}
+.sprice b{font-size:clamp(32px,3.2vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.1}
+.sprice span{font-size:14px;color:var(--muted)}
+.sinfo{margin:0;font-size:14px;line-height:1.55;color:#4d4842}
+.sask{display:inline-block;margin:10px 0 20px;font-size:14.5px;text-underline-offset:4px;text-decoration-color:var(--gold2)}
+.smap{position:relative;height:min(80svh,700px);overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.smap svg{position:absolute;inset:0;width:100%;height:100%}
+.smap path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.smap .land{fill:var(--paper);stroke:#d6c8b2;stroke-width:calc(var(--u)*1)}
+.smap .r2{stroke:#e0d4c1;stroke-width:calc(var(--u)*1)}
+.smap .r1{stroke:#d0bfa4;stroke-width:calc(var(--u)*1.5)}
+.smap .rb{stroke:var(--gold2);opacity:.22;stroke-width:calc(var(--u)*9)}
+.smap .rt{stroke:var(--gold2);stroke-width:calc(var(--u)*3.4)}
+.smap circle{fill:#fff;stroke:var(--ink);stroke-width:calc(var(--u)*3)}
+.mk{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .35s;opacity:0}
+.mk i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#a99c88}
+.mk b{position:absolute;white-space:nowrap;font-weight:400;font-size:13px;color:var(--muted);transform:translate(-50%,8px)}
+.mk.show{opacity:1}
+.mk.end i{width:13px;height:13px;margin:-6.5px;background:var(--ink);box-shadow:0 0 0 3px var(--cream)}
+.mk.end b{background:#fff;color:var(--ink);font-weight:500;font-size:14px;line-height:1.2;padding:8px 13px;border-radius:999px;box-shadow:0 6px 20px rgba(60,40,10,.13);transform:translate(-50%,15px)}
+.mk.up b{transform:translate(-50%,calc(-100% - 15px))!important}
+.mk.to b{background:var(--ink);color:#f3e8d8}
+.mk.laut i{display:none}.mk.laut b{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b9ac97}
+.alltar{margin-top:8px}
+.alltar summary{cursor:pointer;display:inline-block;padding:10px 0;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold2)}
+@media(max-width:860px){
+  .story{height:calc(100svh + 4*55svh)}
+  .stk{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:76px var(--cp) 14px}
+  .smap{order:-1;height:100%;margin:0 calc(var(--cp)*-1);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 88%,transparent)}
+  .stk .lbl{display:none}
+  #vt button{padding:8px 4px 11px;font-size:15px}
+  .steps{margin-top:12px;display:flex;flex-wrap:wrap;gap:0 6px}
+  .steps>li{border:0;display:contents}
+  .stb{order:0;width:auto;flex:1;height:26px;padding:0;align-items:center}
+  .stb i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(13,12,11,.14);font-size:0;transition:background .3s}
+  .on>.stb i{background:var(--gold2)}
+  .stb span{display:none}
+  .sbody{order:1;width:100%;display:none}
+  .on>.sbody{display:block}
+  .sbody>div{padding:0;overflow:visible}
+  .sbody h3{display:block!important;font-size:22px;margin:2px 0 10px}
+  .chips button{padding:6px 11px;font-size:13px}
+  .chips{gap:6px;padding:3px var(--cp) 3px 3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--cp)*-1);overscroll-behavior-x:contain}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+  .sprice{margin:10px 0 2px}.sprice b{font-size:31px}
+  .sinfo{font-size:13.5px;min-height:3.1em}.sask{margin:5px 0 4px}
+}
+.sbody h3{display:none}
+@media(min-width:861px) and (max-height:800px){.stk{padding-top:84px;padding-bottom:12px}.steps{margin-top:10px}.stb{padding:8px 0;font-size:16px}.on>.stb{font-size:21px}#vt button{padding:4px 6px 9px;font-size:16px}.chips button{padding:5px 11px;font-size:13px}.chips{gap:6px;padding-top:0}.sprice{margin:9px 0 2px}.sprice b{font-size:32px}.sask{margin:5px 0 9px}}
+@media(max-height:560px),(prefers-reduced-motion:reduce){.story{height:auto}.stk{position:static;height:auto;padding-top:20px}.smap{height:420px}.sbody,.stb{transition:none}}
 .tnote{margin:22px 0 0;font-size:13.5px;color:var(--muted);max-width:720px}
 
 .mbar{display:none}
@@ -260,12 +330,22 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 </section>
 
 <section class="trans" id="transport">
-  <div class="wrap">
+  <div class="wrap sthead">
     <div class="sh">
       <div><span class="eyebrow" data-i="tr_eb">Transportasi</span><h2 data-ih="tr_h2">Armada pribadi, <em>harga per kendaraan.</em></h2></div>
       <p data-i="tr_p"></p>
     </div>
-    <div class="tscroll"><table class="ttbl num" id="tt"></table></div>
+  </div>
+  <div class="story" id="story"><div class="stk">
+    <div>
+      <span class="lbl" data-i="tr_who">Berapa orang?</span>
+      <div class="tt" id="vt"><button type="button" data-v="car" class="on">1–4<small>Sedan</small></button><button type="button" data-v="staria">5–7<small>Staria</small></button><button type="button" data-v="hiace">8–11<small>Hiace</small></button><button type="button" data-v="coaster">12–17<small>Coaster</small></button><button type="button" data-v="gmc">VIP<small>GMC</small></button></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="smap" id="smap" aria-hidden="true"></div>
+  </div></div>
+  <div class="wrap">
+    <details class="alltar"><summary data-i="tr_all">Lihat semua tarif</summary><div class="tscroll"><table class="ttbl num" id="tt"></table></div></details>
     <p class="tnote" data-i="tr_n"></p>
   </div>
 </section>
@@ -274,6 +354,7 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 <script src="../assets/ui.js" data-page="calc"></script>
 
 <script src="harga.js"></script>
+<script src="peta.js"></script>
 <script>
 (function(){
 var WA_NUM='6281390422590';
@@ -288,7 +369,8 @@ var T={
   hl_eb:'Daftar Hotel',hl_h2:'Makkah & Madinah, <em>harga per musim.</em>',hl_p:'Harga per kamar per malam dalam riyal, sudah termasuk pajak. Klik "Harga per musim" buat lihat semua periode, atau langsung hitung pakai hotel itu.',
   t_all:'Semua',s_price:'Termurah',s_dist:'Terdekat ke masjid',s_az:'Nama A–Z',tr_eb:'Transportasi',tr_h2:'Armada pribadi, <em>harga per kendaraan.</em>',
   tr_p:'Satu kendaraan khusus rombongan kamu, dalam riyal, untuk 2,5 jam tiap pemakaian. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.',
-  tr_n:'Jemput di bandara Madinah tambah parkir SAR 90 per mobil. Kereta cepat Haramain juga bisa, tanya admin. Rute yang gak ada di tabel tetap bisa, tanya admin aja.',
+  tr_who:'Berapa orang?',tr_all:'Lihat semua tarif',tr_car:'per mobil',tr_hr:'Sudah termasuk 2,5 jam, lebih dari itu SAR {x} per jam.',tr_park:'Jemput di bandara, tambah parkir SAR {x} per mobil.',tr_pp:'Harga pulang-pergi.',tr_vip:'GMC muat sampai 7 orang.',tr_ask:'Tanya admin soal rute ini →',tr_wa:'Assalamualaikum, mau tanya transportasi {r} pakai {v} (SAR {p}).',
+  tr_n:'Lebih dari 17 orang? Bisa gabung beberapa mobil, kalkulator di atas yang ngitungin. Garis di peta cuma gambaran rute. Kereta cepat Haramain juga bisa, tanya admin. Rute yang gak ada di sini tetap bisa, tanya admin aja.',
   // dynamic
   pp:'per orang',inc:'belum termasuk hotel yang harganya belum keluar',auto:'Otomatis, paling hemat',self:'Atur sendiri, gak dihitung',seat:'kursi',pick:'Pilih hotel',na:'gak tersedia di tanggal ini',min25:'minimal 25 orang',
   b_hmak:'Hotel Makkah',b_hmad:'Hotel Madinah',b_tr:'Transportasi',b_xtra:'Tambahan jam',b_park:'Parkir bandara Madinah',t_xtra:'Tambahan per jam, di atas 2,5 jam',hr:'jam',b_visa:'Visa umroh',b_hand:'Handling',b_mut:'Mutowif',ask:'Tanya admin',rooms:'kamar',nights:'malam',
@@ -313,7 +395,8 @@ var T={
   hl_eb:'Hotel List',hl_h2:'Makkah & Madinah, <em>priced by season.</em>',hl_p:'Prices per room per night in riyal, taxes included. Open "Seasonal prices" to see every period, or calculate with that hotel right away.',
   t_all:'All',s_price:'Lowest price',s_dist:'Closest to the mosque',s_az:'Name A–Z',tr_eb:'Transport',tr_h2:'Private vehicles, <em>priced per vehicle.</em>',
   tr_p:'One vehicle just for your group, in riyal, covering 2.5 hours per booking. Capacity is by seat; large luggage may need an extra vehicle.',
-  tr_n:'Pick-up at Madinah Airport adds SAR 90 parking per car. The Haramain high-speed train is also available, just ask us. Routes not in the table are still possible, just ask us.',
+  tr_who:'How many people?',tr_all:'See all rates',tr_car:'per vehicle',tr_hr:'Includes 2.5 hours, then SAR {x} per hour.',tr_park:'Airport pick-up adds SAR {x} parking per vehicle.',tr_pp:'Return trip price.',tr_vip:'The GMC seats up to 7.',tr_ask:'Ask us about this route →',tr_wa:'Assalamualaikum, I would like to ask about transport {r} by {v} (SAR {p}).',
+  tr_n:'More than 17 people? Combine vehicles, the calculator above works it out. Lines on the map are illustrative. The Haramain high-speed train is also available, just ask us. Routes not listed here are still possible, just ask us.',
   pp:'per person',inc:'excludes hotels not yet priced',auto:'Automatic (best value)',self:'Arrange my own, not counted',seat:'seats',pick:'Choose a hotel',na:'not available on these dates',min25:'minimum 25 guests',
   b_hmak:'Makkah hotel',b_hmad:'Madinah hotel',b_tr:'Transport',b_xtra:'Extra hours',b_park:'Madinah Airport parking',t_xtra:'Extra hour, beyond 2.5 hours',hr:'hr',b_visa:'Umrah visa',b_hand:'Handling',b_mut:'Mutawwif',ask:'Ask us',rooms:'rooms',nights:'nights',
   pkgNote:function(n,h){return h+': that period is sold as a '+n+'-night package, so it is counted in full.'},
@@ -342,6 +425,8 @@ H.forEach(function(h){h.P=h.p.map(function(x){return{s:D(x[0]),e:D(x[1]),m:x[2],
   h.min=Math.min.apply(null,h.P.filter(function(p){return !p.pk}).map(function(p){return p.r[0]}));
   h.flat=h.P.every(function(p){return p.r[0]===p.r[2]});
   h.meals=h.P.map(function(p){return p.m}).filter(function(m,i,a){return a.indexOf(m)===i})});
+/* Starex dan Staria tarifnya sama persis, jadi ditampilkan sebagai satu pilihan */
+var VU=V.filter(function(v){return v.k!=='starex'});
 var RAM=D('2027-02-08'),SYA=D('2027-03-09');
 
 /* price a stay */
@@ -374,7 +459,7 @@ document.querySelectorAll('.form .tt').forEach(function(el){var k=el.dataset.k;e
 $('hMak').addEventListener('change',function(){S.hMak=this.value;calc()});
 $('hMad').addEventListener('change',function(){S.hMad=this.value;calc()});
 
-function fillVeh(){var v=$('veh').value||'auto';$('veh').innerHTML='<option value="auto">'+t('auto')+'</option>'+V.map(function(x){return'<option value="'+x.k+'">'+x.nama+' · '+x.kursi+' '+t('seat')+'</option>'}).join('')+'<option value="self">'+t('self')+'</option>';$('veh').value=v}
+function fillVeh(){var v=$('veh').value||'auto';$('veh').innerHTML='<option value="auto">'+t('auto')+'</option>'+VU.map(function(x){return'<option value="'+x.k+'">'+x.nama+' · '+x.kursi+' '+t('seat')+'</option>'}).join('')+'<option value="self">'+t('self')+'</option>';$('veh').value=v}
 
 function fillHotel(city,ci,n){var sel=$(city==='mak'?'hMak':'hMad'),key=city==='mak'?'hMak':'hMad';
   var list=H.filter(function(h){return h.kota===city}).map(function(h){return{h:h,r:n?stay(h,ci,n,S.room,S.pax):{ok:false}}});
@@ -468,9 +553,78 @@ $('hg').addEventListener('click',function(e){var c=e.target.closest('.hc');if(!c
     if(h.kota==='mak'){S.hMak=h.id;if(!S.nMak){S.nMak=4;document.querySelector('[data-k=nMak] output').textContent=4}}else{S.hMad=h.id;if(!S.nMad){S.nMad=3;document.querySelector('[data-k=nMad] output').textContent=3}}
     calc();$('kalkulator').scrollIntoView({behavior:'smooth'})}});
 
-/* TRANSPORT TABLE */
-function renderTrans(){$('tt').innerHTML='<thead><tr><th>'+t('route')+'</th>'+V.map(function(v){return'<th>'+v.nama+'<small>'+v.kursi+' '+t('seat')+'</small></th>'}).join('')+'</tr></thead><tbody>'+
-  JKB_RUTE.map(function(r){return'<tr><td>'+r[LANG]+'</td>'+r.r.map(function(x){return'<td>'+fmt(x)+'</td>'}).join('')+'</tr>'}).join('')+'<tr><td>'+t('t_xtra')+'</td>'+JKB_TAMBAHAN_JAM.map(function(x){return'<td>'+fmt(x)+'</td>'}).join('')+'</tr></tbody>'}
+/* TRANSPORT: peta rute + tabel lengkap */
+var TS=[ /* satu langkah = satu pasang rute; o: kunci JKB_RUTE, g: garis di JKB_PETA, b: digambar terbalik, u: ujung awal & akhir */
+ {id:'Bandara Jeddah ⇄ Makkah',en:'Jeddah Airport ⇄ Makkah',o:[{k:'jed_mak',g:'jed_mak',u:['jed','mak']},{k:'mak_jed',g:'jed_mak',b:1,u:['mak','jed']}]},
+ {id:'Makkah ⇄ Madinah',en:'Makkah ⇄ Madinah',o:[{k:'mak_mad',g:'mak_mad',u:['mak','mad']},{k:'mad_mak',g:'mak_mad',b:1,u:['mad','mak']}]},
+ {id:'Bandara Madinah ⇄ Madinah',en:'Madinah Airport ⇄ Madinah',o:[{k:'madAp_mad',g:'map_mad',u:['map','mad']},{k:'mad_madAp',g:'map_mad',b:1,u:['mad','map']}]},
+ {id:'Bandara Jeddah ⇄ Madinah',en:'Jeddah Airport ⇄ Madinah',o:[{k:'jed_mad',g:'jed_mad',u:['jed','mad']},{k:'mad_jed',g:'jed_mad',b:1,u:['mad','jed']}]},
+ {id:'Ziarah, Thaif, stasiun',en:'Ziyarah, Taif, stations',o:[
+  {k:'zMak',g:'zmak',u:['mak'],id:'Ziarah Makkah',en:'Makkah ziyarah'},{k:'zMad',g:'zmad',u:['mad'],id:'Ziarah Madinah',en:'Madinah ziyarah'},
+  {k:'mak_taif',g:'mak_tai',pp:1,u:['mak','tai'],id:'Makkah ke Thaif',en:'Makkah to Taif'},{k:'jed_taif',g:'jed_tai',pp:1,u:['jed','tai'],id:'Jeddah ke Thaif',en:'Jeddah to Taif'},
+  {k:'mak_st',g:'mak_stk',u:['mak','stk'],id:'Stasiun Makkah',en:'Makkah station'},{k:'mad_st',g:'mad_std',u:['mad','std'],id:'Stasiun Madinah',en:'Madinah station'},
+  {k:'jed_jedH',g:'jed_jdh',u:['jed','jdh'],id:'Hotel Jeddah',en:'Jeddah hotel'}]}];
+var TN={jed:['Bandara Jeddah','Jeddah Airport'],mak:['Makkah','Makkah'],mad:['Madinah','Madinah'],map:['Bandara Madinah','Madinah Airport'],tai:['Thaif','Taif'],jdh:['Hotel Jeddah','Jeddah hotel'],stk:['Stasiun kereta','Train station'],std:['Stasiun kereta','Train station'],laut:['Laut Merah','Red Sea']};
+var P=JKB_PETA,TV='car',TI=0,TO=TS.map(function(){return 0});
+P.rute.jed_tai=P.rute.jed_mak+P.rute.mak_tai.replace(/^M[-\d.]+ [-\d.]+/,'');P.titik.laut=[120,340];
+function nm(k){return TN[k][LANG==='en'?1:0]}
+function f(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
+function pick(){return TS[TI].o[TO[TI]]}
+function vi(){return V.map(function(v){return v.k}).indexOf(TV)}
+function stepBody(s,i){var o=s.o[TO[i]],r=R[o.k],n=vi(),x=r.r[n];
+  return'<div><h3>'+s[LANG]+'</h3><div class="chips">'+s.o.map(function(q,j){return'<button type="button" data-o="'+j+'" aria-pressed="'+(j===TO[i])+'"'+(j===TO[i]?' class="on"':'')+'>'+(q[LANG]||nm(q.u[0])+' → '+nm(q.u[1]))+'</button>'}).join('')+'</div>'+
+   '<div class="sprice num"><b>SAR '+fmt(x)+'</b><span>'+t('tr_car')+' · ± Rp '+fmt(x*K.sar)+'</span></div>'+
+   '<p class="sinfo">'+(o.pp?t('tr_pp')+' ':'')+f(t('tr_hr'),{x:JKB_TAMBAHAN_JAM[n]})+(o.k==='madAp_mad'?' '+f(t('tr_park'),{x:JKB_PARKIR_MADINAH}):'')+(TV==='gmc'?' '+t('tr_vip'):'')+'</p>'+
+   '<a class="sask" target="_blank" rel="noopener" href="'+WA(f(t('tr_wa'),{r:r[LANG],v:V[n].nama,p:fmt(x)}))+'">'+t('tr_ask')+'</a></div>'}
+function fillStep(i){$('steps').children[i].lastChild.innerHTML=stepBody(TS[i],i)}
+function renderTrans(){
+  $('steps').innerHTML=TS.map(function(s,i){return'<li'+(i===TI?' class="on"':'')+'><button type="button" class="stb" aria-expanded="'+(i===TI)+'" aria-label="'+s[LANG]+'"><i>0'+(i+1)+'</i><span>'+s[LANG]+'</span></button><div class="sbody">'+stepBody(s,i)+'</div></li>'}).join('');
+  Object.keys(mk).forEach(function(k){mk[k].lastChild.textContent=nm(k)});
+  $('tt').innerHTML='<thead><tr><th>'+t('route')+'</th>'+VU.map(function(v){return'<th>'+v.nama+'<small>'+v.kursi+' '+t('seat')+'</small></th>'}).join('')+'</tr></thead><tbody>'+
+  JKB_RUTE.map(function(r){return'<tr><td>'+r[LANG]+'</td>'+VU.map(function(v){return'<td>'+fmt(r.r[V.indexOf(v)])+'</td>'}).join('')+'</tr>'}).join('')+'<tr><td>'+t('t_xtra')+'</td>'+VU.map(function(v){return'<td>'+fmt(JKB_TAMBAHAN_JAM[V.indexOf(v)])+'</td>'}).join('')+'</tr></tbody>'}
+
+/* peta */
+var box=$('smap'),mk={};
+box.innerHTML='<svg preserveAspectRatio="none"><path class="land" d="'+P.land+'"/><path class="r2" d="'+P.min+'"/><path class="r1" d="'+P.maj+'"/><path class="rb"/><path class="rt"/><circle/></svg>';
+Object.keys(TN).forEach(function(k){var e=document.createElement('div');e.className='mk'+(k==='laut'?' laut':'');e.innerHTML='<i></i><b></b>';box.appendChild(e);mk[k]=e});
+var svg=box.firstChild,rb=svg.querySelector('.rb'),rt=svg.querySelector('.rt'),dot=svg.querySelector('circle'),
+ cam=null,from=null,goal=null,t0=0,len=1,seen=false,raf=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function target(){var bb=rt.getBBox(),W=box.clientWidth,Hh=box.clientHeight,m=W<560,px=m?80:150,py=m?72:Hh<600?110:155;
+  /* s = satuan peta per piksel, dibatasi supaya rute pendek gak kelewat dekat */
+  var s=Math.max(bb.width/Math.max(60,W-2*px),bb.height/Math.max(60,Hh-2*py),m?.09:.06);
+  return{x:bb.x+bb.width/2,y:bb.y+bb.height/2,s:s}}
+function place(){var W=box.clientWidth,Hh=box.clientHeight,s=cam.s,x0=cam.x-W*s/2,y0=cam.y-Hh*s/2,o=pick(),e=o.u.map(function(k){return P.titik[k]});
+  svg.setAttribute('viewBox',[x0,y0,W*s,Hh*s].join(' '));svg.style.setProperty('--u',s+'px');dot.setAttribute('r',5.5*s);
+  Object.keys(mk).forEach(function(k){var p=P.titik[k],end=o.u.indexOf(k),X=(p[0]-x0)/s,Y=(p[1]-y0)/s;
+    mk[k].style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px)';
+    var far=e.every(function(q){return Math.abs(q[0]-p[0])/s>95||Math.abs(q[1]-p[1])/s>70});
+    mk[k].classList.toggle('end',end>=0);mk[k].classList.toggle('to',end===o.u.length-1);
+    mk[k].classList.toggle('up',end>=0&&e.length>1&&p[1]<e[1-end][1]);
+    mk[k].classList.toggle('show',end>=0||(['mak','mad','tai','jed','laut'].indexOf(k)>=0&&far))})}
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function frame(now){raf=0;var o=pick(),a=calm?1:Math.min(1,(now-t0)/1100),z=ease(a),d=calm?1:Math.max(0,Math.min(1,(now-t0-450)/1500));
+  if(a<1||cam!==goal){if(a===1)cam=goal;else{cam={x:from.x+(goal.x-from.x)*z,y:from.y+(goal.y-from.y)*z,s:from.s*Math.pow(goal.s/from.s,z)}}place()}
+  var q=ease(d);rt.style.strokeDashoffset=(o.b?-1:1)*len*(1-q);
+  if(d===1&&!calm){var c=((now-t0-1950)%(o.pp?6400:3800))/3200;q=o.pp?(c<1?1-ease(c):ease(c-1)):Math.min(1,c<1?ease(c):1)}
+  var p=rt.getPointAtLength(len*(o.b?1-q:q));dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);
+  if(seen&&!calm)raf=requestAnimationFrame(frame)}
+function go(){var o=pick();rt.setAttribute('d',P.rute[o.g]);rb.setAttribute('d',P.rute[o.g]);len=rt.getTotalLength();rt.style.strokeDasharray=len+' '+len;
+  goal=target();if(!cam)cam=goal;from=cam;t0=performance.now();place();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function show(i){if(i===TI)return;TI=i;[].forEach.call($('steps').children,function(li,j){li.classList.toggle('on',j===i);li.firstChild.setAttribute('aria-expanded',j===i)});go()}
+
+/* scroll menggeser rute, klik loncat ke rutenya */
+var story=$('story');
+function pinned(){return getComputedStyle(story.firstElementChild).position==='sticky'}
+function range(){return story.offsetHeight-innerHeight}
+addEventListener('scroll',function(){if(!pinned())return;var y=-story.getBoundingClientRect().top;if(y<-innerHeight||y>range()+innerHeight)return;
+  show(Math.max(0,Math.min(TS.length-1,Math.floor(y/range()*TS.length))))},{passive:true});
+$('steps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=[].indexOf.call($('steps').children,b.closest('li'));
+  if(b.dataset.o){TO[i]=+b.dataset.o;fillStep(i);$('steps').children[i].querySelectorAll('.chips button')[TO[i]].focus({preventScroll:true});var on=$('steps').children[i].querySelector('.chips .on'),c=on.parentNode;c.scrollLeft=on.offsetLeft-c.offsetLeft-c.clientWidth/2+on.offsetWidth/2;go();return}
+  if(pinned())scrollTo({top:scrollY+story.getBoundingClientRect().top+range()*(i+.5)/TS.length,behavior:'smooth'});else show(i)});
+$('vt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TV=b.dataset.v;
+  $('vt').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});TS.forEach(function(s,i){fillStep(i)})});
+if('ResizeObserver' in window)new ResizeObserver(function(){if(box.clientWidth)go()}).observe(box);else go();
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){var was=seen;seen=e[0].isIntersecting;if(seen&&!was)go()}).observe(box);else seen=true;
 
 function setLang(l){LANG=l;try{localStorage.setItem('jkb-lang',l)}catch(e){}document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.dataset.i];if(typeof v==='string')el.textContent=v});

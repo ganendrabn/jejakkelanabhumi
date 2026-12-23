@@ -117,9 +117,9 @@ var JKB_HOTEL = [
 var JKB_JAM_DASAR = 2.5;
 var JKB_PARKIR_MADINAH = 90;
 var JKB_KENDARAAN = [
-  { k: 'car', nama: 'Car', kursi: 4 }, { k: 'hiace', nama: 'Hiace', kursi: 11 },
-  { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Starex', kursi: 7 },
-  { k: 'staria', nama: 'Staria', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
+  { k: 'car', nama: 'Sedan', kursi: 4 }, { k: 'hiace', nama: 'Hiace', kursi: 11 },
+  { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Staria / Starex', kursi: 7 },
+  { k: 'staria', nama: 'Staria / Starex', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
 ];
 /* urutan harga: car, hiace, gmc, starex, staria, coaster */
 var JKB_TAMBAHAN_JAM = [70,120,150,100,100,150];
