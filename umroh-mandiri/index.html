@@ -72,6 +72,7 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 .chk input:checked{background:var(--ink);border-color:var(--ink)}
 .chk input:checked::after{content:'';width:10px;height:5px;border:1.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .hint{margin:24px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.hint+.hint{margin-top:10px}
 
 /* RESULT */
 .res{position:sticky;top:104px;background:var(--ink);color:#f3e8d8;border-radius:22px;padding:40px 36px}
@@ -208,7 +209,6 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
         <div class="row">
           <label class="f"><span data-i="f_in"></span><select id="apIn"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
           <label class="f"><span data-i="f_out"></span><select id="apOut"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
-          <div class="f full"><span data-i="f_inter"></span><div class="tt" data-k="inter"><button type="button" data-v="car" class="on" data-i="o_car"></button><button type="button" data-v="train" data-i="o_train"></button></div></div>
           <label class="f"><span data-i="f_veh"></span><select id="veh"></select></label>
           <div class="f"><span data-i="f_xtra"></span><div class="step" data-k="xtra"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
         </div>
@@ -218,6 +218,7 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
           <label><span data-i="c_taif"></span><input type="checkbox" id="taif"></label>
         </div>
         <p class="hint" data-i="h_jam"></p>
+        <p class="hint" data-i="h_train"></p>
       </div>
 
       <div class="grp"><h3 data-i="g4"></h3>
@@ -282,18 +283,18 @@ var T={
   hp:'Pilih tanggal, hotel dan kendaraan, estimasinya langsung keluar. Harga dari kami langsung, per musim, Desember 2026 sampai April 2027.',
   j1:'Kalkulator →',j2:'Daftar hotel →',j3:'Transportasi →',g1:'Rombongan & jadwal',f_pax:'Jumlah jamaah',f_date:'Tanggal tiba di Saudi',f_first:'Kota pertama',f_nmak:'Malam di Makkah',f_nmad:'Malam di Madinah',
   f_room:'Tipe kamar',f_room_h:'Makin banyak orang per kamar, makin murah per orang.',f_hmak:'Hotel di Makkah',f_hmad:'Hotel di Madinah',g3:'Transportasi',f_veh:'Kendaraan',f_in:'Bandara kedatangan',f_out:'Bandara kepulangan',
-  f_inter:'Makkah ke Madinah naik',o_car:'Mobil',o_train:'Kereta cepat Haramain',f_xtra:'Tambahan jam per mobil',h_jam:'Tiap pemakaian mobil dihitung 2,5 jam. Lebih dari itu ada biaya per jam sesuai mobilnya. Jemput di bandara Madinah ada parkir SAR 90 per mobil.',c_zmak:'Ziarah Makkah',c_zmad:'Ziarah Madinah',c_taif:'Thaif dari Makkah',g4:'Layanan lain',c_visa:'Visa umroh',c_sisko:'Siskopatuh',c_hand:'Handling bandara & hotel',c_mut:'Mutowif pendamping',
+  f_xtra:'Tambahan jam per mobil',h_jam:'Tiap pemakaian mobil dihitung 2,5 jam. Lebih dari itu ada biaya per jam sesuai mobilnya. Jemput di bandara Madinah ada parkir SAR 90 per mobil.',h_train:'Makkah ke Madinah dihitung pakai mobil. Mau naik kereta cepat Haramain? Bisa, kabari admin waktu chat.',c_zmak:'Ziarah Makkah',c_zmad:'Ziarah Madinah',c_taif:'Thaif dari Makkah',g4:'Layanan lain',c_visa:'Visa umroh',c_sisko:'Siskopatuh',c_hand:'Handling bandara & hotel',c_mut:'Mutowif pendamping',
   h_air:'Tiket pesawat belum masuk hitungan. Kalau mau dicarikan, bilang aja waktu chat.',r_l:'Estimasi total',r_cta:'Kirim rincian ke WhatsApp',m_see:'Lihat rincian ↓',
   hl_eb:'Daftar Hotel',hl_h2:'Makkah & Madinah, <em>harga per musim.</em>',hl_p:'Harga per kamar per malam dalam riyal, sudah termasuk pajak. Klik "Harga per musim" buat lihat semua periode, atau langsung hitung pakai hotel itu.',
   t_all:'Semua',s_price:'Termurah',s_dist:'Terdekat ke masjid',s_az:'Nama A–Z',tr_eb:'Transportasi',tr_h2:'Armada pribadi, <em>harga per kendaraan.</em>',
   tr_p:'Satu kendaraan khusus rombongan kamu, dalam riyal, untuk 2,5 jam tiap pemakaian. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.',
-  tr_n:'Jemput di bandara Madinah tambah parkir SAR 90 per mobil. Tiket kereta cepat Haramain di luar harga di atas. Rute yang gak ada di tabel tetap bisa, tanya admin aja.',
+  tr_n:'Jemput di bandara Madinah tambah parkir SAR 90 per mobil. Kereta cepat Haramain juga bisa, tanya admin. Rute yang gak ada di tabel tetap bisa, tanya admin aja.',
   // dynamic
   pp:'per orang',inc:'belum termasuk hotel yang harganya belum keluar',auto:'Otomatis, paling hemat',self:'Atur sendiri, gak dihitung',seat:'kursi',pick:'Pilih hotel',na:'gak tersedia di tanggal ini',min25:'minimal 25 orang',
   b_hmak:'Hotel Makkah',b_hmad:'Hotel Madinah',b_tr:'Transportasi',b_xtra:'Tambahan jam',b_park:'Parkir bandara Madinah',t_xtra:'Tambahan per jam, di atas 2,5 jam',hr:'jam',b_visa:'Visa umroh',b_hand:'Handling',b_mut:'Mutowif',ask:'Tanya admin',rooms:'kamar',nights:'malam',
   pkgNote:function(n,h){return h+': periode itu dijual paket '+n+' malam, jadi dihitung penuh.'},
   noRoute:'Rute bandara kedatangan atau kepulangan ini belum ada di rate list. Biayanya ditanyakan ke admin.',
-  train:'Tiket kereta Haramain belum termasuk.',visaN:'Rombongan 10 orang ke atas, visa turun jadi USD 130/orang.',
+  visaN:'Rombongan 10 orang ke atas, visa turun jadi USD 130/orang.',
   disc:function(k){return 'Estimasi, bukan harga final. Kurs acuan Rp '+fmt(k.sar)+'/SAR dan Rp '+fmt(k.usd)+'/USD ('+k.tanggal+'). Ketersediaan kamar dan harga dikonfirmasi admin sebelum pembayaran. Tiket pesawat belum termasuk.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Harga hotel untuk tanggal ini belum keluar. Data kami saat ini sampai 22 April 2027 (Makkah) dan 8 April 2027 (Madinah).',
@@ -307,17 +308,17 @@ var T={
   hp:'Pick your dates, hotels and vehicle, and the estimate shows up right away. Our own seasonal prices, December 2026 to April 2027.',
   j1:'Calculator →',j2:'Hotel list →',j3:'Transport →',g1:'Group & dates',f_pax:'Number of guests',f_date:'Arrival date in Saudi',f_first:'First city',f_nmak:'Nights in Makkah',f_nmad:'Nights in Madinah',
   f_room:'Room type',f_room_h:'More people per room means a lower cost per person.',f_hmak:'Hotel in Makkah',f_hmad:'Hotel in Madinah',g3:'Transport',f_veh:'Vehicle',f_in:'Arrival airport',f_out:'Departure airport',
-  f_inter:'Makkah to Madinah by',o_car:'Car',o_train:'Haramain high-speed train',f_xtra:'Extra hours per car',h_jam:'Each car booking covers 2.5 hours. Beyond that, an hourly rate applies per vehicle. Pick-up at Madinah Airport adds SAR 90 parking per car.',c_zmak:'Makkah ziyarah',c_zmad:'Madinah ziyarah',c_taif:'Taif from Makkah',g4:'Other services',c_visa:'Umrah visa',c_sisko:'Siskopatuh',c_hand:'Airport & hotel handling',c_mut:'Mutawwif guide',
+  f_xtra:'Extra hours per car',h_jam:'Each car booking covers 2.5 hours. Beyond that, an hourly rate applies per vehicle. Pick-up at Madinah Airport adds SAR 90 parking per car.',h_train:'Makkah to Madinah is calculated by car. Prefer the Haramain high-speed train? It is available, just tell us on chat.',c_zmak:'Makkah ziyarah',c_zmad:'Madinah ziyarah',c_taif:'Taif from Makkah',g4:'Other services',c_visa:'Umrah visa',c_sisko:'Siskopatuh',c_hand:'Airport & hotel handling',c_mut:'Mutawwif guide',
   h_air:'Flights are not included. Ask us when you chat if you want us to find tickets.',r_l:'Estimated total',r_cta:'Send the breakdown on WhatsApp',m_see:'See breakdown ↓',
   hl_eb:'Hotel List',hl_h2:'Makkah & Madinah, <em>priced by season.</em>',hl_p:'Prices per room per night in riyal, taxes included. Open "Seasonal prices" to see every period, or calculate with that hotel right away.',
   t_all:'All',s_price:'Lowest price',s_dist:'Closest to the mosque',s_az:'Name A–Z',tr_eb:'Transport',tr_h2:'Private vehicles, <em>priced per vehicle.</em>',
   tr_p:'One vehicle just for your group, in riyal, covering 2.5 hours per booking. Capacity is by seat; large luggage may need an extra vehicle.',
-  tr_n:'Pick-up at Madinah Airport adds SAR 90 parking per car. Haramain train tickets are not included. Routes not in the table are still possible, just ask us.',
+  tr_n:'Pick-up at Madinah Airport adds SAR 90 parking per car. The Haramain high-speed train is also available, just ask us. Routes not in the table are still possible, just ask us.',
   pp:'per person',inc:'excludes hotels not yet priced',auto:'Automatic (best value)',self:'Arrange my own, not counted',seat:'seats',pick:'Choose a hotel',na:'not available on these dates',min25:'minimum 25 guests',
   b_hmak:'Makkah hotel',b_hmad:'Madinah hotel',b_tr:'Transport',b_xtra:'Extra hours',b_park:'Madinah Airport parking',t_xtra:'Extra hour, beyond 2.5 hours',hr:'hr',b_visa:'Umrah visa',b_hand:'Handling',b_mut:'Mutawwif',ask:'Ask us',rooms:'rooms',nights:'nights',
   pkgNote:function(n,h){return h+': that period is sold as a '+n+'-night package, so it is counted in full.'},
   noRoute:'This arrival or departure route is not on our rate list yet. We\'ll quote it on chat.',
-  train:'Haramain train tickets not included.',visaN:'Groups of 10 or more get the visa at USD 130/person.',
+  visaN:'Groups of 10 or more get the visa at USD 130/person.',
   disc:function(k){return 'Estimate only, not a final price. Reference rate IDR '+fmt(k.sar)+'/SAR and IDR '+fmt(k.usd)+'/USD ('+k.tanggal+'). Room availability and prices are confirmed before payment. Flights not included.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Hotel prices for these dates are not out yet. Our current rates run to 22 April 2027 (Makkah) and 8 April 2027 (Madinah).',
@@ -358,7 +359,7 @@ function stay(h,ci,n,occ,pax){
   return{ok:true,tot:tot,pk:pk};
 }
 
-var S={pax:4,nMak:4,nMad:3,first:'mak',room:2,xtra:0,inter:'car',hMak:null,hMad:null};
+var S={pax:4,nMak:4,nMad:3,first:'mak',room:2,xtra:0,hMak:null,hMad:null};
 var $=function(id){return document.getElementById(id)};
 var arr=$('arr');
 (function(){var today=new Date();var tz=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/864e5;
@@ -406,7 +407,7 @@ function calc(){
   // routes
   var last=nMak&&nMad?(first==='mak'?'mad':'mak'):first,routes=[],miss=false,inn=$('apIn').value,out=$('apOut').value;
   if(inn==='jed')routes.push(first==='mak'?'jed_mak':'jed_mad');else if(first==='mad')routes.push('madAp_mad');else miss=true;
-  if(nMak&&nMad){if(S.inter==='car')routes.push(first==='mak'?'mak_mad':'mad_mak');else{routes.push('mak_st','mad_st');notes.push(t('train'))}}
+  if(nMak&&nMad)routes.push(first==='mak'?'mak_mad':'mad_mak');
   if(out==='jed')routes.push(last==='mak'?'mak_jed':'mad_jed');else if(last==='mad')routes.push('mad_madAp');else miss=true;
   if(nMak&&$('zMak').checked)routes.push('zMak');if(nMad&&$('zMad').checked)routes.push('zMad');if(nMak&&$('taif').checked)routes.push('mak_taif');
   if(miss)notes.push(t('noRoute'));
