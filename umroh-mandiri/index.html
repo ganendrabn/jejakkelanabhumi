@@ -48,44 +48,40 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
 .calc{padding-bottom:120px}
 .cgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
 .form{background:#fff;border-radius:22px;border:1px solid var(--line)}
-.grp{padding:28px 32px;border-top:1px solid var(--line)}
+.grp{padding:48px 48px 52px;border-top:1px solid var(--line)}
 .grp:first-child{border-top:0}
-.grp>.lbl{display:block;margin-bottom:18px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px 28px}
-.f{display:flex;flex-direction:column;gap:8px;min-width:0}
-.f>span{font-size:14px;color:#4d4842}
-.f small{color:var(--muted);font-size:12.5px;line-height:1.4}
-.step{display:flex;align-items:center;gap:14px}
-.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;line-height:1;transition:border-color .2s}
+.grp h3{font-size:26px;letter-spacing:-.035em;margin-bottom:36px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
+.row+.row,.row+.f,.f+.row,.row+.chk{margin-top:36px}
+.f{display:flex;flex-direction:column;gap:10px;min-width:0}
+.f.full{grid-column:1/-1}
+.f>span{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6b645c;line-height:1.4}
+.f>small{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:4px}
+.step{display:flex;align-items:center;gap:8px;height:52px;border-bottom:1px solid var(--line)}
+.step output{flex:1;order:-1;font-size:19px;letter-spacing:-.02em}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;line-height:1;transition:border-color .2s}
 .step button:hover{border-color:var(--ink)}
-.step output{min-width:34px;text-align:center;font-size:22px;letter-spacing:-.03em}
-input[type=date],select{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 26px 10px 0;font-size:17px;border-radius:0;width:100%;letter-spacing:-.02em;cursor:pointer}
-select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230d0c0b' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 4px center}
-input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
-/* text-tabs */
-.tt{display:flex;gap:22px;flex-wrap:wrap;position:relative}
-.tt button{border:0;background:none;padding:6px 0 10px;cursor:pointer;color:var(--muted);font-size:16px;letter-spacing:-.02em;position:relative}
-.tt button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.tt button.on{color:var(--ink)}
-.tt button.on::after{transform:scaleX(1)}
-.tt button small{font-size:11px;color:var(--muted);margin-left:4px}
-.chk{display:flex;flex-wrap:wrap;gap:12px 26px}
-.chk label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
-.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1px solid rgba(13,12,11,.3);border-radius:5px;margin:0;display:grid;place-items:center;cursor:pointer;transition:.2s}
+input[type=date],select{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--line);background:transparent;padding:0 26px 0 0;height:52px;font-size:19px;border-radius:0;width:100%;letter-spacing:-.02em;cursor:pointer;text-overflow:ellipsis;transition:border-color .25s}
+input[type=date]{padding-right:0}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230d0c0b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center}
+input[type=date]:hover,select:hover{border-bottom-color:rgba(13,12,11,.4)}
+input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.chk label{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-size:17px;letter-spacing:-.015em;padding:17px 0;border-bottom:1px solid var(--line)}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:1px solid rgba(13,12,11,.3);border-radius:6px;margin:0;display:grid;place-items:center;cursor:pointer;transition:.2s}
 .chk input:checked{background:var(--ink);border-color:var(--ink)}
-.chk input:checked::after{content:'';width:8px;height:4px;border:1.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-.hint{margin:14px 0 0;font-size:13px;color:var(--muted)}
-.warn{color:#a4512f}
+.chk input:checked::after{content:'';width:10px;height:5px;border:1.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.hint{margin:24px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
 
 /* RESULT */
-.res{position:sticky;top:104px;background:var(--ink);color:#f3e8d8;border-radius:22px;padding:32px}
+.res{position:sticky;top:104px;background:var(--ink);color:#f3e8d8;border-radius:22px;padding:40px 36px}
 .res .lbl{color:rgba(243,232,216,.5)}
 .tot{font-size:clamp(34px,3.4vw,46px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 6px}
 .pp{color:rgba(243,232,216,.7);font-size:15px}
 .bk{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid rgba(243,232,216,.12)}
-.bk li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(243,232,216,.12);font-size:14.5px}
+.bk li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(243,232,216,.12);font-size:14.5px}
 .bk li span:first-child{color:rgba(243,232,216,.72)}
-.bk li small{display:block;color:rgba(243,232,216,.45);font-size:12px;margin-top:2px}
+.bk li small{display:block;color:rgba(243,232,216,.45);font-size:12.5px;line-height:1.5;margin-top:4px}
 .bk li b{font-weight:500;white-space:nowrap;text-align:right}
 .bk li.na b{color:rgba(243,232,216,.5);font-weight:400}
 .cta{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;background:var(--gold);color:var(--ink);text-decoration:none;padding:16px 20px;border-radius:999px;font-weight:500;transition:background .25s}
@@ -102,7 +98,8 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
 /* HOTELS */
 .hotels{padding:120px 0;background:#fff}
 .hbar{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line)}
-.hbar .tt button{font-size:17px;padding-bottom:14px}
+.hbar .tt{box-shadow:none;margin-bottom:-1px}
+.hbar .tt button{flex:0 0 auto;padding-bottom:18px}
 .hbar select{width:auto;font-size:14px;border:0;padding:6px 22px 14px 0;color:#4d4842}
 .hgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .hc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 28px 24px;display:flex;flex-direction:column;min-height:300px}
@@ -143,18 +140,6 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
 .ttbl tr:hover td{background:rgba(201,138,67,.06)}
 .tnote{margin:22px 0 0;font-size:13.5px;color:var(--muted);max-width:720px}
 
-/* FOOT */
-.foot{background:var(--paper);color:#4d4842;padding:90px 0 36px}
-.fcta{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding-bottom:60px;border-bottom:1px solid rgba(13,12,11,.1)}
-.fcta h2{color:var(--ink);font-size:clamp(34px,4.1vw,56px);max-width:700px}
-.btn-gold{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;padding:16px 26px;border-radius:999px;font-weight:500}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:50px 0}
-.fgrid h4{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.fgrid a{text-decoration:none}
-.fgrid a:hover{color:var(--gold2)}
-.fgrid img.lg{height:44px;width:auto}
-.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;border-top:1px solid rgba(13,12,11,.1);padding-top:24px}
-
 .mbar{display:none}
 @media(max-width:1000px){
   .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:space-between;align-items:center;background:var(--ink);color:#f3e8d8;text-decoration:none;border-radius:18px;padding:12px 18px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .45s var(--ease)}
@@ -166,18 +151,20 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
   .res{position:static}
   .hgrid{grid-template-columns:repeat(2,1fr)}
   .head .grid,.sh{grid-template-columns:1fr;gap:24px}
-  .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
   :root{--cp:22px}
   .head{padding:130px 0 44px}
-  .grp{padding:24px 22px}
+  .grp{padding:36px 22px 40px}
+  .row,.chk{grid-template-columns:1fr}
+  .row{gap:30px}
+  .row+.row,.row+.f,.f+.row,.row+.chk{margin-top:30px}
+  .grp h3{margin-bottom:28px}
   .res{padding:26px 22px}
   .hgrid{grid-template-columns:1fr}
   .hc{min-height:0}
   .hotels,.trans{padding:88px 0}
   .calc{padding-bottom:88px}
-  .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -198,49 +185,49 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
 <section class="calc" id="kalkulator">
   <div class="wrap cgrid">
     <div class="form">
-      <div class="grp"><span class="lbl" data-i="g1">Rombongan &amp; jadwal</span>
+      <div class="grp"><h3 data-i="g1"></h3>
         <div class="row">
-          <div class="f"><span data-i="f_pax">Jumlah jamaah</span><div class="step" data-k="pax"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">4</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
-          <label class="f"><span data-i="f_date">Tanggal tiba di Saudi</span><input type="date" id="arr"></label>
-        </div>
-        <div class="row" style="margin-top:24px">
-          <div class="f"><span data-i="f_first">Kota pertama</span><div class="tt" data-k="first"><button type="button" data-v="mak" class="on">Makkah</button><button type="button" data-v="mad">Madinah</button></div></div>
-          <div class="f"><span data-i="f_nmak">Malam di Makkah</span><div class="step" data-k="nMak"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">4</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
-          <div class="f"><span data-i="f_nmad">Malam di Madinah</span><div class="step" data-k="nMad"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">3</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+          <div class="f"><span data-i="f_pax"></span><div class="step" data-k="pax"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">4</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+          <label class="f"><span data-i="f_date"></span><input type="date" id="arr"></label>
+          <div class="f"><span data-i="f_nmak"></span><div class="step" data-k="nMak"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">4</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+          <div class="f"><span data-i="f_nmad"></span><div class="step" data-k="nMad"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">3</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+          <div class="f full"><span data-i="f_first"></span><div class="tt" data-k="first"><button type="button" data-v="mak" class="on">Makkah</button><button type="button" data-v="mad">Madinah</button></div></div>
         </div>
         <p class="hint" id="dateHint"></p>
       </div>
 
-      <div class="grp"><span class="lbl">Hotel</span>
-        <div class="f" style="margin-bottom:22px"><span data-i="f_room">Tipe kamar</span><div class="tt" data-k="room"><button type="button" data-v="0">Double <small>2</small></button><button type="button" data-v="1">Triple <small>3</small></button><button type="button" data-v="2" class="on">Quad <small>4</small></button></div><small data-i="f_room_h">Makin banyak orang per kamar, makin murah per orang.</small></div>
+      <div class="grp"><h3>Hotel</h3>
+        <div class="f"><span data-i="f_room"></span><div class="tt" data-k="room"><button type="button" data-v="0">Double <small>2</small></button><button type="button" data-v="1">Triple <small>3</small></button><button type="button" data-v="2" class="on">Quad <small>4</small></button></div><small data-i="f_room_h"></small></div>
         <div class="row">
-          <label class="f" id="fMak"><span data-i="f_hmak">Hotel di Makkah</span><select id="hMak"></select></label>
-          <label class="f" id="fMad"><span data-i="f_hmad">Hotel di Madinah</span><select id="hMad"></select></label>
+          <label class="f full" id="fMak"><span data-i="f_hmak"></span><select id="hMak"></select></label>
+          <label class="f full" id="fMad"><span data-i="f_hmad"></span><select id="hMad"></select></label>
         </div>
       </div>
 
-      <div class="grp"><span class="lbl" data-i="g3">Transportasi</span>
+      <div class="grp"><h3 data-i="g3"></h3>
         <div class="row">
-          <label class="f"><span data-i="f_veh">Kendaraan</span><select id="veh"></select></label>
-          <label class="f"><span data-i="f_in">Bandara kedatangan</span><select id="apIn"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
-          <label class="f"><span data-i="f_out">Bandara kepulangan</span><select id="apOut"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
+          <label class="f"><span data-i="f_in"></span><select id="apIn"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
+          <label class="f"><span data-i="f_out"></span><select id="apOut"><option value="jed">Jeddah (KAIA)</option><option value="mad">Madinah (PMIA)</option></select></label>
+          <div class="f full"><span data-i="f_inter"></span><div class="tt" data-k="inter"><button type="button" data-v="car" class="on" data-i="o_car"></button><button type="button" data-v="train" data-i="o_train"></button></div></div>
+          <label class="f"><span data-i="f_veh"></span><select id="veh"></select></label>
+          <div class="f"><span data-i="f_xtra"></span><div class="step" data-k="xtra"><button type="button" data-d="-1" aria-label="-">&minus;</button><output class="num">0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
         </div>
-        <div class="f" style="margin-top:24px"><span data-i="f_inter">Makkah ke Madinah naik</span><div class="tt" data-k="inter"><button type="button" data-v="car" class="on" data-i="o_car">Mobil</button><button type="button" data-v="train" data-i="o_train">Kereta cepat Haramain</button></div></div>
-        <div class="chk" style="margin-top:22px">
-          <label><input type="checkbox" id="zMak" checked><span data-i="c_zmak">Ziarah Makkah</span></label>
-          <label><input type="checkbox" id="zMad" checked><span data-i="c_zmad">Ziarah Madinah</span></label>
-          <label><input type="checkbox" id="taif"><span data-i="c_taif">Thaif dari Makkah</span></label>
-        </div>
-      </div>
-
-      <div class="grp"><span class="lbl" data-i="g4">Layanan lain</span>
         <div class="chk">
-          <label><input type="checkbox" id="visa" checked><span data-i="c_visa">Visa umroh</span></label>
-          <label><input type="checkbox" id="sisko" checked><span data-i="c_sisko">Siskopatuh</span></label>
-          <label><input type="checkbox" id="hand"><span data-i="c_hand">Handling bandara &amp; hotel</span></label>
-          <label><input type="checkbox" id="mut"><span data-i="c_mut">Mutowif pendamping</span></label>
+          <label><span data-i="c_zmak"></span><input type="checkbox" id="zMak" checked></label>
+          <label><span data-i="c_zmad"></span><input type="checkbox" id="zMad" checked></label>
+          <label><span data-i="c_taif"></span><input type="checkbox" id="taif"></label>
         </div>
-        <p class="hint" data-i="h_air">Tiket pesawat belum masuk hitungan. Kalau mau dicarikan, bilang aja waktu chat.</p>
+        <p class="hint" data-i="h_jam"></p>
+      </div>
+
+      <div class="grp"><h3 data-i="g4"></h3>
+        <div class="chk">
+          <label><span data-i="c_visa"></span><input type="checkbox" id="visa" checked></label>
+          <label><span data-i="c_sisko"></span><input type="checkbox" id="sisko" checked></label>
+          <label><span data-i="c_hand"></span><input type="checkbox" id="hand"></label>
+          <label><span data-i="c_mut"></span><input type="checkbox" id="mut"></label>
+        </div>
+        <p class="hint" data-i="h_air"></p>
       </div>
     </div>
 
@@ -275,26 +262,15 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--gold2)}
   <div class="wrap">
     <div class="sh">
       <div><span class="eyebrow" data-i="tr_eb">Transportasi</span><h2 data-ih="tr_h2">Armada pribadi, <em>harga per kendaraan.</em></h2></div>
-      <p data-i="tr_p">Satu kendaraan khusus rombongan kamu, sekali jalan, dalam riyal. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.</p>
+      <p data-i="tr_p"></p>
     </div>
     <div class="tscroll"><table class="ttbl num" id="tt"></table></div>
-    <p class="tnote" data-i="tr_n">Tiket kereta cepat Haramain dan parkir khusus di luar harga di atas. Rute yang gak ada di tabel tetap bisa, tanya admin aja.</p>
+    <p class="tnote" data-i="tr_n"></p>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="fcta"><h2 data-ih="ft_h2">Hitungan udah pas? <em>Yuk, kunci kamarnya.</em></h2><a class="btn-gold" id="waFoot" href="#" target="_blank" rel="noopener" data-i="ft_cta">Chat via WhatsApp</a></div>
-    <div class="fgrid">
-      <div><img class="lg" src="../img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102" loading="lazy"><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip ke luar negeri.</p></div>
-      <div><h4>Menu</h4><p style="margin:0"><a href="../#about" data-i="n_about">Tentang</a><br><a href="../#umroh" data-i="n_umroh">Umroh</a><br><a href="#kalkulator" data-i="n_calc">Kalkulator</a><br><a href="#hotel" data-i="n_hotel">Hotel</a><br><a href="#transport" data-i="n_trans">Transportasi</a></p></div>
-      <div><h4 data-i="ft_ct">Kontak</h4><p style="margin:0">WhatsApp<br><a class="waLink" href="#" target="_blank" rel="noopener">+62 813 9042 2590</a></p><p style="margin-top:12px">Email<br><a href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></p></div>
-      <div><h4 data-i="ft_off">Resmi</h4><p style="margin:0">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p></div>
-    </div>
-    <div class="fbot"><span>© 2026 PT Jejak Kelana Bhumi</span><span id="kursFoot"></span></div>
-  </div>
-</footer>
+<script src="../assets/ui.js" data-page="calc"></script>
 
 <script src="harga.js"></script>
 <script>
@@ -306,16 +282,15 @@ var T={
   hp:'Pilih tanggal, hotel dan kendaraan, estimasinya langsung keluar. Harga dari kami langsung, per musim, Desember 2026 sampai April 2027.',
   j1:'Kalkulator →',j2:'Daftar hotel →',j3:'Transportasi →',g1:'Rombongan & jadwal',f_pax:'Jumlah jamaah',f_date:'Tanggal tiba di Saudi',f_first:'Kota pertama',f_nmak:'Malam di Makkah',f_nmad:'Malam di Madinah',
   f_room:'Tipe kamar',f_room_h:'Makin banyak orang per kamar, makin murah per orang.',f_hmak:'Hotel di Makkah',f_hmad:'Hotel di Madinah',g3:'Transportasi',f_veh:'Kendaraan',f_in:'Bandara kedatangan',f_out:'Bandara kepulangan',
-  f_inter:'Makkah ke Madinah naik',o_car:'Mobil',o_train:'Kereta cepat Haramain',c_zmak:'Ziarah Makkah',c_zmad:'Ziarah Madinah',c_taif:'Thaif dari Makkah',g4:'Layanan lain',c_visa:'Visa umroh',c_sisko:'Siskopatuh',c_hand:'Handling bandara & hotel',c_mut:'Mutowif pendamping',
+  f_inter:'Makkah ke Madinah naik',o_car:'Mobil',o_train:'Kereta cepat Haramain',f_xtra:'Tambahan jam per mobil',h_jam:'Tiap pemakaian mobil dihitung 2,5 jam. Lebih dari itu ada biaya per jam sesuai mobilnya. Jemput di bandara Madinah ada parkir SAR 90 per mobil.',c_zmak:'Ziarah Makkah',c_zmad:'Ziarah Madinah',c_taif:'Thaif dari Makkah',g4:'Layanan lain',c_visa:'Visa umroh',c_sisko:'Siskopatuh',c_hand:'Handling bandara & hotel',c_mut:'Mutowif pendamping',
   h_air:'Tiket pesawat belum masuk hitungan. Kalau mau dicarikan, bilang aja waktu chat.',r_l:'Estimasi total',r_cta:'Kirim rincian ke WhatsApp',m_see:'Lihat rincian ↓',
   hl_eb:'Daftar Hotel',hl_h2:'Makkah & Madinah, <em>harga per musim.</em>',hl_p:'Harga per kamar per malam dalam riyal, sudah termasuk pajak. Klik "Harga per musim" buat lihat semua periode, atau langsung hitung pakai hotel itu.',
   t_all:'Semua',s_price:'Termurah',s_dist:'Terdekat ke masjid',s_az:'Nama A–Z',tr_eb:'Transportasi',tr_h2:'Armada pribadi, <em>harga per kendaraan.</em>',
-  tr_p:'Satu kendaraan khusus rombongan kamu, sekali jalan, dalam riyal. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.',
-  tr_n:'Tiket kereta cepat Haramain dan parkir khusus di luar harga di atas. Rute yang gak ada di tabel tetap bisa, tanya admin aja.',
-  ft_h2:'Hitungan udah pas? <em>Yuk, kunci kamarnya.</em>',ft_cta:'Chat via WhatsApp',ft_p:'Private umroh dan private trip ke luar negeri.',ft_ct:'Kontak',ft_off:'Resmi',
+  tr_p:'Satu kendaraan khusus rombongan kamu, dalam riyal, untuk 2,5 jam tiap pemakaian. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.',
+  tr_n:'Jemput di bandara Madinah tambah parkir SAR 90 per mobil. Tiket kereta cepat Haramain di luar harga di atas. Rute yang gak ada di tabel tetap bisa, tanya admin aja.',
   // dynamic
   pp:'per orang',inc:'belum termasuk hotel yang harganya belum keluar',auto:'Otomatis, paling hemat',self:'Atur sendiri, gak dihitung',seat:'kursi',pick:'Pilih hotel',na:'gak tersedia di tanggal ini',min25:'minimal 25 orang',
-  b_hmak:'Hotel Makkah',b_hmad:'Hotel Madinah',b_tr:'Transportasi',b_visa:'Visa umroh',b_hand:'Handling',b_mut:'Mutowif',ask:'Tanya admin',rooms:'kamar',nights:'malam',
+  b_hmak:'Hotel Makkah',b_hmad:'Hotel Madinah',b_tr:'Transportasi',b_xtra:'Tambahan jam',b_park:'Parkir bandara Madinah',t_xtra:'Tambahan per jam, di atas 2,5 jam',hr:'jam',b_visa:'Visa umroh',b_hand:'Handling',b_mut:'Mutowif',ask:'Tanya admin',rooms:'kamar',nights:'malam',
   pkgNote:function(n,h){return h+': periode itu dijual paket '+n+' malam, jadi dihitung penuh.'},
   noRoute:'Rute bandara kedatangan atau kepulangan ini belum ada di rate list. Biayanya ditanyakan ke admin.',
   train:'Tiket kereta Haramain belum termasuk.',visaN:'Rombongan 10 orang ke atas, visa turun jadi USD 130/orang.',
@@ -332,15 +307,14 @@ var T={
   hp:'Pick your dates, hotels and vehicle, and the estimate shows up right away. Our own seasonal prices, December 2026 to April 2027.',
   j1:'Calculator →',j2:'Hotel list →',j3:'Transport →',g1:'Group & dates',f_pax:'Number of guests',f_date:'Arrival date in Saudi',f_first:'First city',f_nmak:'Nights in Makkah',f_nmad:'Nights in Madinah',
   f_room:'Room type',f_room_h:'More people per room means a lower cost per person.',f_hmak:'Hotel in Makkah',f_hmad:'Hotel in Madinah',g3:'Transport',f_veh:'Vehicle',f_in:'Arrival airport',f_out:'Departure airport',
-  f_inter:'Makkah to Madinah by',o_car:'Car',o_train:'Haramain high-speed train',c_zmak:'Makkah ziyarah',c_zmad:'Madinah ziyarah',c_taif:'Taif from Makkah',g4:'Other services',c_visa:'Umrah visa',c_sisko:'Siskopatuh',c_hand:'Airport & hotel handling',c_mut:'Mutawwif guide',
+  f_inter:'Makkah to Madinah by',o_car:'Car',o_train:'Haramain high-speed train',f_xtra:'Extra hours per car',h_jam:'Each car booking covers 2.5 hours. Beyond that, an hourly rate applies per vehicle. Pick-up at Madinah Airport adds SAR 90 parking per car.',c_zmak:'Makkah ziyarah',c_zmad:'Madinah ziyarah',c_taif:'Taif from Makkah',g4:'Other services',c_visa:'Umrah visa',c_sisko:'Siskopatuh',c_hand:'Airport & hotel handling',c_mut:'Mutawwif guide',
   h_air:'Flights are not included. Ask us when you chat if you want us to find tickets.',r_l:'Estimated total',r_cta:'Send the breakdown on WhatsApp',m_see:'See breakdown ↓',
   hl_eb:'Hotel List',hl_h2:'Makkah & Madinah, <em>priced by season.</em>',hl_p:'Prices per room per night in riyal, taxes included. Open "Seasonal prices" to see every period, or calculate with that hotel right away.',
   t_all:'All',s_price:'Lowest price',s_dist:'Closest to the mosque',s_az:'Name A–Z',tr_eb:'Transport',tr_h2:'Private vehicles, <em>priced per vehicle.</em>',
-  tr_p:'One vehicle just for your group, one way, in riyal. Capacity is by seat; large luggage may need an extra vehicle.',
-  tr_n:'Haramain train tickets and special parking are not included. Routes not in the table are still possible, just ask us.',
-  ft_h2:'Numbers look right? <em>Let\'s lock the rooms.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private trips abroad.',ft_ct:'Contact',ft_off:'Licensed',
+  tr_p:'One vehicle just for your group, in riyal, covering 2.5 hours per booking. Capacity is by seat; large luggage may need an extra vehicle.',
+  tr_n:'Pick-up at Madinah Airport adds SAR 90 parking per car. Haramain train tickets are not included. Routes not in the table are still possible, just ask us.',
   pp:'per person',inc:'excludes hotels not yet priced',auto:'Automatic (best value)',self:'Arrange my own, not counted',seat:'seats',pick:'Choose a hotel',na:'not available on these dates',min25:'minimum 25 guests',
-  b_hmak:'Makkah hotel',b_hmad:'Madinah hotel',b_tr:'Transport',b_visa:'Umrah visa',b_hand:'Handling',b_mut:'Mutawwif',ask:'Ask us',rooms:'rooms',nights:'nights',
+  b_hmak:'Makkah hotel',b_hmad:'Madinah hotel',b_tr:'Transport',b_xtra:'Extra hours',b_park:'Madinah Airport parking',t_xtra:'Extra hour, beyond 2.5 hours',hr:'hr',b_visa:'Umrah visa',b_hand:'Handling',b_mut:'Mutawwif',ask:'Ask us',rooms:'rooms',nights:'nights',
   pkgNote:function(n,h){return h+': that period is sold as a '+n+'-night package, so it is counted in full.'},
   noRoute:'This arrival or departure route is not on our rate list yet. We\'ll quote it on chat.',
   train:'Haramain train tickets not included.',visaN:'Groups of 10 or more get the visa at USD 130/person.',
@@ -384,7 +358,7 @@ function stay(h,ci,n,occ,pax){
   return{ok:true,tot:tot,pk:pk};
 }
 
-var S={pax:4,nMak:4,nMad:3,first:'mak',room:2,inter:'car',hMak:null,hMad:null};
+var S={pax:4,nMak:4,nMad:3,first:'mak',room:2,xtra:0,inter:'car',hMak:null,hMad:null};
 var $=function(id){return document.getElementById(id)};
 var arr=$('arr');
 (function(){var today=new Date();var tz=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/864e5;
@@ -392,7 +366,7 @@ var arr=$('arr');
 
 document.querySelectorAll('.step').forEach(function(el){var k=el.dataset.k;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   var v=S[k]+(+b.dataset.d),mn=k==='pax'?1:0,mx=k==='pax'?45:30;v=Math.max(mn,Math.min(mx,v));
-  if(k!=='pax'&&v+(k==='nMak'?S.nMad:S.nMak)<1)return;S[k]=v;el.querySelector('output').textContent=v;calc()})});
+  if((k==='nMak'||k==='nMad')&&v+(k==='nMak'?S.nMad:S.nMak)<1)return;S[k]=v;el.querySelector('output').textContent=v;calc()})});
 document.querySelectorAll('.form .tt').forEach(function(el){var k=el.dataset.k;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   el.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});S[k]=k==='room'?+b.dataset.v:b.dataset.v;calc()})});
 ['arr','veh','apIn','apOut','zMak','zMad','taif','visa','sisko','hand','mut'].forEach(function(id){$(id).addEventListener('change',calc)});
@@ -411,7 +385,10 @@ function fillHotel(city,ci,n){var sel=$(city==='mak'?'hMak':'hMad'),key=city==='
     return'<option value="'+h.id+'"'+(x.r.ok?'':' disabled')+(h.id===S[key]?' selected':'')+'>'+lab+'</option>'}).join('');
   return S[key]?list.filter(function(x){return x.h.id===S[key]})[0]:null}
 
-function bestVeh(routes){var best=null;V.forEach(function(v,i){var c=Math.ceil(S.pax/v.kursi),s=0;routes.forEach(function(r){s+=R[r].r[i]*c});if(!best||s<best.s)best={v:v,i:i,c:c,s:s}});return best}
+/* cost of one vehicle type for the whole trip: routes, extra hours, Madinah Airport parking */
+function vehCost(i,routes){var v=V[i],c=Math.ceil(S.pax/v.kursi),s=0;routes.forEach(function(r){s+=R[r].r[i]*c});
+  var x=S.xtra*JKB_TAMBAHAN_JAM[i]*c,p=routes.indexOf('madAp_mad')<0?0:JKB_PARKIR_MADINAH*c;return{v:v,i:i,c:c,s:s,x:x,p:p,all:s+x+p}}
+function bestVeh(routes){return V.map(function(v,i){return vehCost(i,routes)}).reduce(function(a,b){return b.all<a.all?b:a})}
 
 function calc(){
   var a=D(arr.value||'2027-01-12'),nMak=S.nMak,nMad=S.nMad,first=S.first;
@@ -435,8 +412,10 @@ function calc(){
   if(miss)notes.push(t('noRoute'));
   var vs=$('veh').value;
   if(vs==='self'){bk.push({l:t('b_tr'),v:'—',na:1})}
-  else{var b;if(vs==='auto')b=bestVeh(routes);else{var i=V.findIndex(function(v){return v.k===vs}),c=Math.ceil(S.pax/V[i].kursi),s=0;routes.forEach(function(r){s+=R[r].r[i]*c});b={v:V[i],c:c,s:s}}
-    sar+=b.s;bk.push({l:t('b_tr'),s:b.c+'× '+b.v.nama+' · '+routes.map(function(r){return R[r][LANG]}).join(', '),v:'SAR '+fmt(b.s)})}
+  else{var b=vs==='auto'?bestVeh(routes):vehCost(V.findIndex(function(v){return v.k===vs}),routes);
+    sar+=b.all;bk.push({l:t('b_tr'),s:b.c+'× '+b.v.nama+' · '+routes.map(function(r){return R[r][LANG]}).join(', '),v:'SAR '+fmt(b.s)});
+    if(b.x)bk.push({l:t('b_xtra'),s:b.c+'× '+b.v.nama+' · '+S.xtra+' '+t('hr')+' × SAR '+fmt(JKB_TAMBAHAN_JAM[b.i]),v:'SAR '+fmt(b.x)});
+    if(b.p)bk.push({l:t('b_park'),s:b.c+' × SAR '+JKB_PARKIR_MADINAH,v:'SAR '+fmt(b.p)})}
   var idr=sar*K.sar,vLo=0,vHi=0;
   if($('visa').checked){var vu=JKB_VISA.filter(function(x){return S.pax>=x.min})[0].usd;vLo=vHi=vu*S.pax*K.usd;bk.push({l:t('b_visa'),s:'USD '+vu+' × '+S.pax,v:rp(vHi)});if(S.pax<10)notes.push(t('visaN'))}
   if($('sisko').checked){var sk=JKB_SISKO*S.pax;vLo+=sk;vHi+=sk;bk.push({l:'Siskopatuh',s:'Rp '+fmt(JKB_SISKO)+' × '+S.pax,v:rp(sk)})}
@@ -490,16 +469,14 @@ $('hg').addEventListener('click',function(e){var c=e.target.closest('.hc');if(!c
 
 /* TRANSPORT TABLE */
 function renderTrans(){$('tt').innerHTML='<thead><tr><th>'+t('route')+'</th>'+V.map(function(v){return'<th>'+v.nama+'<small>'+v.kursi+' '+t('seat')+'</small></th>'}).join('')+'</tr></thead><tbody>'+
-  JKB_RUTE.map(function(r){return'<tr><td>'+r[LANG]+'</td>'+r.r.map(function(x){return'<td>'+fmt(x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}
+  JKB_RUTE.map(function(r){return'<tr><td>'+r[LANG]+'</td>'+r.r.map(function(x){return'<td>'+fmt(x)+'</td>'}).join('')+'</tr>'}).join('')+'<tr><td>'+t('t_xtra')+'</td>'+JKB_TAMBAHAN_JAM.map(function(x){return'<td>'+fmt(x)+'</td>'}).join('')+'</tr></tbody>'}
 
 function setLang(l){LANG=l;try{localStorage.setItem('jkb-lang',l)}catch(e){}document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.dataset.i];if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-ih]').forEach(function(el){el.innerHTML=T[l][el.dataset.ih]});
-  var g=WA(t('wa_gen'));$('waFoot').href=g;if(window.JKBNav)JKBNav.setLang(l);document.querySelectorAll('.waLink').forEach(function(a){a.href=g});
-  $('kursFoot').textContent=t('kurs')(K);
+  if(window.JKBNav)JKBNav.setLang(l);
   fillVeh();renderHotels();renderTrans();calc()}
 window.JKBPageLang=setLang;
-document.querySelectorAll('#waFoot,.waLink').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_location:'umroh-mandiri',language:LANG})})});
 setLang(LANG);
 if('IntersectionObserver' in window){var fIn=false,rIn=false,mb=$('mbar');function up(){mb.classList.toggle('on',fIn&&!rIn)}
  new IntersectionObserver(function(e){fIn=e[0].isIntersecting;up()}).observe(document.querySelector('.form'));

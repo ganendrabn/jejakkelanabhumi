@@ -111,15 +111,19 @@ var JKB_HOTEL = [
         ['2027-03-09','2027-03-18','FB',560,615,670],['2027-03-18','2027-04-08','FB',510,565,620]] }
 ];
 
-/* Transportasi: SAR per kendaraan, sekali jalan */
+/* Transportasi: SAR per kendaraan, sekali jalan.
+   Tiap pemakaian dihitung JKB_JAM_DASAR jam. Lewat dari itu kena JKB_TAMBAHAN_JAM per kendaraan per jam.
+   Jemput di bandara Madinah kena JKB_PARKIR_MADINAH per mobil. */
+var JKB_JAM_DASAR = 2.5;
+var JKB_PARKIR_MADINAH = 90;
 var JKB_KENDARAAN = [
   { k: 'car', nama: 'Car', kursi: 4 }, { k: 'hiace', nama: 'Hiace', kursi: 11 },
   { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Starex', kursi: 7 },
   { k: 'staria', nama: 'Staria', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
 ];
 /* urutan harga: car, hiace, gmc, starex, staria, coaster */
+var JKB_TAMBAHAN_JAM = [70,120,150,100,100,150];
 var JKB_RUTE = [
-  { k: 'jam',       id: 'Sewa per jam', en: 'Per hour', r: [70,120,150,100,100,150] },
   { k: 'jed_jedH',  id: 'Bandara Jeddah ke hotel Jeddah', en: 'Jeddah Airport to Jeddah hotel', r: [200,250,300,250,250,400] },
   { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [250,400,400,300,300,600] },
   { k: 'jed_mad',   id: 'Bandara Jeddah ke hotel Madinah', en: 'Jeddah Airport to Madinah hotel', r: [450,650,950,550,550,950] },

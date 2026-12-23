@@ -6,12 +6,12 @@ var me=document.currentScript,ROOT=me.src.replace(/assets\/nav\.js.*$/,'');
 var HERE=location.href.split('#')[0],ONHOME=HERE===ROOT||HERE===ROOT+'index.html';
 var WA='https://wa.me/6281390422590?text=';
 var T={
- id:{tag:'Private Umroh · Private Trip',about:'Tentang',umroh:'Umroh',trip:'Private Trip',
+ id:{about:'Tentang',umroh:'Umroh',trip:'Private Trip',
   u1:'Private Umroh',u2:'Paket LA',u3:'Kalkulator Umroh Mandiri',u4:'Daftar Hotel',u5:'Transportasi',
   t:{turki:'Turki',jepang:'Jepang',korea:'Korea Selatan',india:'India',rusia:'Rusia'},other:'Negara lain? Tanya aja',
   c1:'Hitung biaya umroh',c2:'Chat WhatsApp',live:'Sekarang di Tanah Suci',open:'Buka menu',close:'Tutup menu',
   wa:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal perjalanan.',wat:'Halo Jejak Kelana Bhumi, saya mau tanya private trip ke negara lain.'},
- en:{tag:'Private Umrah · Private Trips',about:'About',umroh:'Umrah',trip:'Private Trip',
+ en:{about:'About',umroh:'Umrah',trip:'Private Trip',
   u1:'Private Umrah',u2:'Land Arrangement',u3:'Self-guided Umrah Calculator',u4:'Hotel List',u5:'Transport',
   t:{turki:'Turkey',jepang:'Japan',korea:'South Korea',india:'India',rusia:'Russia'},other:'Somewhere else? Just ask',
   c1:'Calculate umrah cost',c2:'Chat on WhatsApp',live:'Now in the Holy Land',open:'Open menu',close:'Close menu',
@@ -26,9 +26,8 @@ var css='\
 .jn-open .jn-bg{opacity:1;pointer-events:auto}\
 .jn{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 24px));background:rgba(246,241,234,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-radius:18px;box-shadow:0 10px 40px rgba(13,12,11,.10),inset 0 0 0 1px rgba(255,255,255,.55);color:#0d0c0b;font-family:Geist,system-ui,sans-serif;overflow:hidden;transition:box-shadow .4s}\
 .jn-open .jn{background:rgba(246,241,234,.96);box-shadow:0 24px 70px rgba(13,12,11,.22)}\
-.jn-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:56px;padding:0 8px 0 18px;gap:12px}\
+.jn-bar{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;height:56px;padding:0 8px 0 18px;gap:12px}\
 .jn-logo img{display:block;height:24px;width:auto}\
-.jn-tag{text-align:center;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8b837a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
 .jn-act{display:flex;align-items:center;gap:4px}\
 .jn-wa{display:none;width:40px;height:40px;border-radius:12px;place-items:center}\
 .jn-wa i,.jn-cta .ldot{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.2);display:inline-block}\
@@ -77,7 +76,7 @@ var css='\
 .jn-ext i{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.2)}\
 .jn-open .jn-ext{opacity:0;pointer-events:none}\
 @media(max-width:1100px){.jn-live{display:none}}@media(max-width:1180px){.jn-ext{display:none}.jn-wa{display:grid}}@media(min-width:1181px){.jn-wa{display:none!important}}\
-@media(max-width:640px){.jn-tag{display:none}.jn-bar{grid-template-columns:auto 1fr auto}.jn-act{grid-column:3}.jn-wa{display:grid}.jn-logo img{height:20px}\
+@media(max-width:640px){.jn-wa{display:grid}.jn-logo img{height:20px}\
  .jn-in{max-height:calc(100dvh - 90px);overflow-y:auto}}\
 body.jn-open{overflow:hidden}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -86,7 +85,6 @@ function sub(items){return '<div class="jn-sub"><ul>'+items.map(function(x){retu
 var html='<div class="jn-bg" id="jnBg"></div>'+
 '<header class="jn" id="nav">'+
  '<div class="jn-bar"><a class="jn-logo" href="'+h('#top')+'" aria-label="Jejak Kelana Bhumi"><img src="'+ROOT+'img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102"></a>'+
- '<span class="jn-tag" data-n="tag"></span>'+
  '<div class="jn-act"><a class="jn-wa" id="jnWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><i></i></a><button class="jn-burger" id="jnBtn" type="button" aria-expanded="false" aria-controls="jnPanel"><span></span><span></span><span></span></button></div></div>'+
  '<div class="jn-panel" id="jnPanel"><div class="jn-in">'+
   '<ul class="jn-list">'+
@@ -120,6 +118,7 @@ function setLang(l){L=l;var d=T[l];
  document.querySelectorAll('.jn-lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
  var g=WA+encodeURIComponent(d.wa);document.getElementById('jnWa').href=g;document.getElementById('jnWa2').href=g;document.getElementById('jnWa3').href=g;
  nav.querySelector('a.mut').href=WA+encodeURIComponent(d.wat);
+ if(window.JKBFoot)JKBFoot.setLang(l);
  btn.setAttribute('aria-label',d[document.body.classList.contains('jn-open')?'close':'open']);
 }
 window.JKBNav={setLang:setLang,close:function(){setOpen(false)}};

@@ -49,11 +49,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
 
 /* PACKAGE */
 .pkg{padding:110px 0}
+.pkg .tt{margin-bottom:44px}
+@media(min-width:641px){.pkg .tt button{font-size:clamp(17px,1.7vw,22px);padding:16px 24px 22px}}
 .pgrid{display:grid;grid-template-columns:1fr 1.35fr;gap:28px;align-items:start}
 .price{position:sticky;top:96px;background:var(--ink);color:#f3e8d8;border-radius:22px;padding:34px}
 .price .lbl{color:rgba(243,232,216,.5)}
 .price h2{font-size:clamp(30px,2.8vw,40px);margin:14px 0 22px}
 .amt{font-size:clamp(44px,4.6vw,64px);letter-spacing:-.05em;line-height:1}
+.amt.t{font-size:clamp(34px,3.2vw,46px);letter-spacing:-.045em;line-height:1.08}
 .amt small{font-size:16px;letter-spacing:0;color:rgba(243,232,216,.6);margin-left:6px}
 .from{font-size:13px;color:rgba(243,232,216,.6);margin-bottom:6px}
 .price p{color:rgba(243,232,216,.7);font-size:14.5px;margin:22px 0 0}
@@ -113,18 +116,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
 .qs details[open] summary i:after{transform:rotate(0)}
 .qs details p{margin:0 0 26px;max-width:760px;color:#4d4842}
 
-/* FOOT */
-.foot{background:var(--paper);color:#4d4842;padding:90px 0 36px}
-.fcta{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding-bottom:60px;border-bottom:1px solid rgba(13,12,11,.1)}
-.fcta h2{color:var(--ink);font-size:clamp(34px,4.1vw,56px);max-width:700px}
-.btn-gold{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;padding:16px 26px;border-radius:999px;font-weight:500}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:50px 0}
-.fgrid h4{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.fgrid a{text-decoration:none}
-.fgrid a:hover{color:var(--gold2)}
-.fgrid img.lg{height:44px;width:auto}
-.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;border-top:1px solid rgba(13,12,11,.1);padding-top:24px}
-
 @media(max-width:1000px){
   .hero .grid,.sh{grid-template-columns:1fr;gap:24px}
   .pgrid{grid-template-columns:1fr}
@@ -133,7 +124,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
   .sgrid{grid-template-columns:1fr 1fr}
   .st:nth-child(3){border-left:0;padding-left:0}
   .st{padding-bottom:26px}
-  .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
   :root{--cp:22px}
@@ -148,7 +138,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
   .gal{grid-template-columns:1fr 1fr;padding-bottom:80px}
   .gal figure{height:240px}
   .gal figure:first-child{grid-column:1/-1;height:300px}
-  .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -168,28 +157,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
 </section>
 
 <section class="pkg" id="paket">
-  <div class="wrap pgrid">
-    <aside class="price">
-      <span class="lbl" data-i="p_l">Paket LA</span>
-      <h2 data-ih="p_h">Semua darat, <em>satu tagihan.</em></h2>
-      <div class="from" data-i="p_from">Mulai</div>
-      <div class="amt num">Rp10 jt<small data-i="p_pp">/orang</small></div>
-      <p data-i="p_n">Jumlah malam, jumlah kamar dan tanggal kami sesuaikan dengan rombongan kamu. Harga final dikonfirmasi setelah cek ketersediaan kamar.</p>
-      <a class="cta" id="waLA" href="#" target="_blank" rel="noopener"><span data-i="p_cta">Tanya jadwal &amp; harga</span> &#8594;</a>
-      <a class="cta2" href="../umroh-mandiri/" data-i="p_cta2">Mau hotel lain? Hitung sendiri &#8594;</a>
-    </aside>
-    <div class="inc">
-      <div class="inc-h"><span class="lbl" data-i="i_l">Yang termasuk</span></div>
-      <ul class="ilist">
-        <li><span data-i="i1l">Hotel Makkah</span><div><b>Emaar Al Khalil</b><small data-i="i1s">2 kamar</small></div></li>
-        <li><span data-i="i2l">Hotel Madinah</span><div><b>Al Andalus Golden Palace</b><small data-i="i2s">2 kamar</small></div></li>
-        <li><span>Visa</span><div><b data-i="i3">Visa umroh</b><small data-i="i3s">Diurus sampai terbit</small></div></li>
-        <li><span>Siskopatuh</span><div><b data-i="i4">Pendaftaran Siskopatuh</b><small data-i="i4s">Terdaftar resmi di sistem Kemenag</small></div></li>
-        <li><span data-i="i5l">Mutowif</span><div><b data-i="i5">Mutowif umroh, 1 kali</b><small data-i="i5s">Pendamping ibadah saat umroh</small></div></li>
-        <li><span data-i="i6l">Transportasi</span><div><b data-i="i6">Staria, full trip</b><small data-i="i6s">Mobil privat khusus rombongan kamu</small></div></li>
-      </ul>
-      <div class="not" data-ih="not"><b>Belum termasuk:</b> tiket pesawat. Handling bandara, kereta cepat Haramain dan ziarah tambahan bisa ditambahkan.</div>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow" data-i="p_eb">Pilihan paket</span><h2 data-ih="p_h">Tiga pilihan, <em>tanpa minimum.</em></h2></div>
+      <p class="p" data-i="p_p">Berangkat berdua atau serombongan, sama aja bisa. Pilih kelasnya, atau kasih tahu budgetnya biar kami yang susun.</p>
     </div>
+    <div class="tt" id="pt"><button type="button" data-v="b5"></button><button type="button" data-v="b3" class="on"></button><button type="button" data-v="cs"></button></div>
+    <div class="pgrid" id="pbox" aria-live="polite"></div>
   </div>
 </section>
 
@@ -242,37 +216,22 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
     </div>
     <div class="qs">
       <details><summary><span data-i="q1">LA itu apa bedanya sama paket umroh biasa?</span><i></i></summary><p data-i="a1">LA (Land Arrangement) itu semua layanan di Saudi: hotel, visa, transport, pendampingan. Tiket pesawat gak termasuk, jadi kamu bebas pilih maskapai, kota keberangkatan dan tanggal sendiri.</p></details>
-      <details><summary><span data-i="q2">Bisa ganti hotelnya?</span><i></i></summary><p data-i="a2">Bisa. Harga Rp10 juta pakai hotel di atas. Kalau mau hotel lain yang lebih dekat ke masjid, coba hitung di kalkulator umroh mandiri atau tanya langsung, nanti kami hitungkan.</p></details>
+      <details><summary><span data-i="q2">Bisa ganti hotelnya?</span><i></i></summary><p data-i="a2">Bisa. Ambil paket custom, atau coba hitung sendiri di kalkulator umroh mandiri. Harganya ikut hotel, tanggal dan isi kamar.</p></details>
       <details><summary><span data-i="q3">Tiket pesawat gimana?</span><i></i></summary><p data-i="a3">Bisa beli sendiri, atau minta kami carikan. Bilang aja kota keberangkatan dan perkiraan tanggalnya waktu chat.</p></details>
-      <details><summary><span data-i="q4">Siskopatuh itu wajib?</span><i></i></summary><p data-i="a4">Siskopatuh adalah sistem Kemenag untuk mendata perjalanan umroh. Di paket LA ini sudah termasuk, kami yang daftarkan.</p></details>
+      <details><summary><span data-i="q4">Siskopatuh itu wajib?</span><i></i></summary><p data-i="a4">Siskopatuh adalah sistem Kemenag untuk mendata perjalanan umroh. Di paket bintang 3 sudah termasuk, kami yang daftarkan.</p></details>
       <details><summary><span data-i="q5">Jejak Kelana Bhumi resmi?</span><i></i></summary><p data-i="a5">Resmi. PT Jejak Kelana Bhumi terdaftar sebagai PPIU dengan SK 30052300262660003 dan NIB 2504260039019, terdaftar di Siskopatuh.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="fcta"><h2 data-ih="ft_h2">Udah ada tanggal? <em>Yuk, cek kamarnya.</em></h2><a class="btn-gold" id="waFoot" href="#" target="_blank" rel="noopener" data-i="ft_cta">Chat via WhatsApp</a></div>
-    <div class="fgrid">
-      <div><img class="lg" src="../img/logo/jkb-h-dark.png" alt="Jejak Kelana Bhumi" width="720" height="102" loading="lazy"><p style="margin-top:20px;max-width:300px" data-i="ft_p">Private umroh dan private trip ke luar negeri.</p></div>
-      <div><h4>Menu</h4><p style="margin:0"><a href="../#about" data-i="n_about">Tentang</a><br><a href="../#umroh" data-i="n_umroh">Umroh</a><br><a href="../umroh-mandiri/" data-i="n_calc">Kalkulator</a><br><a href="../#destinasi">Private Trip</a><br><a href="../#gallery" data-i="n_gal">Galeri</a></p></div>
-      <div><h4 data-i="ft_ct">Kontak</h4><p style="margin:0">WhatsApp<br><a class="waLink" href="#" target="_blank" rel="noopener">+62 813 9042 2590</a></p><p style="margin-top:12px">Email<br><a href="mailto:Syljourneys@gmail.com">Syljourneys@gmail.com</a></p></div>
-      <div><h4 data-i="ft_off">Resmi</h4><p style="margin:0">PT Jejak Kelana Bhumi<br>SK PPIU 30052300262660003<br>NIB 2504260039019</p></div>
-    </div>
-    <div class="fbot"><span>© 2026 PT Jejak Kelana Bhumi</span><span data-i="ft_photo">Foto: dokumentasi Jejak Kelana Bhumi</span></div>
-  </div>
-</footer>
+<script src="../assets/ui.js" data-page="la"></script>
 
 <script>
 (function(){
 var WA=function(t){return 'https://wa.me/6281390422590?text='+encodeURIComponent(t)};
 var EN={h1:'Everything in the Holy Land, <em>one price.</em>',hp:'Hotels in Makkah and Madinah, visa, Siskopatuh, a mutawwif and a private car, all arranged. You just book the flight.',
- l1:'See what\'s included →',l2:'Or calculate your own →',cap:'Masjid Nabawi, Madinah · Jejak Kelana Bhumi documentation',p_l:'Land Arrangement',p_h:'Everything on the ground, <em>one bill.</em>',p_from:'From',p_pp:'/person',
- p_n:'Nights, rooms and dates are tailored to your group. The final price is confirmed once room availability is checked.',p_cta:'Ask about dates & price',p_cta2:'Prefer another hotel? Calculate it →',
- i_l:'What\'s included',i1l:'Makkah hotel',i1s:'2 rooms',i2l:'Madinah hotel',i2s:'2 rooms',i3:'Umrah visa',i3s:'Handled until issued',i4:'Siskopatuh registration',i4s:'Officially registered with the Ministry of Religious Affairs',
- i5l:'Mutawwif',i5:'Umrah mutawwif, once',i5s:'A guide for your umrah rituals',i6l:'Transport',i6:'Staria, full trip',i6s:'A private car just for your group',
- not:'<b>Not included:</b> flights. Airport handling, the Haramain train and extra ziyarah can be added.',
+ l1:'See what\'s included →',l2:'Or calculate your own →',cap:'Masjid Nabawi, Madinah · Jejak Kelana Bhumi documentation',p_eb:'Packages',p_h:'Three options, <em>no minimum.</em>',p_p:'Two people or a full group, both work. Pick a class, or tell us your budget and we will build it.',
  c_eb:'Choose your way',c_h:'LA, self-guided, <em>or a mix.</em>',c_p:'Not everyone needs a full package. Here is the difference so you can pick what fits.',
  c1l:'Most convenient',c1h:'Land Arrangement',c1p:'Everything on the ground for one price. For those who want peace of mind and just go.',c1a:'Hotels, visa, Siskopatuh, mutawwif, transport',c1b:'One bill, one contact',c1c:'Book flights yourself or let us find them',c1cta:'See what\'s included →',
  c2l:'Most flexible',c2h:'Self-guided umrah',c2p:'Choose your own hotels, vehicle and dates. We help with only what you need.',c2a:'19 hotels in Makkah and Madinah',c2b:'Open seasonal prices',c2c:'An estimate in a minute',c2cta:'Open the calculator →',
@@ -282,20 +241,48 @@ var EN={h1:'Everything in the Holy Land, <em>one price.</em>',hp:'Hotels in Makk
  s3:'Confirm & we process documents',s3p:'Send your passports; we handle the visa, Siskopatuh and bookings.',s4:'Fly',s4p:'Picked up at the airport, taken to your hotel, guided by a mutawwif for umrah.',
  q_h:'Common <em>questions.</em>',q_p:'Something else? Just chat, our team replies directly.',
  q1:'How is LA different from a regular umrah package?',a1:'LA (Land Arrangement) covers everything in Saudi: hotels, visa, transport and guidance. Flights are not included, so you choose your own airline, departure city and dates.',
- q2:'Can I change the hotels?',a2:'Yes. The IDR 10 million price uses the hotels above. For hotels closer to the mosques, try the self-guided calculator or ask us and we will price it.',
+ q2:'Can I change the hotels?',a2:'Yes. Take the custom package, or try the self-guided calculator. The price follows the hotel, dates and people per room.',
  q3:'What about flights?',a3:'Book them yourself, or ask us to find them. Just tell us your departure city and rough dates when you chat.',
- q4:'Is Siskopatuh required?',a4:'Siskopatuh is the Ministry of Religious Affairs system that records umrah trips. It is included in this LA and we register it for you.',
- q5:'Is Jejak Kelana Bhumi licensed?',a5:'Yes. PT Jejak Kelana Bhumi is a licensed PPIU (SK 30052300262660003, NIB 2504260039019), registered with Siskopatuh.',
- ft_h2:'Got your dates? <em>Let\'s check the rooms.</em>',ft_cta:'Chat on WhatsApp',ft_p:'Private umrah and private trips abroad.',n_about:'About',n_umroh:'Umrah',n_calc:'Calculator',n_gal:'Gallery',ft_ct:'Contact',ft_off:'Licensed',ft_photo:'Photos: Jejak Kelana Bhumi documentation'};
+ q4:'Is Siskopatuh required?',a4:'Siskopatuh is the Ministry of Religious Affairs system that records umrah trips. It is included in the 3-star package and we register it for you.',
+ q5:'Is Jejak Kelana Bhumi licensed?',a5:'Yes. PT Jejak Kelana Bhumi is a licensed PPIU (SK 30052300262660003, NIB 2504260039019), registered with Siskopatuh.'};
 var ID={};document.querySelectorAll('[data-i],[data-ih]').forEach(function(el){ID[el.dataset.i||el.dataset.ih]=el.innerHTML});
-var MSG={id:{la:'Halo Jejak Kelana Bhumi, saya mau tanya paket LA mulai Rp10 juta. Rencana tanggal: ... Jumlah orang: ...',sat:'Halo Jejak Kelana Bhumi, saya mau tanya layanan satuan (visa / Siskopatuh / transport).',gen:'Halo Jejak Kelana Bhumi, saya mau tanya soal paket LA.'},
- en:{la:'Hi Jejak Kelana Bhumi, I\'d like to ask about the Land Arrangement from IDR 10 million. Planned dates: ... Group size: ...',sat:'Hi Jejak Kelana Bhumi, I\'d like to ask about single services (visa / Siskopatuh / transport).',gen:'Hi Jejak Kelana Bhumi, I\'d like to ask about the Land Arrangement.'}};
+var MSG={id:{sat:'Halo Jejak Kelana Bhumi, saya mau tanya layanan satuan (visa / Siskopatuh / transport).'},
+ en:{sat:'Hi Jejak Kelana Bhumi, I\'d like to ask about single services (visa / Siskopatuh / transport).'}};
+/* Isi paket. r = [label, isi, keterangan] */
+var PK={id:{inc:'Yang termasuk',alt:'Mau hitung sendiri? Buka kalkulator →',
+  b5:{n:'Bintang 5',from:'Harga',amt:'Tanya admin',t:1,p:'Rincian hotel dan harganya lagi kami siapkan. Kirim tanggal dan jumlah orang, nanti kami kabari pilihannya.',cta:'Tanya paket bintang 5',
+   r:[['Hotel','Kelas bintang 5','Di Makkah dan Madinah'],['Transportasi','Mobil kelas atas','Privat, khusus rombongan kamu']],
+   not:'<b>Tanpa minimum pemesanan.</b> Isi lengkapnya menyusul.',wa:'Halo Jejak Kelana Bhumi, saya mau tanya paket LA bintang 5. Rencana tanggal: ... Jumlah orang: ...'},
+  b3:{n:'Bintang 3',from:'Mulai dari',amt:'Rp10 jt',p:'Harga ikut tanggal, hotel yang tersedia dan jumlah orang per kamar. Angka final kami kirim setelah cek kamar.',cta:'Tanya jadwal & harga',
+   r:[['Hotel','Kelas bintang 3','Di Makkah dan Madinah'],['Transportasi','Mobil standar','Privat, khusus rombongan kamu'],['Visa','Visa umroh','Diurus sampai terbit'],['Siskopatuh','Pendaftaran Siskopatuh','Terdaftar resmi di sistem Kemenag'],['Mutowif','Mutowif umroh, 1 kali','Pendamping ibadah saat umroh']],
+   not:'<b>Tanpa minimum pemesanan.</b> Belum termasuk tiket pesawat. Handling bandara, kereta cepat Haramain dan ziarah tambahan bisa ditambahkan.',wa:'Halo Jejak Kelana Bhumi, saya mau tanya paket LA bintang 3. Rencana tanggal: ... Jumlah orang: ...'},
+  cs:{n:'Custom',from:'Harga',amt:'Sesuai budget',t:1,p:'Sebut budget per orang, kami susun hotel, mobil dan layanan yang paling pas.',cta:'Susun paket saya',
+   r:[['Hotel','Kamu yang pilih kelasnya','Boleh beda antara Makkah dan Madinah'],['Transportasi','Ikut kebutuhan','Mobil atau kereta cepat'],['Layanan','Ambil yang perlu aja','Visa, Siskopatuh, mutowif, handling']],
+   not:'<b>Tanpa minimum pemesanan.</b> Penawaran tertulis dulu, baru kamu putuskan.',wa:'Halo Jejak Kelana Bhumi, saya mau susun paket LA custom. Budget per orang: ... Rencana tanggal: ... Jumlah orang: ...'}},
+ en:{inc:'What\'s included',alt:'Prefer to do the math? Open the calculator →',
+  b5:{n:'5-star',from:'Price',amt:'Ask us',t:1,p:'We are finalising the hotels and prices. Send your dates and group size and we will share the options.',cta:'Ask about 5-star',
+   r:[['Hotel','5-star class','In Makkah and Madinah'],['Transport','Premium car','Private, just for your group']],
+   not:'<b>No minimum booking.</b> Full details to follow.',wa:'Hi Jejak Kelana Bhumi, I\'d like to ask about the 5-star Land Arrangement. Planned dates: ... Group size: ...'},
+  b3:{n:'3-star',from:'Start from',amt:'IDR 10 m',p:'The price follows your dates, hotel availability and people per room. We send the final figure once rooms are checked.',cta:'Ask about dates & price',
+   r:[['Hotel','3-star class','In Makkah and Madinah'],['Transport','Standard car','Private, just for your group'],['Visa','Umrah visa','Handled until issued'],['Siskopatuh','Siskopatuh registration','Officially registered with the Ministry of Religious Affairs'],['Mutawwif','Umrah mutawwif, once','A guide for your umrah rituals']],
+   not:'<b>No minimum booking.</b> Flights not included. Airport handling, the Haramain train and extra ziyarah can be added.',wa:'Hi Jejak Kelana Bhumi, I\'d like to ask about the 3-star Land Arrangement. Planned dates: ... Group size: ...'},
+  cs:{n:'Custom',from:'Price',amt:'Your budget',t:1,p:'Tell us your budget per person and we will match the hotels, car and services to it.',cta:'Build my package',
+   r:[['Hotel','You choose the class','Makkah and Madinah can differ'],['Transport','Based on your needs','Car or high-speed train'],['Services','Only what you need','Visa, Siskopatuh, mutawwif, handling']],
+   not:'<b>No minimum booking.</b> You get a written quote first, then decide.',wa:'Hi Jejak Kelana Bhumi, I\'d like to build a custom Land Arrangement. Budget per person: ... Planned dates: ... Group size: ...'}}};
+var CUR='b3',LNG='id',pt=document.getElementById('pt'),pbox=document.getElementById('pbox');
+function pkg(){var d=PK[LNG],k=d[CUR];
+ pt.querySelectorAll('button').forEach(function(b,i){b.innerHTML='<sup>0'+(i+1)+'/</sup>'+d[b.dataset.v].n;b.classList.toggle('on',b.dataset.v===CUR)});
+ pbox.innerHTML='<aside class="price"><span class="lbl">'+k.n+'</span><div class="from" style="margin-top:26px">'+k.from+'</div><div class="amt num'+(k.t?' t':'')+'">'+k.amt+'</div><p>'+k.p+'</p>'+
+  '<a class="cta" id="waLA" target="_blank" rel="noopener" href="'+WA(k.wa)+'">'+k.cta+' →</a><a class="cta2" href="../umroh-mandiri/">'+d.alt+'</a></aside>'+
+  '<div class="inc"><div class="inc-h"><span class="lbl">'+d.inc+'</span></div><ul class="ilist">'+k.r.map(function(x){return'<li><span>'+x[0]+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join('')+'</ul><div class="not">'+k.not+'</div></div>'}
+pt.addEventListener('click',function(e){var b=e.target.closest('button');if(b){CUR=b.dataset.v;pkg()}});
+pbox.addEventListener('click',function(e){if(e.target.closest('#waLA')&&window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_location:'la-'+CUR,service:'la',language:LNG})});
 function setLang(l){try{localStorage.setItem('jkb-lang',l)}catch(e){}document.documentElement.lang=l;
  document.querySelectorAll('[data-i],[data-ih]').forEach(function(el){var k=el.dataset.i||el.dataset.ih,v=l==='en'?EN[k]:ID[k];if(v!==undefined)el.innerHTML=v});
- var m=MSG[l];document.getElementById('waLA').href=WA(m.la);document.getElementById('waSat').href=WA(m.sat);document.getElementById('waFoot').href=WA(m.gen);document.querySelectorAll('.waLink').forEach(function(a){a.href=WA(m.gen)});
+ document.getElementById('waSat').href=WA(MSG[l].sat);LNG=l;pkg();
  if(window.JKBNav)JKBNav.setLang(l)}
 window.JKBPageLang=setLang;
-document.querySelectorAll('#waLA,#waSat,#waFoot,.waLink').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_location:'la-'+(a.id||'footer'),service:'la'})})});
+document.getElementById('waSat').addEventListener('click',function(){if(window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_location:'la-satuan',service:'la',language:LNG})});
 var L='id';try{L=localStorage.getItem('jkb-lang')||'id'}catch(e){}setLang(L);
 })();
 </script>
