@@ -771,6 +771,17 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
 .nav.on-dark:not(.scrolled) .brand .lg-d{display:none}.nav.on-dark:not(.scrolled) .brand .lg-l{display:block}
 @media(max-width:640px){.brand-f img{height:38px}.nav,.nav.scrolled{grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px}.nav .brand{display:block!important;order:-1}.nav .brand .lg-d,.nav .brand .lg-l{display:none!important}.nav .brand .lg-m{display:block;height:20px;width:auto}}
 
+/* logo marquee, right to left */
+.lgm{overflow:hidden;padding:64px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lgm-t{display:flex;width:max-content;animation:lgm 88s linear infinite}
+.lgm:hover .lgm-t{animation-play-state:paused}
+.lgm-g{display:flex;align-items:center;flex:none}
+.lgm-g img{display:block;height:58px;width:auto;margin-right:92px;opacity:.62}
+.lgm-g img.w{height:46px}
+@keyframes lgm{to{transform:translateX(-50%)}}
+@media(max-width:640px){.lgm{padding-top:44px}.lgm-t{animation-duration:68s}.lgm-g img{height:44px;margin-right:52px}.lgm-g img.w{height:36px}}
+@media(prefers-reduced-motion:reduce){.lgm{-webkit-mask:none;mask:none}.lgm-t{animation:none;width:auto}.lgm-g{flex:1;flex-wrap:wrap;justify-content:center;gap:28px 44px;padding:0 22px}.lgm-g img{margin:0}.lgm-g+.lgm-g{display:none}}
+
 /* v17 */
 .umr-links{display:flex!important;flex-wrap:wrap;gap:12px 28px!important}.umr-links a{white-space:nowrap;margin:0!important}
 </style>
@@ -811,6 +822,14 @@ a.uc:hover .uc-a{background:var(--ink);border-color:var(--ink);color:#fff;transf
     </div>
   </div>
 </section>
+
+<!-- LOGO MARQUEE: four identical groups, the track loops after two so wide screens never show a gap -->
+<div class="lgm"><div class="lgm-t">
+  <div class="lgm-g"><img src="img/logos/garuda-indonesia.webp" alt="Garuda Indonesia" width="202" height="116"><img class="w" src="img/logos/saudia.webp" alt="Saudia" width="236" height="83"><img class="w" src="img/logos/siskopatuh.webp" alt="SISKOPATUH" width="362" height="160"><img src="img/logos/emirates.webp" alt="Emirates" width="183" height="126"><img src="img/logos/qatar-airways.webp" alt="Qatar Airways" width="150" height="130"><img class="w" src="img/logos/ppiu-certified.webp" alt="PPIU Certified" width="444" height="200"><img src="img/logos/etihad.webp" alt="Etihad Airways" width="224" height="98"><img src="img/logos/oman-air.webp" alt="Oman Air" width="143" height="119"></div>
+  <div class="lgm-g" aria-hidden="true"><img src="img/logos/garuda-indonesia.webp" alt="" width="202" height="116"><img class="w" src="img/logos/saudia.webp" alt="" width="236" height="83"><img class="w" src="img/logos/siskopatuh.webp" alt="" width="362" height="160"><img src="img/logos/emirates.webp" alt="" width="183" height="126"><img src="img/logos/qatar-airways.webp" alt="" width="150" height="130"><img class="w" src="img/logos/ppiu-certified.webp" alt="" width="444" height="200"><img src="img/logos/etihad.webp" alt="" width="224" height="98"><img src="img/logos/oman-air.webp" alt="" width="143" height="119"></div>
+  <div class="lgm-g" aria-hidden="true"><img src="img/logos/garuda-indonesia.webp" alt="" width="202" height="116"><img class="w" src="img/logos/saudia.webp" alt="" width="236" height="83"><img class="w" src="img/logos/siskopatuh.webp" alt="" width="362" height="160"><img src="img/logos/emirates.webp" alt="" width="183" height="126"><img src="img/logos/qatar-airways.webp" alt="" width="150" height="130"><img class="w" src="img/logos/ppiu-certified.webp" alt="" width="444" height="200"><img src="img/logos/etihad.webp" alt="" width="224" height="98"><img src="img/logos/oman-air.webp" alt="" width="143" height="119"></div>
+  <div class="lgm-g" aria-hidden="true"><img src="img/logos/garuda-indonesia.webp" alt="" width="202" height="116"><img class="w" src="img/logos/saudia.webp" alt="" width="236" height="83"><img class="w" src="img/logos/siskopatuh.webp" alt="" width="362" height="160"><img src="img/logos/emirates.webp" alt="" width="183" height="126"><img src="img/logos/qatar-airways.webp" alt="" width="150" height="130"><img class="w" src="img/logos/ppiu-certified.webp" alt="" width="444" height="200"><img src="img/logos/etihad.webp" alt="" width="224" height="98"><img src="img/logos/oman-air.webp" alt="" width="143" height="119"></div>
+</div></div>
 
 <!-- ABOUT -->
 <section class="sec about2" id="about">
