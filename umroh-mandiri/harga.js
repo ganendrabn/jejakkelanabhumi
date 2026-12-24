@@ -1,7 +1,7 @@
 /* =====================================================================
    DATA HARGA — Jejak Kelana Bhumi
    Sumber: "Harga Hotel JKB Des 2026 – Apr 2027" (22 Des 2026) dan
-   Rate List transportasi JKB x Syl's Journey.
+   Rate List transportasi JKB.
    Semua angka hotel: SAR per kamar per malam, sudah termasuk pajak.
    Kalau harga berubah, cukup edit file ini lalu push.
 
