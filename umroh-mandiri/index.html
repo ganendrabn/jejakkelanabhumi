@@ -354,9 +354,11 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 <script src="../assets/ui.js" data-page="calc"></script>
 
 <script src="harga.js"></script>
+<script src="hitung.js"></script>
 <script src="peta.js"></script>
 <script>
 (function(){
+var D=JKBHitung.D,iso=JKBHitung.iso,RAM=JKBHitung.RAM,SYA=JKBHitung.SYA,stay=JKBHitung.stay;
 var WA_NUM='6281390422590';
 function WA(t){return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t)}
 var T={
@@ -417,38 +419,28 @@ function t(k){return T[LANG][k]}
 function fmt(n){return Math.round(n).toLocaleString('id-ID')}
 function rp(n){return 'Rp '+fmt(Math.round(n/10000)*10000)}
 var MON={id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
-function D(s){var a=s.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])/864e5}
-function iso(d){return new Date(d*864e5).toISOString().slice(0,10)}
 function dstr(d,y){var x=new Date(d*864e5);return x.getUTCDate()+' '+MON[LANG][x.getUTCMonth()]+(y?' '+x.getUTCFullYear():'')}
-var K=JKB_KURS,H=JKB_HOTEL,V=JKB_KENDARAAN,R={};JKB_RUTE.forEach(function(r){R[r.k]=r});
-H.forEach(function(h){h.P=h.p.map(function(x){return{s:D(x[0]),e:D(x[1]),m:x[2],r:[x[3],x[4],x[5]],pk:x[6]||0}});
+var K=JKB_KURS,H=JKB_HOTEL,V=JKB_KENDARAAN,R=JKBHitung.R;
+H.forEach(function(h){
   h.min=Math.min.apply(null,h.P.filter(function(p){return !p.pk}).map(function(p){return p.r[0]}));
   h.flat=h.P.every(function(p){return p.r[0]===p.r[2]});
   h.meals=h.P.map(function(p){return p.m}).filter(function(m,i,a){return a.indexOf(m)===i})});
 /* Starex dan Staria tarifnya sama persis, jadi ditampilkan sebagai satu pilihan */
 var VU=V.filter(function(v){return v.k!=='starex'});
-var RAM=D('2027-02-08'),SYA=D('2027-03-09');
 
-/* price a stay */
-function stay(h,ci,n,occ,pax){
-  var tot=0,used=[],pk=[];
-  if(h.min25&&pax<25&&ci+n>RAM)return{ok:false,why:'min25'};
-  for(var i=0;i<n;i++){var d=ci+i,p=null;
-    for(var j=0;j<h.P.length;j++){var x=h.P[j];if(!x.pk&&x.s<=d&&d<x.e){p=x;break}}
-    if(!p)for(j=0;j<h.P.length;j++){x=h.P[j];if(!x.pk&&x.e===d&&h.P.some(function(y){return y.s===d+1})){p=x;break}}
-    if(p){tot+=p.r[occ];continue}
-    for(j=0;j<h.P.length;j++){x=h.P[j];if(x.pk&&x.s<=d&&d<x.e){p=x;break}}
-    if(!p)return{ok:false,why:'date'};
-    if(used.indexOf(p)<0){used.push(p);tot+=p.r[occ];pk.push(p.pk)}
-  }
-  return{ok:true,tot:tot,pk:pk};
-}
 
 var S={pax:4,nMak:4,nMad:3,first:'mak',room:2,xtra:0,hMak:null,hMad:null};
 var $=function(id){return document.getElementById(id)};
 var arr=$('arr');
 (function(){var today=new Date();var tz=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/864e5;
-  arr.min=iso(Math.max(tz,D('2026-12-15')));arr.max='2027-04-21';var def=D('2027-01-12');arr.value=iso(Math.max(def,tz+7))})();
+  arr.min=iso(Math.max(tz,D('2026-12-15')));arr.max='2027-04-21';var def=D('2027-01-12');arr.value=iso(Math.max(def,tz+7));
+  /* isian dari kalkulator mini di homepage: ?jamaah=4&tiba=2027-01-12&makkah=4&madinah=3&kamar=2 */
+  var q=new URLSearchParams(location.search);
+  [['jamaah','pax',1,45],['makkah','nMak',0,30],['madinah','nMad',0,30],['kamar','room',0,2]].forEach(function(x){var n=parseInt(q.get(x[0]),10);if(n>=x[2]&&n<=x[3])S[x[1]]=n});
+  if(!(S.nMak+S.nMad)){S.nMak=4;S.nMad=3}
+  var d=q.get('tiba');if(/^\d{4}-\d\d-\d\d$/.test(d||'')&&d>=arr.min&&d<=arr.max)arr.value=d;
+  document.querySelectorAll('.step').forEach(function(e){e.querySelector('output').textContent=S[e.dataset.k]});
+  document.querySelectorAll('.form .tt[data-k=room] button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===S.room)})})();
 
 document.querySelectorAll('.step').forEach(function(el){var k=el.dataset.k;el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   var v=S[k]+(+b.dataset.d),mn=k==='pax'?1:0,mx=k==='pax'?45:30;v=Math.max(mn,Math.min(mx,v));
@@ -471,10 +463,8 @@ function fillHotel(city,ci,n){var sel=$(city==='mak'?'hMak':'hMad'),key=city==='
     return'<option value="'+h.id+'"'+(x.r.ok?'':' disabled')+(h.id===S[key]?' selected':'')+'>'+lab+'</option>'}).join('');
   return S[key]?list.filter(function(x){return x.h.id===S[key]})[0]:null}
 
-/* cost of one vehicle type for the whole trip: routes, extra hours, Madinah Airport parking */
-function vehCost(i,routes){var v=V[i],c=Math.ceil(S.pax/v.kursi),s=0;routes.forEach(function(r){s+=R[r].r[i]*c});
-  var x=S.xtra*JKB_TAMBAHAN_JAM[i]*c,p=routes.indexOf('madAp_mad')<0?0:JKB_PARKIR_MADINAH*c;return{v:v,i:i,c:c,s:s,x:x,p:p,all:s+x+p}}
-function bestVeh(routes){return V.map(function(v,i){return vehCost(i,routes)}).reduce(function(a,b){return b.all<a.all?b:a})}
+function vehCost(i,routes){return JKBHitung.mobil(i,routes,S.pax,S.xtra)}
+function bestVeh(routes){return JKBHitung.mobilHemat(routes,S.pax,S.xtra)}
 
 function calc(){
   var a=D(arr.value||'2027-01-12'),nMak=S.nMak,nMad=S.nMad,first=S.first;
@@ -503,7 +493,7 @@ function calc(){
     if(b.x)bk.push({l:t('b_xtra'),s:b.c+'× '+b.v.nama+' · '+S.xtra+' '+t('hr')+' × SAR '+fmt(JKB_TAMBAHAN_JAM[b.i]),v:'SAR '+fmt(b.x)});
     if(b.p)bk.push({l:t('b_park'),s:b.c+' × SAR '+JKB_PARKIR_MADINAH,v:'SAR '+fmt(b.p)})}
   var idr=sar*K.sar,vLo=0,vHi=0;
-  if($('visa').checked){var vu=JKB_VISA.filter(function(x){return S.pax>=x.min})[0].usd;vLo=vHi=vu*S.pax*K.usd;bk.push({l:t('b_visa'),s:'USD '+vu+' × '+S.pax,v:rp(vHi)});if(S.pax<10)notes.push(t('visaN'))}
+  if($('visa').checked){var vu=JKBHitung.visaUsd(S.pax);vLo=vHi=vu*S.pax*K.usd;bk.push({l:t('b_visa'),s:'USD '+vu+' × '+S.pax,v:rp(vHi)});if(S.pax<10)notes.push(t('visaN'))}
   if($('sisko').checked){var sk=JKB_SISKO*S.pax;vLo+=sk;vHi+=sk;bk.push({l:'Siskopatuh',s:'Rp '+fmt(JKB_SISKO)+' × '+S.pax,v:rp(sk)})}
   if($('hand').checked)bk.push({l:t('b_hand'),v:t('ask'),na:1});
   if($('mut').checked)bk.push({l:t('b_mut'),v:t('ask'),na:1});
@@ -633,6 +623,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('jkb-lang',l)}catch(e){}docu
   fillVeh();renderHotels();renderTrans();calc()}
 window.JKBPageLang=setLang;
 setLang(LANG);
+JKBHitung.kurs(function(){TS.forEach(function(s,i){fillStep(i)});renderHotels();calc()});
 if('IntersectionObserver' in window){var fIn=false,rIn=false,mb=$('mbar');function up(){mb.classList.toggle('on',fIn&&!rIn)}
  new IntersectionObserver(function(e){fIn=e[0].isIntersecting;up()}).observe(document.querySelector('.form'));
  new IntersectionObserver(function(e){rIn=e[0].isIntersecting;up()}).observe($('res'))}

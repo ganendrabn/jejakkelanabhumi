@@ -7,12 +7,12 @@ var HERE=location.href.split('#')[0],ONHOME=HERE===ROOT||HERE===ROOT+'index.html
 var WA='https://wa.me/6281390422590?text=';
 var T={
  id:{about:'Tentang',umroh:'Umroh',trip:'Private Trip',
-  u1:'Private Umroh',u2:'Paket LA',u3:'Kalkulator Umroh Mandiri',u4:'Daftar Hotel',u5:'Transportasi',
+  u1:'Pilihan Umroh',u6:'Layanan Satuan',u2:'Paket LA',u3:'Kalkulator Umroh Mandiri',u4:'Daftar Hotel',u5:'Transportasi',
   t:{turki:'Turki',jepang:'Jepang',korea:'Korea Selatan',india:'India',rusia:'Rusia'},other:'Negara lain? Tanya aja',
   c1:'Hitung biaya umroh',c2:'Chat WhatsApp',ppiu:'PPIU resmi',live:'Sekarang di Tanah Suci',open:'Buka menu',close:'Tutup menu',
   wa:'Halo Jejak Kelana Bhumi, saya mau konsultasi soal perjalanan.',wat:'Halo Jejak Kelana Bhumi, saya mau tanya private trip ke negara lain.'},
  en:{about:'About',umroh:'Umrah',trip:'Private Trip',
-  u1:'Private Umrah',u2:'Land Arrangement',u3:'Self-guided Umrah Calculator',u4:'Hotel List',u5:'Transport',
+  u1:'Ways to Go',u6:'Single Services',u2:'Land Arrangement',u3:'Self-guided Umrah Calculator',u4:'Hotel List',u5:'Transport',
   t:{turki:'Turkey',jepang:'Japan',korea:'South Korea',india:'India',rusia:'Russia'},other:'Somewhere else? Just ask',
   c1:'Calculate umrah cost',c2:'Chat on WhatsApp',ppiu:'Licensed PPIU',live:'Now in the Holy Land',open:'Open menu',close:'Close menu',
   wa:'Hi Jejak Kelana Bhumi, I\'d like to ask about a trip.',wat:'Hi Jejak Kelana Bhumi, I\'d like to ask about a private trip to another country.'}
@@ -91,7 +91,7 @@ var html='<div class="jn-bg" id="jnBg"></div>'+
   '<ul class="jn-list">'+
    '<li><a class="jn-row" href="'+h('#about')+'"><span data-n="about"></span></a></li>'+
    '<li class="jn-acc"><button class="jn-row" type="button" aria-expanded="false"><span data-n="umroh"></span><i class="jn-plus"></i></button>'+
-     sub([['u1',h('#umroh')],['u2',ROOT+'la/'],['u3',ROOT+'umroh-mandiri/'],['u4',ROOT+'umroh-mandiri/#hotel'],['u5',ROOT+'umroh-mandiri/#transport']])+'</li>'+
+     sub([['u1',h('#umroh')],['u2',ROOT+'la/'],['u3',ROOT+'umroh-mandiri/'],['u4',ROOT+'umroh-mandiri/#hotel'],['u5',ROOT+'umroh-mandiri/#transport'],['u6',h('#layanan')]])+'</li>'+
    '<li class="jn-acc"><button class="jn-row" type="button" aria-expanded="false"><span data-n="trip"></span><i class="jn-plus"></i></button>'+
      sub(TRIPS.map(function(k){return ['t.'+k,h('#trip-'+k)]}).concat([['other','#',1]]))+'</li>'+
   '</ul>'+

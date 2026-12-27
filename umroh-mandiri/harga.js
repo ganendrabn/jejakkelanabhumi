@@ -12,7 +12,9 @@
      - paketMalam: isi angka (mis. 10) kalau baris itu harga paket total
    ===================================================================== */
 
-var JKB_KURS = { sar: 5102, usd: 18475, tanggal: 'Des 2026' };
+/* Kurs cadangan, dipakai kalau kurs harian gagal dimuat (lihat JKBHitung.kurs di hitung.js) */
+var JKB_KURS = { sar: 5108, usd: 18490, tanggal: 'Des 2026' };
+var JKB_KURS_URL = 'https://jkb-kurs.ganendrabn.workers.dev/';
 
 /* Visa umroh, harga jual USD per orang.
    Tier: 10 orang ke atas USD 130, di bawah 10 orang USD 133. */
@@ -121,22 +123,23 @@ var JKB_KENDARAAN = [
   { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Staria / Starex', kursi: 7 },
   { k: 'staria', nama: 'Staria / Starex', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
 ];
-/* urutan harga: car, hiace, gmc, starex, staria, coaster */
+/* Tarif: tabel 17 Sep 2026, sama untuk dua arah. Coaster dan Thaif gak ada di tabel itu, masih tarif lama.
+   urutan harga: car, hiace, gmc, starex, staria, coaster */
 var JKB_TAMBAHAN_JAM = [70,120,150,100,100,150];
 var JKB_RUTE = [
-  { k: 'jed_jedH',  id: 'Bandara Jeddah ke hotel Jeddah', en: 'Jeddah Airport to Jeddah hotel', r: [200,250,300,250,250,400] },
-  { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [250,400,400,300,300,600] },
-  { k: 'jed_mad',   id: 'Bandara Jeddah ke hotel Madinah', en: 'Jeddah Airport to Madinah hotel', r: [450,650,950,550,550,950] },
-  { k: 'mad_jed',   id: 'Hotel Madinah ke Bandara Jeddah', en: 'Madinah hotel to Jeddah Airport', r: [400,550,850,450,450,850] },
-  { k: 'mak_jed',   id: 'Hotel Makkah ke Bandara Jeddah', en: 'Makkah hotel to Jeddah Airport', r: [200,300,350,250,250,450] },
-  { k: 'madAp_mad', id: 'Bandara Madinah ke hotel Madinah', en: 'Madinah Airport to Madinah hotel', r: [200,300,300,250,250,450] },
-  { k: 'mad_madAp', id: 'Hotel Madinah ke Bandara Madinah', en: 'Madinah hotel to Madinah Airport', r: [130,200,250,150,150,350] },
-  { k: 'mak_mad',   id: 'Hotel Makkah ke hotel Madinah', en: 'Makkah hotel to Madinah hotel', r: [400,550,850,450,450,850] },
-  { k: 'mad_mak',   id: 'Hotel Madinah ke hotel Makkah', en: 'Madinah hotel to Makkah hotel', r: [400,550,850,450,450,850] },
-  { k: 'zMak',      id: 'Ziarah Makkah', en: 'Makkah ziyarah', r: [250,350,400,300,300,500] },
-  { k: 'zMad',      id: 'Ziarah Madinah', en: 'Madinah ziyarah', r: [200,300,350,250,250,450] },
+  { k: 'jed_jedH',  id: 'Bandara Jeddah ke hotel Jeddah', en: 'Jeddah Airport to Jeddah hotel', r: [180,280,300,200,200,400] },
+  { k: 'jed_mak',   id: 'Bandara Jeddah ke hotel Makkah', en: 'Jeddah Airport to Makkah hotel', r: [240,400,400,300,300,600] },
+  { k: 'jed_mad',   id: 'Bandara Jeddah ke hotel Madinah', en: 'Jeddah Airport to Madinah hotel', r: [580,750,900,650,650,950] },
+  { k: 'mad_jed',   id: 'Hotel Madinah ke Bandara Jeddah', en: 'Madinah hotel to Jeddah Airport', r: [580,750,900,650,650,850] },
+  { k: 'mak_jed',   id: 'Hotel Makkah ke Bandara Jeddah', en: 'Makkah hotel to Jeddah Airport', r: [240,400,400,300,300,450] },
+  { k: 'madAp_mad', id: 'Bandara Madinah ke hotel Madinah', en: 'Madinah Airport to Madinah hotel', r: [150,300,275,225,225,450] },
+  { k: 'mad_madAp', id: 'Hotel Madinah ke Bandara Madinah', en: 'Madinah hotel to Madinah Airport', r: [150,300,275,225,225,350] },
+  { k: 'mak_mad',   id: 'Hotel Makkah ke hotel Madinah', en: 'Makkah hotel to Madinah hotel', r: [580,750,900,650,650,850] },
+  { k: 'mad_mak',   id: 'Hotel Madinah ke hotel Makkah', en: 'Madinah hotel to Makkah hotel', r: [580,750,900,650,650,850] },
+  { k: 'zMak',      id: 'Ziarah Makkah', en: 'Makkah ziyarah', r: [280,350,350,300,300,500] },
+  { k: 'zMad',      id: 'Ziarah Madinah', en: 'Madinah ziyarah', r: [280,350,350,300,300,450] },
   { k: 'mak_taif',  id: 'Makkah ke Thaif, pulang-pergi', en: 'Makkah to Taif, return', r: [500,650,950,550,550,950] },
   { k: 'jed_taif',  id: 'Jeddah ke Thaif, pulang-pergi', en: 'Jeddah to Taif, return', r: [500,650,950,550,550,950] },
-  { k: 'mak_st',    id: 'Hotel Makkah ke stasiun kereta', en: 'Makkah hotel to train station', r: [150,200,250,150,150,350] },
-  { k: 'mad_st',    id: 'Hotel Madinah ke stasiun kereta', en: 'Madinah hotel to train station', r: [150,200,250,150,150,350] }
+  { k: 'mak_st',    id: 'Hotel Makkah ke stasiun kereta', en: 'Makkah hotel to train station', r: [150,250,280,220,220,350] },
+  { k: 'mad_st',    id: 'Hotel Madinah ke stasiun kereta', en: 'Madinah hotel to train station', r: [150,250,280,220,220,350] }
 ];
