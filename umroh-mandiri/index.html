@@ -101,32 +101,46 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 .hbar{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line)}
 .hbar .tt{box-shadow:none;margin-bottom:-1px}
 .hbar .tt button{flex:0 0 auto;padding-bottom:18px}
-.hbar select{width:auto;font-size:14px;border:0;padding:6px 22px 14px 0;color:#4c4c50}
-.hgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.hc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 28px 24px;display:flex;flex-direction:column;min-height:300px}
-.hc-top{display:flex;justify-content:space-between;gap:12px}
-.hc-top span+span{font-size:13px;color:#4c4c50}
-.hc h3{font-size:clamp(22px,1.9vw,27px);letter-spacing:-.03em;margin:34px 0 6px;line-height:1.15}
-.hc .meal{font-size:14px;color:var(--muted);margin:0}
-.hc .from{margin-top:auto;padding-top:26px}
-.hc .from b{font-size:24px;font-weight:500;letter-spacing:-.03em}
-.hc .from span{font-size:13px;color:var(--muted)}
-.hc .from em{display:block;font-style:normal;font-size:13px;color:#4c4c50}
-.hc .note{font-size:13px;color:var(--gold2);margin:10px 0 0}
-.hc .act{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-size:14px}
-.hc .act button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
-.hc .act button:hover{color:var(--gold2)}
-.hc .act .use{color:var(--ink)}
-.hc .act .more{color:#707076}
-.hc table{width:100%;border-collapse:collapse;font-size:13px;margin-top:18px}
-.hc th{font-weight:400;color:var(--muted);text-align:right;padding:6px 0 6px 8px;font-size:12px}
-.hc th:first-child{text-align:left;padding-left:0}
-.hc td{padding:7px 0 7px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
-.hc td:first-child{text-align:left;padding-left:0;white-space:normal}
-.hc td small{display:block;color:var(--muted);font-size:13px}
-.hc tr.sea td{border-top:0;padding:14px 0 2px;color:var(--gold2);font-size:13px;text-align:left}
-.hc .tbl{display:none}
-.hc.open .tbl{display:block}
+.hgr{margin:0;padding:44px 0 6px;font-size:15px;font-weight:500;color:#707076}
+.hr{border-bottom:1px solid var(--line)}
+.hr-h{display:grid;grid-template-columns:1fr auto 20px;gap:14px 28px;align-items:baseline;width:100%;padding:26px 0 24px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.hr-n{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.035em;line-height:1.1}
+.hr-p{font-size:14px;color:var(--muted);white-space:nowrap}
+.hr-p b{font-size:18px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.hr-x{position:relative;width:14px;height:14px;align-self:center;justify-self:end}
+.hr-x:before,.hr-x:after{content:"";position:absolute;left:0;right:0;top:6px;height:1.5px;background:currentColor;transition:transform .3s}
+.hr-x:after{transform:rotate(90deg)}.hr.open .hr-x:after{transform:none}
+.hr-l{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:14px;color:#4c4c50}
+.hr-l i{position:relative;flex:0 1 auto;height:1.5px;background:#b9b9be;transition:background .3s}
+.hr-l i:before,.hr-l i:after{content:"";position:absolute;top:50%;border-radius:50%;transition:background .3s,transform .3s}
+.hr-l i:before{left:0;width:5px;height:5px;margin-top:-2.5px;background:#b9b9be}
+.hr-l i:after{right:0;width:11px;height:11px;margin-top:-5.5px;background:var(--ink)}
+.hr-l em{font-style:normal;white-space:nowrap}
+.hr-h:hover .hr-l i,.hr.open .hr-l i,.hr-h:hover .hr-l i:before,.hr.open .hr-l i:before{background:#e9ae72}
+.hr-h:hover .hr-l i:after{transform:scale(1.25)}
+.hr-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;padding:8px 0 48px;animation:hrb .45s ease}
+@keyframes hrb{from{opacity:0;transform:translateY(-8px)}}
+.hrooms{list-style:none;margin:20px 0 0;padding:0}
+.hrooms li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hrooms b{font-weight:500;font-size:18px;letter-spacing:-.02em}
+.hrooms small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.hrooms li>span:last-child{text-align:right}
+.hr-i{margin:16px 0 0;font-size:14px;line-height:1.55;color:#4c4c50}
+.hr-a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px;font-size:15px}
+.hr-a button{border:0;border-radius:999px;background:var(--deep);color:#fff;font:inherit;font-weight:500;padding:14px 22px;cursor:pointer}
+.hr-a button:hover{background:#46464a}
+.hr-a a{color:var(--ink)}
+.hmap{position:relative;height:460px;overflow:hidden;background:#ececee;border-radius:14px}
+.hmap svg{position:absolute;inset:0;width:100%;height:100%}
+.hmap path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hmap .hj,.hmap .hJ{vector-effect:non-scaling-stroke}
+.hmap .hj{stroke:#fff;stroke-width:1.6}.hmap .hJ{stroke:#fff;stroke-width:4}
+.hmap.jauh .hj{stroke-width:1}.hmap.jauh .hJ{stroke-width:2}
+.hmap .hbg{fill:#dadadd}.hmap .hpl{fill:#fff}.hmap .hms{fill:#c3c3c8;fill-rule:evenodd}
+.hmap .hr0{stroke:#fff;stroke-width:calc(var(--u)*9)}.hmap .hr1{stroke:#e9ae72;stroke-width:calc(var(--u)*4)}
+.hmap circle{fill:#fff;stroke:var(--ink);stroke-width:calc(var(--u)*3)}
+.hmap .mk{opacity:1}
+.hcap{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .empty{padding:40px 0;color:var(--muted)}
 
 /* TRANSPORT */
@@ -187,6 +201,8 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
 .mk.to b{background:var(--deep);color:#ffffff}
 .mk.zp i{width:24px;height:24px;margin:-12px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font:500 12px/21px Geist,system-ui,sans-serif;text-align:center}.mk.zp b{color:var(--ink);font-weight:500;transform:translate(-50%,16px);text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}.mk.zp.up b{transform:translate(-50%,calc(-100% - 15px))}
 .mk.zp.kiri b{transform:translate(calc(-100% - 18px),-50%)}
+@media(max-width:900px){.hr-b{grid-template-columns:1fr;gap:26px;padding-bottom:36px}.hr-m{order:-1}.hmap{height:330px}}
+@media(max-width:560px){.hgr{padding-top:34px}.hr-h{grid-template-columns:1fr 14px;gap:8px 16px;padding:22px 0}.hr-n{grid-column:1}.hr-x{grid-column:2;grid-row:1}.hr-p{grid-column:1/-1;grid-row:2}.hr-l{margin-top:6px}}
 .mk.laut i{display:none}.mk.laut b{font-size:12px;color:#9a9aa0}
 .alltar{margin-top:8px}
 .alltar summary{cursor:pointer;display:inline-block;padding:10px 0;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold2)}
@@ -211,7 +227,6 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
   .mbar>span:last-child{color:var(--gold)}
   .cgrid{grid-template-columns:1fr}
   .res{position:static}
-  .hgrid{grid-template-columns:repeat(2,1fr)}
   .head .grid,.sh{grid-template-columns:1fr;gap:24px}
 }
 @media(max-width:640px){
@@ -223,8 +238,6 @@ input[type=date]:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
   .row+.row,.row+.f,.f+.row,.row+.chk{margin-top:30px}
   .grp h3{margin-bottom:28px}
   .res{padding:26px 22px}
-  .hgrid{grid-template-columns:1fr}
-  .hc{min-height:0}
   .hotels,.trans{padding:88px 0}
   .calc{padding-bottom:88px}
 }
@@ -316,13 +329,12 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{color:inherit!important}
   <div class="wrap">
     <div class="sh">
       <div><span class="eyebrow" data-i="hl_eb">Daftar Hotel</span><h2 data-ih="hl_h2">Makkah &amp; Madinah, <em>harga per musim.</em></h2></div>
-      <p data-i="hl_p">Harga per kamar per malam dalam riyal, sudah termasuk pajak. Klik "Harga per musim" buat lihat semua periode, atau langsung hitung pakai hotel itu.</p>
+      <p data-i="hl_p">Harga per kamar per malam dalam riyal, sudah termasuk pajak. Diurutin dari yang paling dekat ke masjid. Klik hotelnya buat lihat rute, tipe kamar, dan harga per tanggal.</p>
     </div>
     <div class="hbar">
-      <div class="tt" id="hf"><button type="button" data-v="all" class="on"><span data-i="t_all">Semua</span> <small></small></button><button type="button" data-v="mak">Makkah <small></small></button><button type="button" data-v="mad">Madinah <small></small></button></div>
-      <select id="hs" aria-label="Urutkan"><option value="price" data-i="s_price">Termurah</option><option value="dist" data-i="s_dist">Terdekat ke masjid</option><option value="az" data-i="s_az">Nama A–Z</option></select>
+      <div class="tt" id="hf"><button type="button" data-v="mak" class="on">Makkah <small></small></button><button type="button" data-v="mad">Madinah <small></small></button></div>
     </div>
-    <div class="hgrid" id="hg"></div>
+    <div id="hg"></div>
     <p class="tnote" data-i="hl_n"></p>
   </div>
 </section>
@@ -374,8 +386,8 @@ var T={
   f_room:'Tipe kamar',f_room_h:'Makin banyak orang per kamar, makin murah per orang.',f_hmak:'Hotel di Makkah',f_hmad:'Hotel di Madinah',g3:'Transportasi',f_veh:'Kendaraan',f_in:'Bandara kedatangan',f_out:'Bandara kepulangan',
   f_xtra:'Tambahan jam per mobil',h_jam:'Tiap pemakaian mobil dihitung 2,5 jam. Lebih dari itu ada biaya per jam sesuai mobilnya. Jemput di bandara Madinah ada parkir SAR 90 per mobil.',h_train:'Makkah ke Madinah dihitung pakai mobil. Mau naik kereta cepat Haramain? Bisa, kabari admin waktu chat.',c_zmak:'Ziarah Makkah',c_zmad:'Ziarah Madinah',c_taif:'Thaif dari Makkah',g4:'Layanan lain',c_visa:'Visa umroh',c_sisko:'Siskopatuh',c_hand:'Handling bandara & hotel',c_mut:'Mutowif pendamping',
   h_air:'Tiket pesawat belum masuk hitungan. Kalau mau dicarikan, bilang aja waktu chat.',r_l:'Estimasi total',r_cta:'Kirim rincian ke WhatsApp',m_see:'Lihat rincian ↓',
-  hl_eb:'Daftar Hotel',hl_h2:'Makkah & Madinah, <em>harga per musim.</em>',hl_p:'Harga per kamar per malam dalam riyal, sudah termasuk pajak. Klik "Harga per musim" buat lihat semua periode, atau langsung hitung pakai hotel itu.',
-  t_all:'Semua',s_price:'Termurah',s_dist:'Terdekat ke masjid',s_az:'Nama A–Z',tr_eb:'Transportasi',tr_h2:'Armada pribadi, <em>harga per kendaraan.</em>',
+  hg1:'Paling dekat',hg2:'Masih bisa jalan kaki',hg3:'Paling hemat, naik kendaraan',h_from:'mulai',h_nt:'/ malam',h_per:'Tanggal menginap',h_ppl:'{n} orang per kamar',h_room:'per kamar per malam',h_pk:'per kamar, paket {n} malam',h_ask:'Tanya admin →',h_kira:'Rute perkiraan lewat pintu hotel yang ke arah masjid.',h_cap:'Garis rute cuma gambaran, jaraknya dari Google Maps.',h_capm:'Garis rute cuma gambaran, jalan aslinya bisa lebih muter karena satu arah atau penutupan jalan. Jaraknya dari Google Maps.',h_cr:'Peta © OpenStreetMap, Overture Maps.',h_err:'Petanya belum kebuka. Coba tutup lalu buka lagi hotelnya.',hl_eb:'Daftar Hotel',hl_h2:'Makkah & Madinah, <em>harga per musim.</em>',hl_p:'Harga per kamar per malam dalam riyal, sudah termasuk pajak. Diurutin dari yang paling dekat ke masjid. Klik hotelnya buat lihat rute, tipe kamar, dan harga per tanggal.',
+  tr_eb:'Transportasi',tr_h2:'Armada pribadi, <em>harga per kendaraan.</em>',
   tr_p:'Satu kendaraan khusus rombongan kamu, dalam riyal, untuk 2,5 jam tiap pemakaian. Kapasitas dihitung per kursi, bagasi besar bisa nambah kebutuhan kendaraan.',
   tk_t1:'Antar jemput',tk_t2:'Ziarah & jalan-jalan',tk_from:'Dari',tk_to:'Ke',tk_lim:'Harga untuk 2,5 jam. Lewat dari itu, tambah SAR {x} per jam.',tk_from0:'Mulai',tk_zinfo:'Berangkat dari hotel, keliling, terus balik lagi ke hotel.',tk_tai:'Pulang-pergi dari hotel Makkah. Jalannya aja biasanya lewat 2,5 jam, jadi siapin buat tambahan jam. Dari Jeddah harganya sama.',
   tr_who:'Berapa orang?',tr_all:'Lihat semua tarif',tr_car:'per mobil',tr_park:'Jemput di bandara, tambah parkir SAR {x} per mobil.',tr_vip:'GMC muat sampai 7 orang.',tr_ask:'Tanya admin soal rute ini →',tr_wa:'Assalamualaikum, mau tanya transportasi {r} pakai {v} (SAR {p}).',
@@ -389,10 +401,10 @@ var T={
   disc:function(k){return 'Estimasi, bukan harga final. Kurs acuan Rp '+fmt(k.sar)+'/SAR dan Rp '+fmt(k.usd)+'/USD ('+k.tanggal+'). Ketersediaan kamar dan harga dikonfirmasi admin sebelum pembayaran. Tiket pesawat belum termasuk.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Harga hotel untuk tanggal ini belum keluar. Data kami saat ini sampai 22 April 2027 (Makkah) dan 8 April 2027 (Madinah).',
-  from:'Mulai',perNight:'/kamar/malam',kaki:' jalan kaki',hl_n:'Jarak kira-kira dari Google Maps. Makkah diukur ke King Abdulaziz Gate di Masjidil Haram, Madinah ke tepi pelataran payung Masjid Nabawi.',more:'Harga per musim',less:'Tutup',use:'Hitung dengan hotel ini →',
-  reg:'Reguler',ram:'Ramadan',sya:'Syawal',pkg:function(n){return 'Paket '+n+' malam'},flat:'harga sama semua tipe',meal:{FB:'Full board',RO:'Room only',IS:'Iftar & sahur'},
+  hl_n:'Jarak kira-kira dari Google Maps. Makkah diukur ke King Abdulaziz Gate di Masjidil Haram, Madinah ke tepi pelataran payung Masjid Nabawi.',use:'Hitung dengan hotel ini →',
+  reg:'Reguler',ram:'Ramadan',sya:'Syawal',pkg:function(n){return 'Paket '+n+' malam'},meal:{FB:'Full board',RO:'Room only',IS:'Iftar & sahur'},
   per:'Periode',kurs:function(k){return 'Kurs acuan Rp '+fmt(k.sar)+'/SAR · Rp '+fmt(k.usd)+'/USD · '+k.tanggal},
-  route:'Rute',none:'Gak ada hotel yang cocok.',
+  route:'Rute',
   wa_hi:'Halo Jejak Kelana Bhumi, saya sudah hitung di kalkulator umroh mandiri. Mohon dicek harga final dan ketersediaannya:',
   wa_gen:'Halo Jejak Kelana Bhumi, saya mau tanya soal umroh mandiri.',wa_hotel:function(h){return 'Halo Jejak Kelana Bhumi, saya mau tanya ketersediaan hotel '+h+'.'}},
  en:{n_umroh:'Umrah',n_calc:'Calculator',n_hotel:'Hotels',n_trans:'Transport',n_about:'About',eb:'Self-guided Umrah',h1:'Do the math yourself, <em>no guesswork.</em>',
@@ -401,8 +413,8 @@ var T={
   f_room:'Room type',f_room_h:'More people per room means a lower cost per person.',f_hmak:'Hotel in Makkah',f_hmad:'Hotel in Madinah',g3:'Transport',f_veh:'Vehicle',f_in:'Arrival airport',f_out:'Departure airport',
   f_xtra:'Extra hours per car',h_jam:'Each car booking covers 2.5 hours. Beyond that, an hourly rate applies per vehicle. Pick-up at Madinah Airport adds SAR 90 parking per car.',h_train:'Makkah to Madinah is calculated by car. Prefer the Haramain high-speed train? It is available, just tell us on chat.',c_zmak:'Makkah ziyarah',c_zmad:'Madinah ziyarah',c_taif:'Taif from Makkah',g4:'Other services',c_visa:'Umrah visa',c_sisko:'Siskopatuh',c_hand:'Airport & hotel handling',c_mut:'Mutawwif guide',
   h_air:'Flights are not included. Ask us when you chat if you want us to find tickets.',r_l:'Estimated total',r_cta:'Send the breakdown on WhatsApp',m_see:'See breakdown ↓',
-  hl_eb:'Hotel List',hl_h2:'Makkah & Madinah, <em>priced by season.</em>',hl_p:'Prices per room per night in riyal, taxes included. Open "Seasonal prices" to see every period, or calculate with that hotel right away.',
-  t_all:'All',s_price:'Lowest price',s_dist:'Closest to the mosque',s_az:'Name A–Z',tr_eb:'Transport',tr_h2:'Private vehicles, <em>priced per vehicle.</em>',
+  hg1:'Closest',hg2:'Still walkable',hg3:'Best value, by vehicle',h_from:'from',h_nt:'/ night',h_per:'Dates of stay',h_ppl:'{n} guests per room',h_room:'per room per night',h_pk:'per room, {n}-night package',h_ask:'Ask us →',h_kira:'Estimated route through the hotel door facing the mosque.',h_cap:'The route line is illustrative; the distance is from Google Maps.',h_capm:'The route line is illustrative and the actual drive can be longer because of one-way streets and closures; the distance is from Google Maps.',h_cr:'Map © OpenStreetMap, Overture Maps.',h_err:'The map did not load. Close the hotel and open it again.',hl_eb:'Hotel List',hl_h2:'Makkah & Madinah, <em>priced by season.</em>',hl_p:'Prices per room per night in riyal, taxes included. Sorted by distance to the mosque. Open a hotel to see the route, room types and prices by date.',
+  tr_eb:'Transport',tr_h2:'Private vehicles, <em>priced per vehicle.</em>',
   tr_p:'One vehicle just for your group, in riyal, covering 2.5 hours per booking. Capacity is by seat; large luggage may need an extra vehicle.',
   tk_t1:'Transfers',tk_t2:'Ziyarah & outings',tk_from:'From',tk_to:'To',tk_lim:'Price covers 2.5 hours. After that, add SAR {x} per hour.',tk_from0:'From',tk_zinfo:'Leaves from your hotel, does the round, and brings you back.',tk_tai:'Return trip from your Makkah hotel. The drive alone usually takes more than 2.5 hours, so allow for extra hours. Same price from Jeddah.',
   tr_who:'How many people?',tr_all:'See all rates',tr_car:'per vehicle',tr_park:'Airport pick-up adds SAR {x} parking per vehicle.',tr_vip:'The GMC seats up to 7.',tr_ask:'Ask us about this route →',tr_wa:'Assalamualaikum, I would like to ask about transport {r} by {v} (SAR {p}).',
@@ -415,10 +427,10 @@ var T={
   disc:function(k){return 'Estimate only, not a final price. Reference rate IDR '+fmt(k.sar)+'/SAR and IDR '+fmt(k.usd)+'/USD ('+k.tanggal+'). Room availability and prices are confirmed before payment. Flights not included.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Hotel prices for these dates are not out yet. Our current rates run to 22 April 2027 (Makkah) and 8 April 2027 (Madinah).',
-  from:'From',perNight:'/room/night',kaki:' on foot',hl_n:'Approximate distances from Google Maps. Makkah is measured to King Abdulaziz Gate at Masjid al-Haram, Madinah to the edge of the umbrella courtyard at Masjid an-Nabawi.',more:'Seasonal prices',less:'Close',use:'Calculate with this hotel →',
-  reg:'Regular',ram:'Ramadan',sya:'Syawal',pkg:function(n){return n+'-night package'},flat:'same price for all room types',meal:{FB:'Full board',RO:'Room only',IS:'Iftar & suhoor'},
+  hl_n:'Approximate distances from Google Maps. Makkah is measured to King Abdulaziz Gate at Masjid al-Haram, Madinah to the edge of the umbrella courtyard at Masjid an-Nabawi.',use:'Calculate with this hotel →',
+  reg:'Regular',ram:'Ramadan',sya:'Syawal',pkg:function(n){return n+'-night package'},meal:{FB:'Full board',RO:'Room only',IS:'Iftar & suhoor'},
   per:'Period',kurs:function(k){return 'Reference rate IDR '+fmt(k.sar)+'/SAR · IDR '+fmt(k.usd)+'/USD · '+k.tanggal},
-  route:'Route',none:'No matching hotels.',
+  route:'Route',
   wa_hi:'Hi Jejak Kelana Bhumi, I used your self-guided umrah calculator. Please confirm the final price and availability:',
   wa_gen:'Hi Jejak Kelana Bhumi, I\'d like to ask about a self-guided umrah.',wa_hotel:function(h){return 'Hi Jejak Kelana Bhumi, I\'d like to check availability at '+h+'.'}}
 };
@@ -430,9 +442,7 @@ var MON={id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','
 function dstr(d,y){var x=new Date(d*864e5);return x.getUTCDate()+' '+MON[LANG][x.getUTCMonth()]+(y?' '+x.getUTCFullYear():'')}
 var K=JKB_KURS,H=JKB_HOTEL,V=JKB_KENDARAAN,R=JKBHitung.R;
 H.forEach(function(h){
-  h.min=Math.min.apply(null,h.P.filter(function(p){return !p.pk}).map(function(p){return p.r[0]}));
-  h.flat=h.P.every(function(p){return p.r[0]===p.r[2]});
-  h.meals=h.P.map(function(p){return p.m}).filter(function(m,i,a){return a.indexOf(m)===i})});
+  h.min=Math.min.apply(null,h.P.filter(function(p){return !p.pk}).map(function(p){return p.r[0]}))});
 /* Starex dan Staria tarifnya sama persis, jadi ditampilkan sebagai satu pilihan */
 var VU=V.filter(function(v){return v.k!=='starex'});
 
@@ -523,33 +533,73 @@ function calc(){
 }
 
 /* HOTEL LIST */
-var HF='all';
+/* baris per hotel, urut jarak. Satu yang kebuka, petanya satu dan pindah ke hotel yang kebuka */
+var HF='mak',HO=null,HP={},HG={mak:[1000,1e9],mad:[400,1e9]};
 function sea(p){return p.s>=SYA?'sya':p.s>=RAM?'ram':'reg'}
-function card(h){
-  var rows='',cur='';
-  h.P.forEach(function(p){var s=sea(p);if(s!==cur){cur=s;rows+='<tr class="sea"><td colspan="4">'+t(s)+'</td></tr>'}
-    var lab=dstr(p.s)+' – '+dstr(p.e)+'<small>'+t('meal')[p.m]+(p.pk?' · '+t('pkg')(p.pk):'')+'</small>';
-    rows+=h.flat?'<tr><td>'+lab+'</td><td colspan="3">'+fmt(p.r[0])+'</td></tr>':'<tr><td>'+lab+'</td><td>'+fmt(p.r[0])+'</td><td>'+fmt(p.r[1])+'</td><td>'+fmt(p.r[2])+'</td></tr>'});
-  var head=h.flat?'<tr><th>'+t('per')+'</th><th colspan="3">SAR</th></tr>':'<tr><th>'+t('per')+'</th><th>Double</th><th>Triple</th><th>Quad</th></tr>';
-  var meals=h.meals.map(function(m){return t('meal')[m]}).join(' · ');
-  return'<article class="hc" data-id="'+h.id+'"><div class="hc-top"><span class="lbl">'+(h.kota==='mak'?'Makkah':'Madinah')+'</span>'+(h.jarak?'<span>'+JKBHitung.jarak(h,LANG==='en')+(h.mobil?'':t('kaki'))+'</span>':'')+'</div>'+
-   '<h3>'+h.nama+'</h3><p class="meal">'+meals+(h.flat?' · '+t('flat'):'')+'</p>'+(h.catatan?'<p class="note">'+h.catatan[LANG]+'</p>':'')+
-   '<div class="from"><span>'+t('from')+' </span><b class="num">SAR '+fmt(h.min)+'</b><span> '+t('perNight')+'</span><em class="num">≈ '+rp(h.min*K.sar)+'</em></div>'+
-   '<div class="tbl"><table class="num">'+head+rows+'</table></div>'+
-   '<div class="act"><button class="use" type="button">'+t('use')+'</button><button class="more" type="button">'+t('more')+'</button></div></article>'}
+function hBy(id){return H.filter(function(h){return h.id===id})[0]}
+function jrk(h){return JKBHitung.jarak({jarak:h.jarak},LANG==='en')}
+/* periode awal: yang kena tanggal check-in di kalkulator */
+function hPer(h){if(HP[h.id]==null){var d=$('arr').value?D($('arr').value):0;if(S.first!==h.kota)d+=h.kota==='mak'?S.nMad:S.nMak;
+  var i=h.P.findIndex(function(p){return!p.pk&&p.s<=d&&d<p.e});HP[h.id]=Math.max(0,i)}return HP[h.id]}
+function hKamar(h){var p=h.P[hPer(h)],sat=p.pk?t('h_pk').replace('{n}',p.pk):t('h_room');
+  return['Double','Triple','Quad'].map(function(n,i){return'<li><span><b>'+n+'</b><small>'+t('h_ppl').replace('{n}',i+2)+'</small></span><span class="num"><b>SAR '+fmt(p.r[i])+'</b><small>± Rp '+fmt(p.r[i]*K.sar)+'</small></span></li>'}).join('')+
+   '</ul><p class="hr-i">'+t('meal')[p.m]+', '+sat+'.'+(h.catatan?' '+h.catatan[LANG]:'')+'</p>'}
+function hIsi(h){var c='',o='';h.P.forEach(function(p,i){var s=sea(p);if(s!==c){o+=(c?'</optgroup>':'')+'<optgroup label="'+t(s)+'">';c=s}
+   o+='<option value="'+i+'"'+(i===hPer(h)?' selected':'')+'>'+dstr(p.s)+' – '+dstr(p.e)+(p.pk?', '+t('pkg')(p.pk).toLowerCase():'')+'</option>'});
+  return'<div class="hr-b" id="hb-'+h.id+'"><div><label class="f"><span>'+t('h_per')+'</span><select class="hper">'+o+'</optgroup></select></label><div class="hk"><ul class="hrooms num">'+hKamar(h)+'</div>'+
+   '<div class="hr-a"><button class="use" type="button">'+t('use')+'</button><a target="_blank" rel="noopener" href="'+WA(t('wa_hotel')(h.nama))+'">'+t('h_ask')+'</a></div></div>'+
+   '<div class="hr-m"><p class="hcap">'+(h.id==='emaar-royal'?t('h_kira')+' ':'')+t(h.mobil?'h_capm':'h_cap')+' '+t('h_cr')+'</p></div></div>'}
 function renderHotels(){
-  var srt=$('hs').value,l=H.filter(function(h){return HF==='all'||h.kota===HF}).slice();
-  l.sort(srt==='az'?function(a,b){return a.nama.localeCompare(b.nama)}:srt==='dist'?function(a,b){return(a.jarak||9e9)-(b.jarak||9e9)||a.min-b.min}:function(a,b){return a.min-b.min});
-  $('hg').innerHTML=l.length?l.map(card).join(''):'<p class="empty">'+t('none')+'</p>';
-  var n={all:H.length,mak:0,mad:0};H.forEach(function(h){n[h.kota]++});
-  document.querySelectorAll('#hf button').forEach(function(b){b.querySelector('small').textContent=n[b.dataset.v]})}
-$('hf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;HF=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderHotels()});
-$('hs').addEventListener('change',renderHotels);
-$('hg').addEventListener('click',function(e){var c=e.target.closest('.hc');if(!c)return;
-  if(e.target.closest('.more')){c.classList.toggle('open');e.target.closest('.more').textContent=c.classList.contains('open')?t('less'):t('more')}
-  if(e.target.closest('.use')){var h=H.filter(function(x){return x.id===c.dataset.id})[0];
+  var l=H.filter(function(h){return h.kota===HF}).sort(function(a,b){return(a.mobil?1:0)-(b.mobil?1:0)||a.jarak-b.jarak||a.min-b.min}),g0=0,
+   mx=function(m){return Math.max.apply(null,l.filter(function(h){return!!h.mobil===m}).map(function(h){return h.jarak}))},mk0=mx(false),mb0=mx(true);
+  $('hg').innerHTML=l.map(function(h){var g=h.mobil?3:h.jarak<HG[HF][0]?1:2,op=h.id===HO,w=(h.jarak/(h.mobil?mb0:mk0)*72).toFixed(1),
+    r=(g!==g0?'<h3 class="hgr">'+t('hg'+g)+'</h3>':'')+'<article class="hr'+(op?' open':'')+'" data-id="'+h.id+'"><button class="hr-h" type="button" aria-expanded="'+op+'"><span class="hr-n">'+h.nama+'</span><span class="hr-p num">'+t('h_from')+' <b>SAR '+fmt(h.min)+'</b> '+t('h_nt')+'</span><span class="hr-x"></span><span class="hr-l num"><i style="width:'+w+'%"></i><em>'+jrk(h)+'</em></span></button>'+(op?hIsi(h):'')+'</article>';
+    g0=g;return r}).join('');
+  document.querySelectorAll('#hf button').forEach(function(b){b.querySelector('small').textContent=H.filter(function(h){return h.kota===b.dataset.v}).length});
+  if(HO)petaHotel(hBy(HO))}
+$('hf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.v===HF)return;HF=b.dataset.v;HO=null;tab(this,b);renderHotels()});
+$('hg').addEventListener('change',function(e){if(!e.target.classList.contains('hper'))return;var h=hBy(HO);HP[h.id]=+e.target.value;this.querySelector('.hk').innerHTML='<ul class="hrooms num">'+hKamar(h)});
+$('hg').addEventListener('click',function(e){var c=e.target.closest('.hr'),h;if(!c)return;h=hBy(c.dataset.id);
+  if(e.target.closest('.hr-h')){var y=c.getBoundingClientRect().top;HO=HO===h.id?null:h.id;
+    this.querySelectorAll('.hr.open').forEach(function(x){x.classList.remove('open');x.querySelector('.hr-h').setAttribute('aria-expanded','false');x.querySelector('.hr-b').remove()});
+    if(HO){c.classList.add('open');c.querySelector('.hr-h').setAttribute('aria-expanded','true');c.insertAdjacentHTML('beforeend',hIsi(h));petaHotel(h)}
+    /* yang di atasnya ketutup: baris yang diklik jangan loncat */
+    window.scrollBy({top:c.getBoundingClientRect().top-y,behavior:'instant'})}
+  if(e.target.closest('.use')){
     if(h.kota==='mak'){S.hMak=h.id;if(!S.nMak){S.nMak=4;document.querySelector('[data-k=nMak] output').textContent=4}}else{S.hMad=h.id;if(!S.nMad){S.nMad=3;document.querySelector('[data-k=nMad] output').textContent=3}}
     calc();$('kalkulator').scrollIntoView({behavior:'smooth'})}});
+
+/* peta hotel ke masjid. Datanya (peta-hotel.js) baru dimuat saat hotel pertama dibuka */
+var hm=document.createElement('div'),hmA='',hmR=0,hmT=0,hmLoad=0;hm.className='hmap';hm.setAttribute('aria-hidden','true');
+function petaHotel(h){
+  var m=$('hg').querySelector('.hr-m');if(!m)return;m.insertBefore(hm,m.firstChild);
+  if(window.JKB_PETA_HOTEL){gbrHotel(h);return}
+  if(hmLoad)return;hmLoad=1;
+  var s=document.createElement('script');s.src='peta-hotel.js';s.onload=function(){if(HO)gbrHotel(hBy(HO))};
+  s.onerror=function(){hmLoad=0;s.remove();var c=$('hg').querySelector('.hcap');if(c)c.textContent=t('h_err')};document.head.appendChild(s)}
+/* Madinah: rutenya berhenti di tepi pelataran, jadi bangunan masjidnya ikut dimasukin ke layar */
+function luas(b,k){return k!=='mad'?b:{x:b.x,y:b.y,width:Math.max(b.x+b.width,-120)-b.x,height:Math.max(b.y+b.height,-90)-b.y}}
+function gbrHotel(h){
+  var k=h.mobil?'jauh':h.kota,q=JKB_PETA_HOTEL[k],W=hm.clientWidth,Hh=hm.clientHeight;if(!W)return;
+  if(hmA!==k){hmA=k;hm.className='hmap '+k;
+    hm.innerHTML='<svg><path class="hpl" d="'+(q.p||'')+'"/><path class="hj" d="'+q.j+'"/><path class="hJ" d="'+q.J+'"/><path class="hbg" d="'+(q.b||'')+'"/><path class="hms" d="'+q.m+'"/></svg><svg><path class="hr0"/><path class="hr1"/><circle/></svg><div class="mk end"><i></i><b></b></div><div class="mk end to"><i></i><b></b></div>'}
+  var v=hm.querySelectorAll('svg'),a=hm.querySelector('.hr0'),r=hm.querySelector('.hr1'),c=hm.querySelector('circle'),M=hm.querySelectorAll('.mk');
+  a.setAttribute('d',q.h[h.id]);r.setAttribute('d',q.h[h.id]);
+  var b=luas(r.getBBox(),h.kota),L=r.getTotalLength(),p0=r.getPointAtLength(0),p1=r.getPointAtLength(L),px=W<460?70:110,py=74,
+   s=Math.max(b.width/(W-2*px),b.height/(Hh-2*py),.55),x0=b.x+b.width/2-W*s/2,y0=b.y+b.height/2-Hh*s/2;
+  v.forEach(function(e){e.setAttribute('viewBox',[x0,y0,W*s,Hh*s].join(' '));e.style.setProperty('--u',s+'px')});c.setAttribute('r',5.5*s);
+  [[p0,h.nama,p1],[p1,h.kota==='mak'?'Masjidil Haram':'Masjid Nabawi',p0]].forEach(function(o,i){
+    M[i].style.transform='translate('+((o[0].x-x0)/s).toFixed(1)+'px,'+((o[0].y-y0)/s).toFixed(1)+'px)';M[i].lastChild.textContent=o[1];
+    M[i].classList.toggle('up',o[0].y<o[2].y||(o[0].y===o[2].y&&!i))});
+  /* rute perkiraan digambar putus-putus */
+  var ds=h.id==='emaar-royal',T=h.mobil?2600:1500,t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  cancelAnimationFrame(hmR);
+  function gbr(n){var d=still?1:Math.max(0,Math.min(1,(n-t0-350)/T)),e=ease(d),z=e*L,p=r.getPointAtLength(L*e);
+    if(ds){var u='',w=0;while(w<z){u+=Math.min(9*s,z-w)+' '+9*s+' ';w+=18*s}r.style.strokeDasharray=u?u+'0 '+(L+20*s):'0 '+(L+20*s)}else r.style.strokeDasharray=z+' '+(L+20*s);
+    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);
+    if(d<1&&hm.isConnected)hmR=requestAnimationFrame(gbr)}
+  hmR=requestAnimationFrame(gbr)}
+var hmW=0;if('ResizeObserver' in window)new ResizeObserver(function(){var w=hm.clientWidth;if(w&&hmW&&w!==hmW&&HO&&window.JKB_PETA_HOTEL)gbrHotel(hBy(HO));if(w)hmW=w}).observe(hm);
 
 /* TRANSPORT: Dari/Ke, ziarah, peta rute + tabel lengkap */
 /* tujuan yang masuk akal per titik berangkat. k: kunci JKB_RUTE, g: garis di JKB_PETA, b: digambar terbalik */
