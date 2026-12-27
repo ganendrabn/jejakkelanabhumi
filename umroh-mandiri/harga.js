@@ -123,7 +123,7 @@ var JKB_KENDARAAN = [
   { k: 'gmc', nama: 'GMC', kursi: 7 }, { k: 'starex', nama: 'Staria / Starex', kursi: 7 },
   { k: 'staria', nama: 'Staria / Starex', kursi: 7 }, { k: 'coaster', nama: 'Coaster', kursi: 17 }
 ];
-/* Tarif: tabel 17 Sep 2026, sama untuk dua arah. Coaster dan Thaif gak ada di tabel itu, masih tarif lama.
+/* Tarif: tabel 17 Sep 2026, sama untuk dua arah. Coaster dan Thaif gak ada di tabel itu, pakai tarif lama, hitungan jamnya sama (Ganen, 27 Des 2026).
    urutan harga: car, hiace, gmc, starex, staria, coaster */
 var JKB_TAMBAHAN_JAM = [70,120,150,100,100,150];
 var JKB_RUTE = [
@@ -143,3 +143,21 @@ var JKB_RUTE = [
   { k: 'mak_st',    id: 'Hotel Makkah ke stasiun kereta', en: 'Makkah hotel to train station', r: [150,250,280,220,220,350] },
   { k: 'mad_st',    id: 'Hotel Madinah ke stasiun kereta', en: 'Madinah hotel to train station', r: [150,250,280,220,220,350] }
 ];
+
+/* Tempat ziarah per kota, urut sesuai jalurnya. Sudah dicek Ganen, 27 Des 2026.
+   Ganti, tambah, atau hapus baris di sini, daftar dan petanya ikut berubah.
+   p: [bujur, lintang]. Titik kebun kurma cuma kira-kira, karena kebunnya bisa beda-beda. */
+var JKB_ZIARAH = {
+  zMak: [
+    { id: ['Jabal Tsur', 'Gua tempat Nabi berlindung sebelum hijrah'], en: ['Jabal Thawr', 'The cave where the Prophet sheltered before the Hijrah'], p: [39.8497, 21.3772] },
+    { id: ['Arafah & Jabal Rahmah', 'Tempat wukuf waktu haji'], en: ['Arafat & Jabal Rahmah', 'Where pilgrims stand during Hajj'], p: [39.9841, 21.3549] },
+    { id: ['Muzdalifah & Mina', 'Dilewati dari mobil'], en: ['Muzdalifah & Mina', 'Seen from the car'], p: [39.9250, 21.3950] },
+    { id: ['Jabal Nur', 'Ada Gua Hira, tempat wahyu pertama turun'], en: ['Jabal al-Nour', 'Home of the Cave of Hira, where the first revelation came down'], p: [39.8592, 21.4575] }
+  ],
+  zMad: [
+    { id: ['Masjid Quba', 'Masjid pertama yang dibangun Nabi'], en: ['Quba Mosque', 'The first mosque built by the Prophet'], p: [39.6173, 24.4393] },
+    { id: ['Kebun kurma', 'Lihat kebunnya, sekalian belanja'], en: ['Date farm', 'See the farm and shop for dates'], p: [39.6330, 24.4300] },
+    { id: ['Jabal Uhud', 'Lokasi Perang Uhud dan makam Sayyidina Hamzah'], en: ['Mount Uhud', 'Site of the Battle of Uhud and the grave of Hamzah'], p: [39.6117, 24.5033] },
+    { id: ['Masjid Qiblatain', 'Tempat arah kiblat pindah ke Ka\'bah'], en: ['Qiblatain Mosque', 'Where the qibla changed to the Kaaba'], p: [39.5789, 24.4842] }
+  ]
+};
