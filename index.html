@@ -731,18 +731,12 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
 @media(prefers-reduced-motion:reduce){.lgm{-webkit-mask:none;mask:none}.lgm-t{animation:none;width:auto}.lgm-g{flex:1;flex-wrap:wrap;justify-content:center;gap:28px 44px;padding:0 22px}.lgm-g img{margin:0}.lgm-g+.lgm-g{display:none}}
 
 /* ===== v18: homepage baru ===== */
-.hx-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:500;letter-spacing:-.01em;transition:background .3s,color .3s}
-.hero .intro .hb{pointer-events:auto}.hero .intro.off .hb{pointer-events:none;visibility:hidden}
 .hero{--it:clamp(94px,12.5vh,150px)}.hero .intro{top:var(--it)}.hero .intro .eyebrow{margin-bottom:18px}.hero .intro p{margin-top:14px}
 @media(min-width:981px){.hero .intro h1{font-size:clamp(40px,min(4.8vw,7.4vh),76px)}}
-@media(max-width:640px){.hero .intro .hx-cta{flex-wrap:nowrap;gap:10px;padding:0 20px}}
 @media(max-width:640px) and (max-height:600px){.hero .intro p{display:none}}
-@media(max-width:380px){.hero .intro .hb{font-size:14px;padding:0 8px}}
-/* tombol di bawah peta, supaya petanya tetap besar */
-.hero .intro .hx-cta{position:absolute;left:0;right:0;top:calc(100vh - var(--it) - 90px);margin:0;padding:0 22px}
 .hero .cue{display:none}
-@supports(height:1svh){.hero .stage{height:100svh}.hero .intro .hx-cta{top:calc(100svh - var(--it) - 90px)}}
+@supports(height:1svh){.hero .stage{height:100svh}}
 .hb-o{box-shadow:inset 0 0 0 1px rgba(46,46,48,.3)}.hb-o:hover{background:var(--deep);color:#ffffff}
 .hb-d{background:var(--deep);color:#ffffff}.hb-d:hover{background:var(--gold2);color:#fff}
 .hb-g{background:#fff;color:var(--ink)}.hb-g:hover{background:#fff}
@@ -809,7 +803,6 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{font-family:inherit!important;font-style:normal
 @media(max-width:640px){
  .sdots{display:none}
  .hd{grid-template-columns:1fr;gap:14px}.hd h2{font-size:34px}.gn{display:none}
- .hx-cta{width:100%;margin-top:26px}.hx-cta .hb{flex:1 1 0;padding:0 14px;font-size:15px;white-space:nowrap}
  .pp-live{font-size:13px;padding:11px 14px}.pp-live>span:first-child{width:100%}
  .prod{padding-top:80px}.pp-img{border-radius:20px;height:260px}
  #pt sup{display:none}
@@ -856,7 +849,6 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{color:inherit!important}
       <div class="eyebrow" style="margin-left:auto;margin-right:auto" data-i="h_eye">Boutique Travel · PPIU Resmi</div>
       <h1 data-i="h_h1">Dari Indonesia,<br>ke Tanah Suci &amp; <em>penjuru dunia</em></h1>
       <p data-i="h_sub">Paket LA, umroh mandiri, sampai trip bareng keluarga. Kamu pilih caranya, kami yang urus.</p>
-      <div class="hx-cta"><a class="hb hb-d" href="#hitung" data-i="h_c1">Hitung biaya umroh</a><a class="hb hb-o" href="#umroh" data-i="h_c2">Lihat semua pilihan</a></div>
     </div>
     <div class="cue" id="cue" data-i="h_cue">Scroll</div>
     <div class="final" id="final">
@@ -1061,7 +1053,7 @@ var nav=document.getElementById('nav'),body=document.body;
 var LANG='id';
 var T={
  /* homepage baru */
- h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>beyond</em>',h_sub:'Land packages, self-guided umrah, or a family trip. You choose the way, we take care of it.',h_c1:'Estimate umrah cost',h_c2:'See all options',w_h2:'How would you <em>like to go?</em>',w_p:'Everything can be adjusted. Not sure which one fits, just tell us the plan and we will help.',w_t1:'Land package',w_t2:'Self-guided',w_t3:'Trips',w_t4:'Single',w1_f:'Start from',w1_a:'IDR 10 m',w1_h:'Everything in Saudi, one package.',w1_p:'Hotels, car, visa and Siskopatuh, all arranged. Just pick your dates, with no minimum group size.',w1a:'5-star',w1ap:'Top-class hotels and car',w1b:'3-star',w1bp:'Easy on the budget, still complete',w1c:'Custom',w1cp:'Built around your budget',w1_c:'See land packages',w2_h:'You plan it, we set it up.',w2_p:'Choose the hotels, car and dates yourself. You see the price before you even chat with us.',w2a:'Hotels',w2ap:'Rates per night, per season',w2b:'Transport',w2bp:'Routes on a map, rates per car',w2c:'Visa &amp; Siskopatuh',w2cp:'Handled until issued',w2_c:'Open the calculator',w3_h:'Anywhere, with your own people.',w3_p:'Not an open trip. The route, pace and hotels follow you and your group.',w3a:'Turkey',w3ap:'Istanbul, Cappadocia, Pamukkale',w3b:'Japan',w3bp:'Tokyo, Kyoto, Osaka',w3c:'Korea, India, Russia',w3cp:'Or somewhere else, just ask',w3_c:'See the countries',w4_h:'Need just one thing? Sure.',w4_p:'No package needed. Tap the service you need and you are straight through to our admin.',w4a:'Umrah visa',w4ap:'Handled until issued',w4b:'Siskopatuh',w4bp:'Registration with the Ministry system',w4c:'Flights',w4cp:'Scheduled around your group',w4d:'Handling',w4dp:'Airport and hotel',w4e:'Mutawwif',w4ep:'Only for your group',w4f:'Tourist visa',w4fp:'From document check to submission',m_h2:'Roughly, <em>how much?</em>',m_p:'Fill in five things and the number shows up. We pick the cheapest hotels and car, you can change them later.',m_pax:'Pilgrims',m_date:'Arrival in Saudi',m_mak:'Nights in Makkah',m_mad:'Nights in Madinah',m_room:'People per room',m_r2:'2 people',m_r3:'3 people',m_r4:'4 people',m_est:'Estimate per person',m_go:'Adjust the details',m_n:'Flights not included. Ask us about handling and mutawwif. We confirm the final price after checking rooms.',r_h2:'After umrah, <em>where next?</em>',r_p:'Turkey, Japan, Korea, India, Russia, or anywhere else. The route follows you, never an open trip.',f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See all options',a_state:'We are <b>not a big agency</b>, and that is on purpose. Every trip is handled <b>directly</b>, from the first chat until you are home.',y1:'No handovers',y1p:'The person you chat with is the person who runs your trip.',y2:'Prices up front',y2p:'Check and work out hotels and transport yourself first.',y3:'Only what you need',y3p:'A full package is fine. Just a visa is fine too.',a_leg:'Registered in SISKOPATUH',a_ppiu:'Licensed PPIU',d_ways:'Options',d_calc:'Calculator',
+ h_h1:'From Indonesia,<br>to the Holy Land &amp; <em>beyond</em>',h_sub:'Land packages, self-guided umrah, or a family trip. You choose the way, we take care of it.',w_h2:'How would you <em>like to go?</em>',w_p:'Everything can be adjusted. Not sure which one fits, just tell us the plan and we will help.',w_t1:'Land package',w_t2:'Self-guided',w_t3:'Trips',w_t4:'Single',w1_f:'Start from',w1_a:'IDR 10 m',w1_h:'Everything in Saudi, one package.',w1_p:'Hotels, car, visa and Siskopatuh, all arranged. Just pick your dates, with no minimum group size.',w1a:'5-star',w1ap:'Top-class hotels and car',w1b:'3-star',w1bp:'Easy on the budget, still complete',w1c:'Custom',w1cp:'Built around your budget',w1_c:'See land packages',w2_h:'You plan it, we set it up.',w2_p:'Choose the hotels, car and dates yourself. You see the price before you even chat with us.',w2a:'Hotels',w2ap:'Rates per night, per season',w2b:'Transport',w2bp:'Routes on a map, rates per car',w2c:'Visa &amp; Siskopatuh',w2cp:'Handled until issued',w2_c:'Open the calculator',w3_h:'Anywhere, with your own people.',w3_p:'Not an open trip. The route, pace and hotels follow you and your group.',w3a:'Turkey',w3ap:'Istanbul, Cappadocia, Pamukkale',w3b:'Japan',w3bp:'Tokyo, Kyoto, Osaka',w3c:'Korea, India, Russia',w3cp:'Or somewhere else, just ask',w3_c:'See the countries',w4_h:'Need just one thing? Sure.',w4_p:'No package needed. Tap the service you need and you are straight through to our admin.',w4a:'Umrah visa',w4ap:'Handled until issued',w4b:'Siskopatuh',w4bp:'Registration with the Ministry system',w4c:'Flights',w4cp:'Scheduled around your group',w4d:'Handling',w4dp:'Airport and hotel',w4e:'Mutawwif',w4ep:'Only for your group',w4f:'Tourist visa',w4fp:'From document check to submission',m_h2:'Roughly, <em>how much?</em>',m_p:'Fill in five things and the number shows up. We pick the cheapest hotels and car, you can change them later.',m_pax:'Pilgrims',m_date:'Arrival in Saudi',m_mak:'Nights in Makkah',m_mad:'Nights in Madinah',m_room:'People per room',m_r2:'2 people',m_r3:'3 people',m_r4:'4 people',m_est:'Estimate per person',m_go:'Adjust the details',m_n:'Flights not included. Ask us about handling and mutawwif. We confirm the final price after checking rooms.',r_h2:'After umrah, <em>where next?</em>',r_p:'Turkey, Japan, Korea, India, Russia, or anywhere else. The route follows you, never an open trip.',f_h2:'Travel designed <em>just</em> for you.',f_p:'Documents, visas, flights and hotels, all handled personally. You just show up and go.',f_cta:'Consult via WhatsApp',f_cta2:'See all options',a_state:'We are <b>not a big agency</b>, and that is on purpose. Every trip is handled <b>directly</b>, from the first chat until you are home.',y1:'No handovers',y1p:'The person you chat with is the person who runs your trip.',y2:'Prices up front',y2p:'Check and work out hotels and transport yourself first.',y3:'Only what you need',y3p:'A full package is fine. Just a visa is fine too.',a_leg:'Registered in SISKOPATUH',a_ppiu:'Licensed PPIU',d_ways:'Options',d_calc:'Calculator',
  n_about:'About',n_umroh:'Umrah',n_services:'Services',n_testi:'Testimonials',n_gallery:'Gallery',d_home:'Home',km:'Private Trip',
  wa_nav:'WhatsApp',wa_float:'Chat with us',
  h_eye:'Boutique Travel · Licensed Umrah Operator',h_cue:'Scroll',
@@ -1132,7 +1124,7 @@ function layout(){
   svg.setAttribute('viewBox','0 0 '+vw+' '+vh);
   var dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);cv.style.width=vw+'px';cv.style.height=vh+'px';ST.dpr=dpr;
   var mob=vw<700;
-  var ib=intro.offsetTop+intro.offsetHeight+(mob?24:26),avail=vh-ib-(mob?106:112);
+  var ib=intro.offsetTop+intro.offsetHeight+(mob?24:26),avail=vh-ib-(mob?44:48);
   fit=Math.min(vw*(mob?.98:.86)/MW,avail/MH);
   ox=(vw-MW*fit)/2;oy=ib+Math.max(0,(avail-MH*fit)/2);
   hd.setAttribute('r',5/fit);
@@ -1167,7 +1159,7 @@ function heroTick(){
   var c=clamp((p-.22)/.6,0,1);
   ST.tx=tx;ST.ty=ty;ST.s=s;ST.hx=hx;ST.hy=hy;ST.r=ease(c)*Math.hypot(vw,vh)*1.1;ST.e=e;ST.full=ST.r>=Math.hypot(Math.max(hx,vw-hx),Math.max(hy,vh-hy));
   og.style.opacity=1-clamp(p/.3,0,1);
-  intro.style.opacity=1-clamp(p/.18,0,1);intro.classList.toggle('off',p>.12);intro.style.transform='translateY('+(-p*80)+'px)';
+  intro.style.opacity=1-clamp(p/.18,0,1);intro.style.transform='translateY('+(-p*80)+'px)';
   cue.style.opacity=1-clamp(p/.08,0,1);
   var f=clamp((p-.68)/.24,0,1);
   fin.style.opacity=f;fin.style.transform='translateY('+(1-f)*40+'px)';fin.classList.toggle('on',f>.5);
