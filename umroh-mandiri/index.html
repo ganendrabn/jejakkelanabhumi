@@ -463,9 +463,9 @@ function fillVeh(){var v=$('veh').value||'auto';$('veh').innerHTML='<option valu
 
 function fillHotel(city,ci,n){var sel=$(city==='mak'?'hMak':'hMad'),key=city==='mak'?'hMak':'hMad';
   var list=H.filter(function(h){return h.kota===city}).map(function(h){return{h:h,r:n?stay(h,ci,n,S.room,S.pax):{ok:false}}});
-  list.sort(function(a,b){return(a.r.ok?a.r.tot:1e9)-(b.r.ok?b.r.tot:1e9)});
+  list.sort(function(a,b){return(a.r.ok?a.r.tot:1e9)-(b.r.ok?b.r.tot:1e9)||(a.h.jarak||9e9)-(b.h.jarak||9e9)});
   var ok=list.filter(function(x){return x.r.ok});
-  if(!ok.some(function(x){return x.h.id===S[key]}))S[key]=ok.length?ok[0].h.id:null;
+  if(!ok.some(function(x){return x.h.id===S[key]}))S[key]=ok.length?(ok.filter(function(x){return!x.h.mobil})[0]||ok[0]).h.id:null;
   sel.innerHTML=(ok.length?'':'<option value="">'+t('pick')+'</option>')+list.map(function(x){var h=x.h,lab=h.nama+(h.jarak?' · '+JKBHitung.jarak(h,LANG==='en'):'');
     if(x.r.ok)lab+=' · SAR '+fmt(x.r.tot);else lab+=' · '+(x.r.why==='min25'?t('min25'):t('na'));
     return'<option value="'+h.id+'"'+(x.r.ok?'':' disabled')+(h.id===S[key]?' selected':'')+'>'+lab+'</option>'}).join('');

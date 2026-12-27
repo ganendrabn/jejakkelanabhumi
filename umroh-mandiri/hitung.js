@@ -37,9 +37,9 @@ function kurs(cb){
   if(!window.fetch)return;
   fetch(JKB_KURS_URL).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!pas(d))return;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:d}))}catch(e){}pakai(d)}).catch(function(){})}
 
-/* estimasi cepat, sama dengan pilihan awal kalkulator lengkap: Makkah dulu, lewat Jeddah, hotel dan mobil termurah, ziarah dua kota, visa, Siskopatuh */
+/* estimasi cepat, sama dengan pilihan awal kalkulator lengkap: Makkah dulu, lewat Jeddah, hotel termurah yang bisa jalan kaki ke masjid (kalau penuh baru yang naik kendaraan), mobil termurah, ziarah dua kota, visa, Siskopatuh */
 function cepat(o){
-  function hemat(kota,ci,n){return H.filter(function(h){return h.kota===kota}).map(function(h){return{h:h,r:stay(h,ci,n,o.room,o.pax)}}).filter(function(x){return x.r.ok}).sort(function(a,b){return a.r.tot-b.r.tot})[0]}
+  function hemat(kota,ci,n){return H.filter(function(h){return h.kota===kota}).map(function(h){return{h:h,r:stay(h,ci,n,o.room,o.pax)}}).filter(function(x){return x.r.ok}).sort(function(a,b){return(a.h.mobil?1:0)-(b.h.mobil?1:0)||a.r.tot-b.r.tot||(a.h.jarak||9e9)-(b.h.jarak||9e9)})[0]}
   var rooms=Math.ceil(o.pax/[2,3,4][o.room]),a=hemat('mak',o.tiba,o.nMak),b=hemat('mad',o.tiba+o.nMak,o.nMad);
   if(!a||!b)return null;
   var m=mobilHemat(['jed_mak','mak_mad','mad_jed','zMak','zMad'],o.pax,0),sar=(a.r.tot+b.r.tot)*rooms+m.all;
