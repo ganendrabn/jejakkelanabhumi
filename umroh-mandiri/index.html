@@ -323,6 +323,7 @@ h1 em,h2 em,h3 em,h4 em,.sc-h em{color:inherit!important}
       <select id="hs" aria-label="Urutkan"><option value="price" data-i="s_price">Termurah</option><option value="dist" data-i="s_dist">Terdekat ke masjid</option><option value="az" data-i="s_az">Nama A–Z</option></select>
     </div>
     <div class="hgrid" id="hg"></div>
+    <p class="tnote" data-i="hl_n"></p>
   </div>
 </section>
 
@@ -388,7 +389,7 @@ var T={
   disc:function(k){return 'Estimasi, bukan harga final. Kurs acuan Rp '+fmt(k.sar)+'/SAR dan Rp '+fmt(k.usd)+'/USD ('+k.tanggal+'). Ketersediaan kamar dan harga dikonfirmasi admin sebelum pembayaran. Tiket pesawat belum termasuk.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Harga hotel untuk tanggal ini belum keluar. Data kami saat ini sampai 22 April 2027 (Makkah) dan 8 April 2027 (Madinah).',
-  from:'Mulai',perNight:'/kamar/malam',dist:function(m){return m+' m ke Nabawi'},more:'Harga per musim',less:'Tutup',use:'Hitung dengan hotel ini →',
+  from:'Mulai',perNight:'/kamar/malam',kaki:' jalan kaki',hl_n:'Jarak kira-kira dari Google Maps. Makkah diukur ke King Abdulaziz Gate di Masjidil Haram, Madinah ke tepi pelataran payung Masjid Nabawi.',more:'Harga per musim',less:'Tutup',use:'Hitung dengan hotel ini →',
   reg:'Reguler',ram:'Ramadan',sya:'Syawal',pkg:function(n){return 'Paket '+n+' malam'},flat:'harga sama semua tipe',meal:{FB:'Full board',RO:'Room only',IS:'Iftar & sahur'},
   per:'Periode',kurs:function(k){return 'Kurs acuan Rp '+fmt(k.sar)+'/SAR · Rp '+fmt(k.usd)+'/USD · '+k.tanggal},
   route:'Rute',none:'Gak ada hotel yang cocok.',
@@ -414,7 +415,7 @@ var T={
   disc:function(k){return 'Estimate only, not a final price. Reference rate IDR '+fmt(k.sar)+'/SAR and IDR '+fmt(k.usd)+'/USD ('+k.tanggal+'). Room availability and prices are confirmed before payment. Flights not included.'},
   hint:function(a,b){return 'Check-in '+a+', check-out '+b+'.'},
   out:'Hotel prices for these dates are not out yet. Our current rates run to 22 April 2027 (Makkah) and 8 April 2027 (Madinah).',
-  from:'From',perNight:'/room/night',dist:function(m){return m+' m to Nabawi'},more:'Seasonal prices',less:'Close',use:'Calculate with this hotel →',
+  from:'From',perNight:'/room/night',kaki:' on foot',hl_n:'Approximate distances from Google Maps. Makkah is measured to King Abdulaziz Gate at Masjid al-Haram, Madinah to the edge of the umbrella courtyard at Masjid an-Nabawi.',more:'Seasonal prices',less:'Close',use:'Calculate with this hotel →',
   reg:'Regular',ram:'Ramadan',sya:'Syawal',pkg:function(n){return n+'-night package'},flat:'same price for all room types',meal:{FB:'Full board',RO:'Room only',IS:'Iftar & suhoor'},
   per:'Period',kurs:function(k){return 'Reference rate IDR '+fmt(k.sar)+'/SAR · IDR '+fmt(k.usd)+'/USD · '+k.tanggal},
   route:'Route',none:'No matching hotels.',
@@ -465,7 +466,7 @@ function fillHotel(city,ci,n){var sel=$(city==='mak'?'hMak':'hMad'),key=city==='
   list.sort(function(a,b){return(a.r.ok?a.r.tot:1e9)-(b.r.ok?b.r.tot:1e9)});
   var ok=list.filter(function(x){return x.r.ok});
   if(!ok.some(function(x){return x.h.id===S[key]}))S[key]=ok.length?ok[0].h.id:null;
-  sel.innerHTML=(ok.length?'':'<option value="">'+t('pick')+'</option>')+list.map(function(x){var h=x.h,lab=h.nama+(h.jarak?' · '+h.jarak+' m':'');
+  sel.innerHTML=(ok.length?'':'<option value="">'+t('pick')+'</option>')+list.map(function(x){var h=x.h,lab=h.nama+(h.jarak?' · '+JKBHitung.jarak(h,LANG==='en'):'');
     if(x.r.ok)lab+=' · SAR '+fmt(x.r.tot);else lab+=' · '+(x.r.why==='min25'?t('min25'):t('na'));
     return'<option value="'+h.id+'"'+(x.r.ok?'':' disabled')+(h.id===S[key]?' selected':'')+'>'+lab+'</option>'}).join('');
   return S[key]?list.filter(function(x){return x.h.id===S[key]})[0]:null}
@@ -531,7 +532,7 @@ function card(h){
     rows+=h.flat?'<tr><td>'+lab+'</td><td colspan="3">'+fmt(p.r[0])+'</td></tr>':'<tr><td>'+lab+'</td><td>'+fmt(p.r[0])+'</td><td>'+fmt(p.r[1])+'</td><td>'+fmt(p.r[2])+'</td></tr>'});
   var head=h.flat?'<tr><th>'+t('per')+'</th><th colspan="3">SAR</th></tr>':'<tr><th>'+t('per')+'</th><th>Double</th><th>Triple</th><th>Quad</th></tr>';
   var meals=h.meals.map(function(m){return t('meal')[m]}).join(' · ');
-  return'<article class="hc" data-id="'+h.id+'"><div class="hc-top"><span class="lbl">'+(h.kota==='mak'?'Makkah':'Madinah')+'</span>'+(h.jarak?'<span>'+t('dist')(h.jarak)+'</span>':'')+'</div>'+
+  return'<article class="hc" data-id="'+h.id+'"><div class="hc-top"><span class="lbl">'+(h.kota==='mak'?'Makkah':'Madinah')+'</span>'+(h.jarak?'<span>'+JKBHitung.jarak(h,LANG==='en')+(h.mobil?'':t('kaki'))+'</span>':'')+'</div>'+
    '<h3>'+h.nama+'</h3><p class="meal">'+meals+(h.flat?' · '+t('flat'):'')+'</p>'+(h.catatan?'<p class="note">'+h.catatan[LANG]+'</p>':'')+
    '<div class="from"><span>'+t('from')+' </span><b class="num">SAR '+fmt(h.min)+'</b><span> '+t('perNight')+'</span><em class="num">≈ '+rp(h.min*K.sar)+'</em></div>'+
    '<div class="tbl"><table class="num">'+head+rows+'</table></div>'+

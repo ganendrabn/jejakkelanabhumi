@@ -44,4 +44,6 @@ function cepat(o){
   if(!a||!b)return null;
   var m=mobilHemat(['jed_mak','mak_mad','mad_jed','zMak','zMad'],o.pax,0),sar=(a.r.tot+b.r.tot)*rooms+m.all;
   return{total:sar*JKB_KURS.sar+(visaUsd(o.pax)*JKB_KURS.usd+JKB_SISKO)*o.pax,rooms:rooms,mak:a.h,mad:b.h,mobil:m}}
-return{D:D,iso:iso,RAM:RAM,SYA:SYA,R:R,stay:stay,mobil:mobil,mobilHemat:mobilHemat,visaUsd:visaUsd,cepat:cepat,kurs:kurs}})();
+/* '± 750 m' atau '± 7,5 km', kosong kalau jaraknya belum ada */
+function jarak(h,en){if(!h.jarak)return'';return'± '+(h.jarak<1000?h.jarak+' m':(h.jarak/1000).toLocaleString(en?'en-US':'id-ID')+' km')+(h.mobil?(en?' by car':' naik kendaraan'):'')}
+return{jarak:jarak,D:D,iso:iso,RAM:RAM,SYA:SYA,R:R,stay:stay,mobil:mobil,mobilHemat:mobilHemat,visaUsd:visaUsd,cepat:cepat,kurs:kurs}})();
